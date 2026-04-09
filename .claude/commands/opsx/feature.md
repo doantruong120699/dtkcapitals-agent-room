@@ -1,0 +1,330 @@
+---
+name: "OPSX: Feature"
+description: "End-to-end feature pipeline: BA-Lead → UI/UX Designer → DEV Lead → DEV Agents → UI/UX Review → TESTER → fix loop until all pass"
+category: Workflow
+tags: [workflow, orchestrator, multi-agent, pipeline]
+---
+
+Run the full feature pipeline with specialized subagents. Loops until TESTER passes everything.
+
+All branches are created from `dev` and PRs target `dev`.
+
+**Input**: A feature description or request from the user.
+
+**IMPORTANT**: Every agent MUST `git checkout dev && git pull origin dev` before starting any work.
+
+**Pipeline**
+
+```
+User Request
+     ↓
+  git pull origin dev (ALWAYS FIRST)
+     ↓
+  @ba-lead (ask questions, dispatch @ba-be + @ba-fe, write specs)
+     ↓
+  @ui-ux-designer [Phase A] (refine UI/UX design in specs)
+     ↓
+  @dev-lead (create Beads tasks + deps, dispatch devs)
+     ↓
+  @dev-be / @dev-fe x N (implement, branch from dev)  ←───┐
+     ↓                                                    │
+  @ui-ux-designer [Phase B] (review implemented UI)       │
+     ↓                                                    │
+  UX_PASS? ── no ──→ DEV agents fix UI issues ────────────┘
+     │                                                    │
+    yes                                                   │
+     ↓                                                    │
+  @tester (lint + tests + Docker build + E2E)             │
+     ↓                                                    │
+  ALL_PASS? ── no ──→ @ba-lead (create fix tasks) ────────┘
+     │
+    yes
+     ↓
+  Update docs/ + CLAUDE.md + agent definitions
+     ↓
+  @devops (create PR targeting dev)
+     ↓
+  Report to User
+```
+
+**Steps**
+
+### Phase 1: BA Investigation — ALL IN PARALLEL
+
+Launch **all 3 BA agents simultaneously** in a single message:
+
+1. **@ba-lead** (foreground) — asks user targeted questions (1-3 rounds)
+2. **@ba-be** (background) — immediately starts investigating backend codebase
+3. **@ba-fe** (background) — immediately starts investigating frontend codebase
+
+```
+┌──────────┐  ┌──────────┐  ┌──────────┐
+│ BA-Lead  │  │  BA-BE   │  │  BA-FE   │   ← all start at the same time
+│(questions)│  │(backend) │  │(frontend)│
+└────┬─────┘  └────┬─────┘  └────┬─────┘
+     │              │              │
+     │    user answers questions   │
+     │              │              │
+     └──────────────┼──────────────┘
+                    ↓
+        BA-Lead combines all findings
+                    ↓
+        Writes specs (proposal, design, tasks)
+                    ↓
+        Confirms with user
+```
+
+**How it works:**
+- ba-be and ba-fe don't need to wait for user questions — they investigate the current codebase immediately
+- ba-lead asks questions AND reads ba-be/ba-fe reports when they complete
+- ba-lead writes the final specs combining user answers + investigation reports
+
+Wait for all BA agents to complete. Verify artifacts exist:
+```bash
+ls openspec/changes/<name>/proposal.md openspec/changes/<name>/design.md openspec/changes/<name>/tasks.md
+```
+
+### Phase 1b: UI/UX Designer — Refine Design Specs (foreground)
+
+Delegate to the `ui-ux-designer` subagent in **Phase A** mode.
+
+Pass the change name and spec location. It will:
+- Read the BA specs (`proposal.md`, `design.md`, `tasks.md`)
+- Analyze existing frontend patterns in `moso-re-fe/src/`
+- Run ui-ux-pro-max design system analysis
+- Add detailed `## UI/UX Specifications` section to `design.md`:
+  - Component layout specs (spacing, sizing, alignment)
+  - All interactive states (default, hover, active, disabled, loading, error, empty)
+  - Responsive behavior (375px / 768px / 1024px / 1440px)
+  - Accessibility requirements (contrast, focus, aria, keyboard)
+  - Animation/transition specs
+  - Color tokens and typography hierarchy
+- Update `tasks.md` with specific UI acceptance criteria per frontend task
+
+Wait for completion. Verify `design.md` has been updated:
+```bash
+grep "UI/UX Specifications" openspec/changes/<name>/design.md
+```
+
+### Phase 2: DEV Lead — Create Beads & Dispatch (foreground)
+
+Delegate to the `dev-lead` subagent with the change name.
+
+It will:
+- Read the specs BA-Lead created
+- Create Beads epics + tasks with self-contained descriptions
+- Label each task: `backend`, `frontend`, `infra`
+- Analyze and create cross-task dependencies (ai-data-models first, then router, etc.)
+- Task descriptions include target repo, Docker test steps, cross-service impacts
+
+Wait for completion. Verify:
+```bash
+bd ready
+```
+
+### Phase 3: DEV Agents — Implement (MAXIMUM PARALLELISM)
+
+**Run as many agents in parallel as possible.** Use worktree isolation to avoid git conflicts.
+
+```
+Round 1: bd ready → N tasks ready → launch N agents in parallel (max 5)
+         ↓ all complete
+Round 2: bd ready → M more tasks unblocked → launch M agents in parallel
+         ↓ all complete
+...repeat until no more ready tasks
+```
+
+**Steps per round:**
+
+1. Check ready tasks:
+```bash
+bd ready
+```
+
+2. Group tasks by type:
+   - Backend tasks → `@dev-be` (with `isolation: "worktree"`)
+   - Frontend tasks → `@dev-fe` (with `isolation: "worktree"`)
+
+3. **Launch ALL ready agents simultaneously** in a single message with multiple Agent tool calls. Each agent gets `isolation: "worktree"` for safe parallel execution.
+
+4. Each DEV agent will:
+   - Pull latest from `dev`
+   - Create branch with agent name: `git checkout -b agent/dev-be/<id>-<desc> dev` or `agent/dev-fe/<id>-<desc> dev`
+   - Implement the task
+   - Write unit tests
+   - Run unit tests in Docker
+   - Push the branch
+   - Close the Beads task
+
+5. Wait for ALL agents in the round to complete.
+
+6. Run `bd ready` again — closing tasks may unblock new ones.
+
+7. Repeat until all tasks are closed or blocked.
+
+**Branch naming:**
+- Backend tasks: `agent/dev-be/<id>-<short-desc>`
+- Frontend tasks: `agent/dev-fe/<id>-<short-desc>`
+
+**Parallel safety:**
+- Tasks on **different repos** → always parallel
+- Tasks on the **same repo/files** → sequential (same round only if different files)
+- Backend API tasks complete before frontend tasks consuming those APIs
+- Max **5 parallel agents** per round
+
+### Phase 3b: UI/UX Designer — Review Implemented UI (foreground)
+
+Delegate to the `ui-ux-designer` subagent in **Phase B** mode.
+
+Pass the change name and list of implemented branches. It will:
+- Read the specs to understand expected UI behavior
+- Read the implemented frontend code from DEV agents
+- Run full UX review checklist:
+  - Visual quality (icons, colors, spacing, typography)
+  - Interaction (loading states, disabled states, form validation, toasts)
+  - Accessibility (contrast, focus, aria, keyboard nav)
+  - Layout & responsive (mobile, tablet, desktop)
+  - States (empty, loading, error, 404)
+  - i18n (EN + VI)
+- Produce a review report with Verdict: `UX_PASS` or `UX_NEEDS_FIXES`
+
+**If `UX_PASS`:** Proceed to Phase 4 (TESTER)
+
+**If `UX_NEEDS_FIXES`:**
+- Extract critical issues from the report
+- Create fix tasks for DEV agents (frontend fixes only)
+- DEV-FE implements fixes
+- UI/UX Designer reviews again
+- Max 2 UX review rounds — after that, proceed to TESTER with remaining issues noted
+
+### Phase 4: TESTER — Validate (foreground)
+
+Delegate to the `tester` subagent with the change name.
+
+It will:
+- Create test branch from `dev`, merge all `agent/dev-be/*` and `agent/dev-fe/*` branches
+- Run 3-phase test pipeline:
+  - Phase 1: Unit tests in Docker (no external services)
+  - Phase 2: Docker build & service startup + health checks
+  - Phase 3: Playwright E2E tests against running services
+- Stop at first failing phase
+- **On ALL_PASS:** Delete all merged task branches (local + remote)
+- Produce a report with FAIL_LIST and Verdict
+
+### Phase 5: Check Verdict — Loop or Complete
+
+Parse the TESTER's output for the `Verdict` line:
+
+**If `ALL_PASS`:**
+- Proceed to Phase 6 (DEVOPS Finalize)
+
+**If `HAS_FAILURES`:**
+- Extract the `FAIL_LIST` from TESTER's report
+- Go to Phase 5a: Fix Loop
+
+### Phase 5a: Fix Loop
+
+Track the current round number (start at 1, increment each loop).
+
+**5a.1 — BA-Lead creates fix tasks (foreground)**
+
+Delegate to `ba-lead` subagent with the TESTER's failure report:
+- Pass the full FAIL_LIST
+- BA-Lead will add fix tasks to tasks.md
+- BA-Lead does NOT ask user questions in fix mode — creates tasks directly
+
+**5a.2 — DEV Lead syncs new tasks (foreground)**
+
+Delegate to `dev-lead` subagent:
+- Read the updated tasks.md
+- Create new Beads tasks for the fix section only
+- Add dependencies as needed
+
+**5a.3 — DEV Agents implement fixes (parallel)**
+
+Same as Phase 3 — launch ALL ready fix tasks in parallel with worktree isolation.
+
+**5a.4 — TESTER re-validates (foreground)**
+
+Same as Phase 4 — run full lint + tests + Docker build + validation again.
+
+**5a.5 — Check Verdict again**
+
+- If `ALL_PASS`: proceed to Phase 6 (DEVOPS Finalize)
+- If `HAS_FAILURES`: increment round, go back to 5a.1
+- If round > 3: stop and report to user — "3 fix rounds attempted, still failing. Manual intervention needed."
+
+### Phase 6: Documentation Update (foreground)
+
+After all tests pass, update project documentation to reflect the new feature:
+
+1. **Update `docs/`** — Identify which feature group(s) the change affects (01-infrastructure through 08-mcp-data-tools). Update the relevant README.md files:
+   - Add new endpoints, features, or services
+   - Update service tables if ports/repos changed
+   - Update architecture diagrams if service topology changed
+
+2. **Update `CLAUDE.md`** — If the change added new services, ports, env vars, or repos:
+   - Update the Services Quick Reference table
+   - Update the Sibling Repos list
+   - Update Docker Compose Files table if compose files changed
+
+3. **Update agent definitions** — If the change added new repos or services:
+   - Update service lists in `ba-be.md`, `ba-fe.md`, `dev-be.md`, `dev-fe.md`, `tester.md`
+
+4. **Commit doc updates** on the feature branch before PR creation.
+
+### Phase 7: DEVOPS — Finalize (foreground)
+
+Delegate to the `devops` subagent in FINALIZE mode.
+
+It will:
+- Ask user if they want to create a PR
+- Create a feature branch from `dev`
+- Create PR targeting `dev` (`gh pr create --base dev`)
+- Push Beads state
+
+### Phase 8: Final Report
+
+```
+## Feature Complete: <feature-name>
+
+### Pipeline Summary
+- BA-Lead: Requirements gathered, ba-be + ba-fe investigated codebase, specs created
+- UI/UX Designer: UI/UX specs refined with accessibility, states, responsive specs
+- DEV Lead: N epics, M tasks created (X backend, Y frontend)
+- DEV Agents: M tasks implemented (all branched from dev)
+- UI/UX Review: UI reviewed and approved (after J rounds)
+- TESTER: All passed (after K rounds)
+- Docs: Updated docs/, CLAUDE.md, agent definitions
+- DEVOPS: PR created targeting dev
+
+### Lint & Test Results
+| Repo | Lint | Tests | Docker Build |
+|------|------|-------|-------------|
+| <repo> | PASS | PASS (N/N) | PASS |
+
+### PR
+- URL: <pr-url>
+- Branch: feature/<change-name> → dev
+
+### Branches (deleted after merge by tester)
+- agent/dev-be/<id>-... → <task title> (deleted ✓)
+- agent/dev-fe/<id>-... → <task title> (deleted ✓)
+
+### Next Steps
+- Review and merge PR to dev
+- /opsx:archive <feature-name> when satisfied
+```
+
+**Guardrails**
+- BA-Lead phase (new feature) MUST be interactive — confirm with user
+- BA-Lead MUST dispatch ba-be and ba-fe in parallel before writing specs
+- BA-Lead phase (fix tasks) does NOT need user confirmation — create directly from TESTER report
+- Max 3 fix rounds — after that, escalate to user
+- **MAXIMIZE parallelism** — launch ALL independent tasks simultaneously (max 5 per round)
+- Use `isolation: "worktree"` for ALL parallel DEV agents
+- Tasks on same repo/files = sequential; different repos = parallel
+- All branches MUST be created from `dev`
+- All PRs MUST target `dev` (`--base dev`)
+- All services MUST be tested via Docker
+- Phases are sequential (BA → DEV Lead → DEV → TESTER), but within DEV phase maximize parallelism
