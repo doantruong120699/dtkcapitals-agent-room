@@ -1,0 +1,7 @@
+tdk-capital-be/
+tdk-capital-fe/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
