@@ -2,6 +2,6 @@
   "database": "dolt",
   "backend": "dolt",
   "dolt_mode": "embedded",
-  "dolt_database": "dtkcapitals",
-  "project_id": "5fd62723-a170-4f0b-972b-a3136a9cb58d"
+  "dolt_database": "tdk",
+  "project_id": "4f85dd2c-db12-41ba-a5db-dde4d0bff420"
 }
