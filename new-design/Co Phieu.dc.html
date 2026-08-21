@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>(function w(){if(window.tailwind){window.tailwind.config={corePlugins:{preflight:false}}}else{setTimeout(w,30)}})()</script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="./fv-lib.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+<div class="flex [min-height:100vh] [min-width:1440px] [background:var(--bg)] [color:var(--text)] [font-family:'Be_Vietnam_Pro',sans-serif]">
+  <dc-import name="Sidebar" active="Cổ phiếu" style="flex-shrink:0" hint-size="212px,900px"></dc-import>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <dc-import name="Header" style="position:sticky;top:0;z-index:30" hint-size="100%,61px"></dc-import>
+    <main class="flex flex-col gap-[20px] [padding:20px_24px]">
+<div class="flex items-center gap-[14px]">
+  <a class="flex items-center gap-[7px] text-[13px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border)] rounded-[9px] [padding:8px_13px] [background:var(--panel)] hover:[color:var(--text)]" href="Tong%20Quan.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Tổng quan</a>
+  <div class="text-[22px] font-extrabold">{{ pageTitle }}</div>
+  <div class="flex items-center gap-[7px] text-[11px] [color:var(--faint)] [margin-left:auto]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>{{ nowStr }}</div>
+</div>
+
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px_22px] flex gap-[26px] [flex-wrap:wrap] items-start">
+              <div class="[min-width:280px] [flex:1.2]">
+                <div class="flex items-center gap-[10px] [flex-wrap:wrap]">
+                  <div class="w-[38px] h-[38px] rounded-[50%] [background:var(--active)] [border:1px_solid_var(--activeb)] flex items-center justify-center font-extrabold text-[13px] [color:var(--link)]">{{ stSym }}</div>
+                  <div class="text-[21px] font-extrabold">{{ stSym }}</div>
+                  <div class="text-[12.5px] [color:var(--muted)]">{{ stEx }}</div>
+                </div>
+                <div class="text-[14px] font-bold [margin-top:8px]">{{ stName }}</div>
+                <div class="text-[12px] [color:var(--muted)] [line-height:1.7] [margin-top:8px] [max-width:520px]">{{ stDesc }}</div>
+              </div>
+              <div class="[min-width:210px]">
+                <div class="flex items-baseline gap-[10px]"><div class="text-[30px] font-extrabold">{{ stPrice }}</div><div class="text-[15px] font-extrabold" style="color:{{ stC }}">{{ stChg }}</div><div class="text-[12px] font-extrabold rounded-[6px] [padding:3px_8px]" style="color:{{ stC }};background:{{ stChipBg }}">{{ stPct }}</div></div>
+                <div class="flex gap-[24px] [margin-top:12px] text-[11px] [color:var(--faint)]">
+                  <div>Giá thấp nhất<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stLow }}</div></div>
+                  <div>Giá cao nhất<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stHigh }}</div></div>
+                </div>
+              </div>
+              <div class="grid [grid-template-columns:repeat(3,minmax(120px,1fr))] [gap:12px_26px] [flex:1.4] [min-width:330px] text-[11px] [color:var(--faint)]">
+                <div>Vốn hóa<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stCap }}</div></div>
+                <div>P/E<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stPe }}</div></div>
+                <div>EPS<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stEps }}</div></div>
+                <div>Khối lượng giao dịch<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stVol }}</div></div>
+                <div>P/B<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stPb }}</div></div>
+                <div>Giá trị sổ sách<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stBv }}</div></div>
+                <div>Số CP lưu hành<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stShares }}</div></div>
+                <div>EV/EBITDA<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stEv }}</div></div>
+                <div>Rủi ro<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stRisk }}</div></div>
+              </div>
+            </div>
+            <div class="flex gap-[4px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:6px] overflow-x-auto [scrollbar-width:none]">
+              <sc-for list="{{ stTabs }}" as="stb" hint-placeholder-count="8">
+                <div class="text-[12.5px] font-semibold [padding:8px_14px] rounded-[8px] cursor-pointer whitespace-nowrap" style="background:{{ stb.bg }};color:{{ stb.color }}" style-hover="color:var(--text)">{{ stb.lb }}</div>
+              </sc-for>
+            </div>
+            <div class="grid [grid-template-columns:minmax(0,1fr)_320px] gap-[20px] [align-items:start]">
+              <div class="flex flex-col gap-[20px] min-w-0">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="flex justify-between items-center [margin-bottom:12px]">
+                    <div class="text-[16px] font-extrabold">Biểu đồ giá</div>
+                    <div class="flex items-center gap-[7px] text-[12.5px] font-bold [color:var(--link)] [background:var(--active)] [border:1px_solid_var(--activeb)] rounded-[9px] [padding:7px_13px] cursor-pointer hover:[background:var(--hover)]" onClick="{{ goSuper }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 16l4-6 3 3 5-8"></path></svg>Siêu biểu đồ</div>
+                  </div>
+                  <div class="flex gap-[14px] items-baseline [flex-wrap:wrap] text-[12.5px] [margin-bottom:10px]">
+                    <div class="text-[13.5px] font-bold">{{ sName }}</div>
+                    <div class="[color:var(--muted)]">O <span class="font-semibold [color:var(--text)]">{{ sO }}</span></div>
+                    <div class="[color:var(--muted)]">H <span class="font-semibold [color:var(--text)]">{{ sH }}</span></div>
+                    <div class="[color:var(--muted)]">L <span class="font-semibold [color:var(--text)]">{{ sL }}</span></div>
+                    <div class="[color:var(--muted)]">C <span class="font-semibold [color:var(--text)]">{{ sC }}</span></div>
+                    <div class="font-bold" style="color:{{ sDc }}">{{ sD }}</div>
+                  </div>
+                  <div id="ec-stock" style="width:100%;height:410px"></div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="text-[16px] font-extrabold [margin-bottom:14px]">Thông tin giao dịch</div>
+                  <div class="text-[13.5px] font-bold [margin-bottom:8px]">Lệnh mua bán</div>
+                  <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] text-[11px] [color:var(--faint)] font-bold [padding-bottom:8px] [border-bottom:1px_solid_var(--border2)]"><div>Khối lượng mua</div><div class="text-right">Giá mua</div><div class="text-right">Giá bán</div><div class="text-right">Khối lượng bán</div></div>
+                  <sc-for list="{{ stObs }}" as="ob" hint-placeholder-count="3">
+                    <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] text-[12.5px] [padding:9px_0] [border-bottom:1px_solid_var(--hair)]"><div class="font-semibold">{{ ob.bk }}</div><div class="text-right [color:var(--green)] font-bold">{{ ob.bg }}</div><div class="text-right [color:var(--red)] font-bold">{{ ob.sg }}</div><div class="text-right font-semibold">{{ ob.sk }}</div></div>
+                  </sc-for>
+                  <div class="text-[13.5px] font-bold [margin:18px_0_10px]">Giao dịch nhà đầu tư nước ngoài</div>
+                  <div class="grid [grid-template-columns:1.2fr_1fr_1fr_1fr] text-[12.5px] [gap:8px_0]">
+                    <div class="[color:var(--faint)] text-[11px] font-bold"></div><div class="[color:var(--faint)] text-[11px] font-bold text-right">Mua</div><div class="[color:var(--faint)] text-[11px] font-bold text-right">Bán</div><div class="[color:var(--faint)] text-[11px] font-bold text-right">Mua bán ròng</div>
+                    <div class="[color:var(--muted)]">Khối lượng</div><div class="text-right font-semibold">{{ stFbuy }}</div><div class="text-right font-semibold">{{ stFsell }}</div><div class="text-right font-extrabold" style="color:{{ stFnetC }}">{{ stFnet }}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-[20px] min-w-0">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px] text-center">
+                  <div class="text-[15px] font-extrabold text-left [margin-bottom:14px]">Đánh giá 360</div>
+                  <div class="w-[150px] h-[150px] rounded-[50%] [margin:0_auto] flex items-center justify-center" style="background:conic-gradient({{ stRatC }} 0 {{ stRatDeg }}, var(--dim) {{ stRatDeg }} 360deg)">
+                    <div class="w-[106px] h-[106px] rounded-[50%] [background:var(--panel)] flex flex-col items-center justify-center"><div class="text-[27px] font-extrabold" style="color:{{ stRatC }}">{{ stRating }}</div><div class="text-[10.5px] [color:var(--faint)]">/100</div></div>
+                  </div>
+                  <div class="flex justify-center gap-[18px] [margin-top:14px] text-[11.5px] [color:var(--muted)]"><div>Định giá: <span class="font-bold [color:var(--text)]">{{ stVal }}</span></div><div>Cơ bản: <span class="font-bold [color:var(--text)]">{{ stRate }}</span></div></div>
+                  <div class="[margin-top:14px] [background:var(--active)] [border:1px_solid_var(--activeb)] [color:var(--link)] text-[12.5px] font-bold [padding:9px_0] rounded-[9px] cursor-pointer hover:[background:var(--hover)]">Xem chi tiết</div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+                  <div class="text-[15px] font-extrabold [margin-bottom:10px]">Chi tiết khớp lệnh</div>
+                  <div class="grid [grid-template-columns:1.1fr_1fr_1fr_0.8fr_0.7fr] text-[10.5px] [color:var(--faint)] font-bold [padding-bottom:8px] [border-bottom:1px_solid_var(--border2)]"><div>Thời gian</div><div class="text-right">KL</div><div class="text-right">Giá</div><div class="text-right">%</div><div class="text-right">M/B</div></div>
+                  <sc-for list="{{ stMatched }}" as="mt" hint-placeholder-count="14">
+                    <div class="grid [grid-template-columns:1.1fr_1fr_1fr_0.8fr_0.7fr] text-[11.5px] [padding:6px_0] [border-bottom:1px_solid_var(--hair)]"><div class="[color:var(--muted)]">{{ mt.time }}</div><div class="text-right font-semibold">{{ mt.kl }}</div><div class="text-right">{{ mt.gia }}</div><div class="text-right" style="color:{{ mt.mbc }}">{{ mt.pc }}</div><div class="text-right font-bold" style="color:{{ mt.mbc }}">{{ mt.mb }}</div></div>
+                  </sc-for>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+                  <div class="text-[15px] font-extrabold [margin-bottom:10px]">Tài chính của {{ stSym }}</div>
+                  <div class="text-[12px] [color:var(--muted)] font-bold [margin-bottom:6px]">Lịch sử giá</div>
+                  <sc-for list="{{ stFin }}" as="fn" hint-placeholder-count="4">
+                    <div class="flex justify-between text-[12.5px] [padding:8px_0] [border-bottom:1px_solid_var(--hair)]"><div class="[color:var(--muted)]">{{ fn.lb }}</div><div class="font-bold" style="color:{{ fn.c }}">{{ fn.v }}</div></div>
+                  </sc-for>
+                  <div class="flex justify-between text-[12.5px] [padding:8px_0] [border-bottom:1px_solid_var(--hair)]"><div class="[color:var(--muted)]">KLGD TB 10 phiên</div><div class="font-bold">{{ stAvgVol }}</div></div>
+                  <div class="flex justify-between text-[12.5px] [padding:8px_0]"><div class="[color:var(--muted)]">Beta 5 năm</div><div class="font-bold">{{ stBeta }}</div></div>
+                </div>
+              </div>
+            </div>
+          
+    </main>
+    <dc-import name="Footer" hint-size="100%,320px"></dc-import>
+  </div>
+  <dc-import name="ChatWidget" hint-size="1px,1px"></dc-import>
+  <dc-import name="LoginModal" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  componentDidMount() { const w = () => { if (window.FV) FV.boot(this); else setTimeout(w, 60); }; w(); }
+  componentWillUnmount() { if (window.FV) FV.unboot(this); }
+  _sync() {
+    FV.ecFor(this, 'ec-stock', () => FV.optSuper((this._cd || {}).superRaw, FV.pal()));
+  }
+
+  renderVals() {
+    if (!window.FV) return {};
+    const snap = FV.snap(this);
+    FV.sched(this);
+    return Object.assign({ snap, nowStr: FV.nowStr(snap.time) }, { pageTitle: (FV.param('ma') || 'FPT').toUpperCase() + ' — Chi tiết cổ phiếu' }, FV.stockVals(this, snap, (FV.param('ma') || 'FPT').toUpperCase()), FV.superVals(this, snap, (FV.param('ma') || 'FPT').toUpperCase()));
+  }
+}
+</script>
+</body>
+</html>

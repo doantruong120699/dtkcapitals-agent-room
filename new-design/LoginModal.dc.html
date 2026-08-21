@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="./fv-lib.js"></script>
+</helmet>
+<sc-if value="{{ loginOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="fixed inset-0 [background:rgba(4,8,20,0.6)] [backdrop-filter:blur(3px)] z-[80] flex items-center justify-center" onClick="{{ closeLogin }}">
+      <div class="w-[380px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[16px] [padding:26px] [box-shadow:0_30px_80px_rgba(0,0,0,0.5)]" onClick="{{ stopProp }}">
+        <div class="flex items-center gap-[10px] [margin-bottom:6px]"><div class="w-[34px] h-[34px] rounded-[9px] [background:linear-gradient(135deg,#f2a33c,#c47a12)] flex items-center justify-center font-extrabold text-[16px] [color:#ffffff]">D</div><div class="text-[17px] font-extrabold">Đăng nhập DTK Capital</div></div>
+        <div class="text-[12px] [color:var(--muted)] [margin-bottom:18px]">Truy cập đầy đủ công cụ phân tích chuyên sâu</div>
+        <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold [margin-bottom:12px]">Email<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_13px] [color:var(--text)] [font-family:inherit] text-[13.5px] [outline:none]" value="{{ loginEmail }}" onChange="{{ onLoginEmail }}" placeholder="ban@email.com"></input></label>
+        <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold [margin-bottom:18px]">Mật khẩu<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_13px] [color:var(--text)] [font-family:inherit] text-[13.5px] [outline:none]" type="password" value="{{ loginPass }}" onChange="{{ onLoginPass }}" onKeyDown="{{ loginKey }}" placeholder="••••••••"></input></label>
+        <div class="[background:#4c6ef5] [color:#ffffff] text-[13.5px] font-bold [padding:12px_0] rounded-[10px] cursor-pointer text-center hover:[background:#5d7dff]" onClick="{{ doLogin }}">Đăng nhập</div>
+        <div class="flex items-center gap-[10px] [margin:14px_0]"><div class="flex-1 h-[1px] [background:var(--border2)]"></div><div class="text-[11px] [color:var(--faint)]">hoặc</div><div class="flex-1 h-[1px] [background:var(--border2)]"></div></div>
+        <div class="flex items-center justify-center gap-[10px] [background:var(--panel2)] [border:1px_solid_var(--border)] [color:var(--text)] text-[13.5px] font-semibold [padding:11px_0] rounded-[10px] cursor-pointer hover:[border-color:var(--activeb)] hover:[background:var(--hover)]" onClick="{{ doGoogleLogin }}">
+          <svg width="17" height="17" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>Đăng nhập với Google
+        </div>
+        <div class="text-[11.5px] [color:var(--faint)] text-center [margin-top:12px]">Bản demo — nhập email bất kỳ để đăng nhập</div>
+      </div>
+    </div>
+  </sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { open: false, email: '', pass: '' };
+  componentDidMount() { this._o = () => this.setState({ open: true }); window.addEventListener('fv-open-login', this._o); }
+  componentWillUnmount() { window.removeEventListener('fv-open-login', this._o); }
+  _login(em) { if (!em || em.indexOf('@') < 0) return; FV.setAuth(em); this.setState({ open: false, pass: '' }); }
+  renderVals() {
+    return {
+      loginOpen: this.state.open === true,
+      closeLogin: () => this.setState({ open: false }), stopProp: e => e.stopPropagation(),
+      loginEmail: this.state.email, loginPass: this.state.pass,
+      onLoginEmail: e => this.setState({ email: e.target.value }), onLoginPass: e => this.setState({ pass: e.target.value }),
+      loginKey: e => { if (e.key === 'Enter') this._login(this.state.email.trim()); },
+      doLogin: () => this._login(this.state.email.trim()),
+      doGoogleLogin: () => this._login('nhadautu@gmail.com')
+    };
+  }
+}
+</script>
+</body>
+</html>

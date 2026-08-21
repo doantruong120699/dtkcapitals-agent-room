@@ -1,0 +1,2 @@
+- [Beads db access issue](feedback_beads_db_access.md) — bd CLI fails with "no beads database found" in agent environment; use dolt SQL directly to create/update issues
+- [Project: tdk-capital-fe TradingView indicator pattern](project_tv_indicator_pattern.md) — established pattern for custom TradingView studies; key files and registration points

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="./fv-lib.js"></script>
+</helmet>
+<div style="display:contents">
+<header class="flex items-center gap-[18px] [padding:12px_24px] [border-bottom:1px_solid_var(--border2)] [background:var(--bg)] sticky top-[0] z-[20]">
+      <div class="w-[36px] h-[36px] rounded-[9px] [border:1px_solid_var(--border)] [background:var(--panel)] flex items-center justify-center cursor-pointer [color:var(--muted)] shrink-0 hover:[color:var(--text)] hover:[border-color:var(--activeb)]" onClick="{{ toggleSb }}" title="Ẩn/hiện menu">
+        <sc-if value="{{ sbOpen }}" hint-placeholder-val="{{ true }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="M15 11l-2 1.5 2 1.5"></path></svg></sc-if>
+        <sc-if value="{{ sbClosed }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="M13 11l2 1.5-2 1.5"></path></svg></sc-if>
+      </div>
+      <div class="flex items-center gap-[10px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[10px] [padding:9px_14px] w-[300px]">
+        <svg class="[stroke:var(--faint)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        <input class="[background:none] [border:none] [outline:none] [color:var(--text)] [font-family:inherit] text-[13px] w-[100%]" onKeyDown="{{ searchKey }}" placeholder="Tìm mã CK (VD: FPT) rồi nhấn Enter..."></input>
+      </div>
+      <nav class="flex items-center gap-[26px] flex-1 text-[14.5px]">
+        <div class="relative flex items-center" onMouseEnter="{{ openMkt }}" onMouseLeave="{{ closeMkt }}">
+          <a class="[color:var(--text)] font-semibold [padding:14px_0] [border-bottom:2px_solid_#4c6ef5] flex items-center gap-[5px]" href="#">Thị trường<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <sc-if value="{{ mktOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="absolute top-[100%] left-[-10px] [padding-top:6px] z-[40]">
+              <div class="w-[230px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [box-shadow:0_18px_44px_rgba(5,10,25,0.4)] [padding:6px] flex flex-col">
+                <sc-for list="{{ mktItems }}" as="mi" hint-placeholder-count="5">
+                  <a class="flex items-center gap-[11px] [padding:10px_12px] rounded-[9px] text-[13.5px] font-medium [color:var(--text)] hover:[background:var(--hover)]" href="#" onClick="{{ mi.go }}"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ mi.d }}"></path></svg>{{ mi.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="relative flex items-center" onMouseEnter="{{ openStk }}" onMouseLeave="{{ closeStk }}">
+          <a class="[color:var(--muted)] flex items-center gap-[5px] hover:[color:var(--text)]" href="#">Cổ phiếu<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <sc-if value="{{ stkOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="absolute top-[100%] left-[-10px] [padding-top:6px] z-[40]">
+              <div class="w-[230px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [box-shadow:0_18px_44px_rgba(5,10,25,0.4)] [padding:6px] flex flex-col">
+                <sc-for list="{{ stkItems }}" as="si" hint-placeholder-count="4">
+                  <a class="flex items-center gap-[11px] [padding:10px_12px] rounded-[9px] text-[13.5px] font-medium [color:var(--text)] hover:[background:var(--hover)]" href="#" onClick="{{ si.go }}"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ si.d }}"></path></svg>{{ si.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <a class="[color:var(--muted)] hover:[color:var(--text)]" href="#">Tin tức</a>
+        <div class="relative flex items-center" onMouseEnter="{{ openAna }}" onMouseLeave="{{ closeAna }}">
+          <a class="[color:var(--muted)] flex items-center gap-[5px] hover:[color:var(--text)]" href="#">Phân tích<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <sc-if value="{{ anaOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="absolute top-[100%] left-[-10px] [padding-top:6px] z-[40]">
+              <div class="w-[250px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [box-shadow:0_18px_44px_rgba(5,10,25,0.4)] [padding:6px] flex flex-col">
+                <sc-for list="{{ anaItems }}" as="ai" hint-placeholder-count="2">
+                  <a class="flex items-center gap-[11px] [padding:10px_12px] rounded-[9px] text-[13.5px] font-medium [color:var(--text)] hover:[background:var(--hover)]" href="#" onClick="{{ ai.go }}"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ai.d }}"></path></svg>{{ ai.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="relative flex items-center" onMouseEnter="{{ openTool }}" onMouseLeave="{{ closeTool }}">
+          <a class="[color:var(--muted)] flex items-center gap-[5px] hover:[color:var(--text)]" href="#">Công cụ<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <sc-if value="{{ toolOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="absolute top-[100%] left-[-10px] [padding-top:6px] z-[40]">
+              <div class="w-[230px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [box-shadow:0_18px_44px_rgba(5,10,25,0.4)] [padding:6px] flex flex-col">
+                <sc-for list="{{ toolItems }}" as="ti" hint-placeholder-count="3">
+                  <a class="flex items-center gap-[11px] [padding:10px_12px] rounded-[9px] text-[13.5px] font-medium [color:var(--text)] hover:[background:var(--hover)]" href="#" onClick="{{ ti.go }}"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ti.d }}"></path></svg>{{ ti.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <a class="[color:var(--muted)] hover:[color:var(--text)]" href="#">Diễn đàn</a>
+      </nav>
+      <div class="flex items-center gap-[16px]">
+        <div class="flex items-center gap-[7px] [background:rgba(61,220,151,0.1)] [border:1px_solid_rgba(61,220,151,0.35)] [padding:6px_12px] rounded-[999px]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div><div class="text-[11.5px] font-bold [color:var(--green)] [letter-spacing:1px]">LIVE</div></div>
+        <div class="[background:#0e3b2e] [color:#34d792] [border:1px_solid_#1d5c47] text-[12.5px] font-bold [padding:6px_16px] rounded-[999px]">Pro</div>
+        <svg class="cursor-pointer [stroke:var(--muted)]" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <div class="cursor-pointer flex items-center [color:var(--muted)]" onClick="{{ toggleTheme }}" title="Đổi giao diện sáng/tối">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2"></path><path d="M12 21v2"></path><path d="M4.22 4.22l1.42 1.42"></path><path d="M18.36 18.36l1.42 1.42"></path><path d="M1 12h2"></path><path d="M21 12h2"></path><path d="M4.22 19.78l1.42-1.42"></path><path d="M18.36 5.64l1.42-1.42"></path></svg></sc-if>
+        </div>
+        <sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+          <div class="flex items-center gap-[8px] cursor-pointer" onClick="{{ doLogout }}" title="Đăng xuất">
+            <div class="w-[34px] h-[34px] rounded-[50%] [background:linear-gradient(135deg,#4c6ef5,#22d3ee)] flex items-center justify-center font-extrabold text-[13px] [color:#ffffff]">{{ authInitial }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notAuthed }}" hint-placeholder-val="{{ true }}">
+          <div class="[background:#4c6ef5] [color:#ffffff] text-[12.5px] font-bold [padding:8px_16px] rounded-[9px] cursor-pointer whitespace-nowrap hover:[background:#5d7dff]" onClick="{{ openLogin }}">Đăng nhập</div>
+        </sc-if>
+      </div>
+    </header>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { mktOpen: false, stkOpen: false, anaOpen: false, toolOpen: false };
+  componentDidMount() {
+    const w = () => { if (window.FV) { this._l = () => this.forceUpdate(); window.addEventListener('fv-auth', this._l); window.addEventListener('fv-theme', this._l); this.forceUpdate(); } else setTimeout(w, 60); }; w();
+  }
+  componentWillUnmount() { if (this._l) { window.removeEventListener('fv-auth', this._l); window.removeEventListener('fv-theme', this._l); } }
+  _pop(key) {
+    const K = key + 'Open', T = '_t' + key;
+    return {
+      [K]: this.state[K] === true,
+      ['open' + key[0].toUpperCase() + key.slice(1)]: () => { clearTimeout(this[T]); this.setState({ [K]: true }); },
+      ['close' + key[0].toUpperCase() + key.slice(1)]: () => { clearTimeout(this[T]); this[T] = setTimeout(() => this.setState({ [K]: false }), 180); }
+    };
+  }
+  renderVals() {
+    if (!window.FV) return {};
+    const mkGo = arr => arr.map(it => ({ ...it, go: e => { if (e && e.preventDefault) e.preventDefault(); FV.go(it.label); } }));
+    const theme = FV.theme(), auth = FV.auth();
+    return Object.assign(
+      this._pop('mkt'), this._pop('stk'), this._pop('ana'), this._pop('tool'),
+      {
+        toggleSb: () => { window.dispatchEvent(new Event('fv-toggle-sidebar')); setTimeout(() => this.forceUpdate(), 80); },
+        sbOpen: localStorage.getItem('dtk-sidebar') === 'open', sbClosed: localStorage.getItem('dtk-sidebar') !== 'open',
+        searchKey: e => { if (e.key === 'Enter') { const v = e.target.value.trim().toUpperCase(); if (/^[A-Z0-9]{3}$/.test(v)) FV.goStock(v); } },
+        mktItems: mkGo(FV.headerMenus.mktItems), stkItems: mkGo(FV.headerMenus.stkItems),
+        anaItems: mkGo(FV.headerMenus.anaItems), toolItems: mkGo(FV.headerMenus.toolItems),
+        isDark: theme === 'dark', isLight: theme === 'light', toggleTheme: () => FV.toggleTheme(),
+        authed: !!auth, notAuthed: !auth, authInitial: (auth || 'U').charAt(0).toUpperCase(),
+        doLogout: () => FV.setAuth(null), openLogin: () => FV.openLogin()
+      });
+  }
+}
+</script>
+</body>
+</html>

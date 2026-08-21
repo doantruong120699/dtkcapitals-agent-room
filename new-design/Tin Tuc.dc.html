@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>(function w(){if(window.tailwind){window.tailwind.config={corePlugins:{preflight:false}}}else{setTimeout(w,30)}})()</script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="./fv-lib.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+<div class="flex [min-height:100vh] [min-width:1440px] [background:var(--bg)] [color:var(--text)] [font-family:'Be_Vietnam_Pro',sans-serif]">
+  <dc-import name="Sidebar" active="Tin tức" style="flex-shrink:0" hint-size="212px,900px"></dc-import>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <dc-import name="Header" style="position:sticky;top:0;z-index:30" hint-size="100%,61px"></dc-import>
+    <main class="flex flex-col gap-[20px] [padding:20px_24px]">
+<div class="flex items-center gap-[14px]">
+  <a class="flex items-center gap-[7px] text-[13px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border)] rounded-[9px] [padding:8px_13px] [background:var(--panel)] hover:[color:var(--text)]" href="Tong%20Quan.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Tổng quan</a>
+  <div class="text-[22px] font-extrabold">{{ pageTitle }}</div>
+  <div class="flex items-center gap-[7px] text-[11px] [color:var(--faint)] [margin-left:auto]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>{{ nowStr }}</div>
+</div>
+<div class="flex gap-[6px] [flex-wrap:wrap]">
+  <sc-for list="{{ cardTabs }}" as="ctb" hint-placeholder-count="5">
+    <div class="text-[12px] font-semibold [padding:7px_12px] rounded-[999px] cursor-pointer" onClick="{{ ctb.click }}" style="background:{{ ctb.bg }};color:{{ ctb.color }};border:1px solid {{ ctb.border }}">{{ ctb.label }}</div>
+  </sc-for>
+</div>
+
+            <div class="grid [grid-template-columns:1fr_1fr] gap-[16px]">
+              <sc-for list="{{ ideaCards }}" as="idc" hint-placeholder-count="4">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px] flex flex-col gap-[10px]">
+                  <div class="flex justify-between items-center"><div class="text-[11px] font-bold [color:var(--link)] [background:var(--active)] [border:1px_solid_var(--activeb)] rounded-[999px] [padding:4px_11px]">{{ idc.tag }}</div><div class="text-[11.5px] [color:var(--faint)]">{{ idc.date }}</div></div>
+                  <div class="text-[15.5px] font-bold [line-height:1.4]">{{ idc.title }}</div>
+                  <div class="text-[13px] [color:var(--muted)] [line-height:1.6]">{{ idc.sum }}</div>
+                  <a class="text-[13px] font-semibold [margin-top:auto]" href="#">Đọc chi tiết →</a>
+                </div>
+              </sc-for>
+            </div>
+          
+    </main>
+    <dc-import name="Footer" hint-size="100%,320px"></dc-import>
+  </div>
+  <dc-import name="ChatWidget" hint-size="1px,1px"></dc-import>
+  <dc-import name="LoginModal" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab: null };
+  componentDidMount() { const w = () => { if (window.FV) FV.boot(this); else setTimeout(w, 60); }; w(); }
+  componentWillUnmount() { if (window.FV) FV.unboot(this); }
+  renderVals() {
+    if (!window.FV) return {};
+    const snap = FV.snap(this);
+    const tabs = Object.keys(FV.cardSets);
+    const cur = this.state.tab || (tabs.includes(FV.param('tab')) ? FV.param('tab') : 'Tin tức');
+    return {
+      snap, nowStr: FV.nowStr(snap.time), pageTitle: cur,
+      cardTabs: tabs.map(l => ({ label: l, click: () => this.setState({ tab: l }), bg: l === cur ? 'var(--active)' : 'transparent', color: l === cur ? 'var(--text)' : 'var(--muted)', border: l === cur ? 'var(--activeb)' : 'var(--border)' })),
+      ideaCards: FV.cardSets[cur]
+    };
+  }
+}
+</script>
+</body>
+</html>

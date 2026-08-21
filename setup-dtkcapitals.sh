@@ -35,9 +35,9 @@ clone_if_missing tdk-capital-fe git@github-doantruong120699:doantruong120699/tdk
 # ---------------------------------------------------------------------------
 sync_repo() {
   local dir="$1"
-  log "[$dir] Checking out dev and pulling latest..."
-  git -C "$dir" checkout dev
-  git -C "$dir" pull origin dev
+  log "[$dir] Checking out master and pulling latest..."
+  git -C "$dir" checkout master
+  git -C "$dir" pull origin master
 }
 
 sync_repo tdk-capital-be

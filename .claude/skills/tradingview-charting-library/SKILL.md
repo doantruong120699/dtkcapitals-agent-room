@@ -228,15 +228,19 @@ The UDF adapter expects these endpoints at the `datafeedURL` base path:
 
 ### `countback` vs `from` (CRITICAL)
 
-Always handle `countback` and prioritize it over `from`:
+Always handle `countback` and prioritize it over `from`. `countback` is a number of **bars**, NOT calendar days — never convert it with `timedelta(days=countback)`. Weekends/holidays mean N days contain fewer than N bars; returning fewer bars than requested makes TradingView mark the whole requested range as loaded, leaving **permanent mid-chart gaps**.
 
 ```python
 # HistoricalPriceService._get_stock_history() — correct pattern
 if countback is not None and countback > 0:
-    from_date = to_date - timedelta(days=countback)
-    query &= Q(trading_date__gte=from_date)
+    queryset = list(
+        StockPriceHistory.objects.filter(query)
+        .order_by("-trading_date")
+        .values_list("trading_date", "open", "high", "low", "close", "volume")[:countback]
+    )
+    queryset.reverse()  # TV requires ascending order
 elif from_timestamp:
-    query &= Q(trading_date__gte=from_date)
+    query &= Q(trading_date__gte=timestamp_to_date(from_timestamp))
 ```
 
 ### Adding a new asset type to `/history`

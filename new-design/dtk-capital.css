@@ -1,0 +1,12 @@
+/* DTK Capital — CSS mà Tailwind không hỗ trợ:
+   CSS variables theming (dark/light), body resets, link colors,
+   ::placeholder, keyframes, theme-scoped overrides */
+body{--bg:#0a101f;--panel:#101a30;--panel2:#0c1426;--navbg:#0c1326;--border:#1b2946;--border2:#17213b;--hair:#121b32;--text:#e9eefa;--muted:#8b99ba;--faint:#5a6a8f;--active:#1c2a52;--activeb:#2a3c6e;--hover:#141e38;--link:#7ea2ff;--dim:#243254;--green:#3ddc97;--red:#ff6b6b;--upg:linear-gradient(160deg,#141e3d,#101731)}
+body.light{--bg:#eef1f7;--panel:#ffffff;--panel2:#f4f6fb;--navbg:#ffffff;--border:#dfe6f0;--border2:#e7ecf4;--hair:#edf0f6;--text:#1a2440;--muted:#5f6c8a;--faint:#8a94ad;--active:#e3e9fb;--activeb:#c3cff2;--hover:#f0f3fa;--link:#3f5edb;--dim:#cdd6e6;--green:#0d9e5e;--red:#d93a3a;--upg:linear-gradient(160deg,#edf1fc,#e2eafc)}
+html,body{margin:0;padding:0;background:var(--bg)}
+a{color:var(--link);text-decoration:none}
+a:hover{color:#aac2ff}
+*{box-sizing:border-box}
+::placeholder{color:var(--faint)}
+body.light .dtk-logo{filter:none !important}
+@keyframes dtkpulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,0.5)}70%{box-shadow:0 0 0 7px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>(function w(){if(window.tailwind){window.tailwind.config={corePlugins:{preflight:false}}}else{setTimeout(w,30)}})()</script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="./fv-lib.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+<div class="flex [min-height:100vh] [min-width:1440px] [background:var(--bg)] [color:var(--text)] [font-family:'Be_Vietnam_Pro',sans-serif]">
+  <dc-import name="Sidebar" active="Giá Vàng" style="flex-shrink:0" hint-size="212px,900px"></dc-import>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <dc-import name="Header" style="position:sticky;top:0;z-index:30" hint-size="100%,61px"></dc-import>
+    <main class="flex flex-col gap-[20px] [padding:20px_24px]">
+<div class="flex items-center gap-[14px]">
+  <a class="flex items-center gap-[7px] text-[13px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border)] rounded-[9px] [padding:8px_13px] [background:var(--panel)] hover:[color:var(--text)]" href="Tong%20Quan.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Tổng quan</a>
+  <div class="text-[22px] font-extrabold">{{ pageTitle }}</div>
+  <div class="flex items-center gap-[7px] text-[11px] [color:var(--faint)] [margin-left:auto]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>{{ nowStr }}</div>
+</div>
+
+            <div class="flex flex-col gap-[16px]">
+              <div class="text-[26px] font-extrabold">Giá vàng hôm nay ngày {{ goldDate }}</div>
+              <div class="[background:var(--active)] [border:1px_solid_var(--activeb)] rounded-[12px] [padding:14px_18px] text-[13px] [line-height:1.7] [color:var(--text)]">Theo dữ liệu DTK Capital (cập nhật lúc {{ goldNow }}), {{ goldSummary1 }} <a href="#">Vàng nhẫn trơn</a>{{ goldSummary2 }}<a href="#">Giá vàng thế giới</a>{{ goldSummary3 }}</div>
+              <div class="grid [grid-template-columns:repeat(3,minmax(0,1fr))] gap-[16px]">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="flex items-baseline gap-[7px] [margin-bottom:16px]"><div class="text-[16.5px] font-extrabold">Giá vàng miếng</div><div class="text-[12px] [color:var(--faint)]">(vnđ/lượng)</div></div>
+                  <div class="grid [grid-template-columns:1fr_1fr] gap-[14px]">
+                    <div class="[border-left:3px_solid_var(--red)] [padding-left:11px]"><div class="text-[18px] font-extrabold [color:var(--red)]">{{ sjcBuy }}</div><div class="text-[12.5px] [color:var(--muted)] [margin-top:3px]">Mua vào</div></div>
+                    <div class="[border-left:3px_solid_var(--green)] [padding-left:11px]"><div class="text-[18px] font-extrabold [color:var(--green)]">{{ sjcSell }}</div><div class="text-[12.5px] [color:var(--muted)] [margin-top:3px]">Bán ra</div></div>
+                  </div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="flex items-baseline gap-[7px] [margin-bottom:16px]"><div class="text-[16.5px] font-extrabold">Giá vàng nhẫn</div><div class="text-[12px] [color:var(--faint)]">(vnđ/lượng)</div></div>
+                  <div class="grid [grid-template-columns:1fr_1fr] gap-[14px]">
+                    <div class="[border-left:3px_solid_var(--red)] [padding-left:11px]"><div class="text-[18px] font-extrabold [color:var(--red)]">{{ ringBuy }}</div><div class="text-[12.5px] [color:var(--muted)] [margin-top:3px]">Mua vào</div></div>
+                    <div class="[border-left:3px_solid_var(--green)] [padding-left:11px]"><div class="text-[18px] font-extrabold [color:var(--green)]">{{ ringSell }}</div><div class="text-[12.5px] [color:var(--muted)] [margin-top:3px]">Bán ra</div></div>
+                  </div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="text-[16.5px] font-extrabold [margin-bottom:16px]">Giá vàng thế giới</div>
+                  <div class="flex items-center gap-[12px] [flex-wrap:wrap]">
+                    <div><div class="flex items-baseline gap-[5px]"><div class="text-[18px] font-extrabold">{{ wOz }}</div><div class="text-[12px] [color:var(--muted)]">USD/ounce</div></div><div class="text-[12px] font-bold [margin-top:3px]" style="color:{{ wChgC }}">{{ wChg }}</div></div>
+                    <div class="text-[15px] [color:var(--faint)]">~</div>
+                    <div><div class="flex items-baseline gap-[5px]"><div class="text-[18px] font-extrabold">{{ wVnd }}</div><div class="text-[12px] [color:var(--muted)]">vnđ/lượng</div></div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Chênh lệch trong nước: <span class="font-bold [color:var(--text)]">{{ wDiff }}</span> vnđ/lượng</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          
+
+            <div class="grid [grid-template-columns:minmax(0,1fr)_330px] gap-[20px] [align-items:start]">
+              <div class="flex flex-col gap-[18px] min-w-0">
+                <div class="text-[20px] font-extrabold">Thống kê giá vàng miếng SJC</div>
+                <div class="grid [grid-template-columns:repeat(3,minmax(0,1fr))] gap-[12px]">
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">GIÁ HIỆN TẠI</div><div class="text-[17px] font-extrabold">{{ gStatCur }}</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">CAO NHẤT LỊCH SỬ</div><div class="text-[17px] font-extrabold">{{ gStatHiAll }}</div><div class="text-[11px] [color:var(--faint)] [margin-top:2px]">02/03/2026</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">CAO NHẤT 52 TUẦN</div><div class="text-[17px] font-extrabold">{{ gStatHi52 }}</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">THẤP NHẤT 52 TUẦN</div><div class="text-[17px] font-extrabold">{{ gStatLo52 }}</div><div class="text-[11px] [color:var(--faint)] [margin-top:2px]">20/08/2025</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">TỪ ĐẦU NĂM</div><div class="text-[17px] font-extrabold" style="color:{{ gStatYtdC }}">{{ gStatYtd }}</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">1 NĂM</div><div class="text-[17px] font-extrabold" style="color:{{ gStatY1C }}">{{ gStatY1 }}</div></div>
+                </div>
+                <div class="text-[11.5px] [color:var(--faint)]">Giá bán vàng miếng SJC 1 lượng · dữ liệu DTK Capital từ 01/01/2012 · Đơn vị: triệu đồng/lượng.</div>
+                <div class="text-[20px] font-extrabold [margin-top:6px]">Biểu đồ giá vàng Việt Nam và Thế Giới</div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:16px_18px]">
+                  <div class="flex items-center gap-[2px] [margin-bottom:14px]">
+                    <sc-for list="{{ goldRanges }}" as="gt" hint-placeholder-count="6">
+                      <div class="text-[12.5px] font-semibold [padding:8px_11px] cursor-pointer" onClick="{{ gt.click }}" style="color:{{ gt.color }};border-bottom:2px solid {{ gt.bb }}">{{ gt.label }}</div>
+                    </sc-for>
+                    <div class="[margin-left:auto] flex gap-[2px] [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:3px]">
+                      <sc-for list="{{ goldUnits }}" as="gu" hint-placeholder-count="2">
+                        <div class="text-[11.5px] font-bold [padding:5px_13px] rounded-[6px] cursor-pointer" onClick="{{ gu.click }}" style="background:{{ gu.bg }};color:{{ gu.color }}">{{ gu.label }}</div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div id="ec-gold" style="width:100%;height:390px"></div>
+                  <div class="flex gap-[22px] [margin-top:14px] [padding-top:12px] [border-top:1px_solid_var(--border2)] text-[12px] [color:var(--muted)] [flex-wrap:wrap]">
+                    <div class="flex items-center gap-[7px]"><div class="w-[16px] h-[3px] [background:#4c6ef5] rounded-[2px]"></div>Vàng miếng</div>
+                    <div class="flex items-center gap-[7px]"><div class="w-[16px] h-[3px] [background:#f2a33c] rounded-[2px]"></div>Vàng nhẫn</div>
+                    <div class="flex items-center gap-[7px]"><div class="w-[16px] h-[3px] [background:#0da95f] rounded-[2px]"></div>Vàng trang sức</div>
+                    <div class="flex items-center gap-[7px]"><div class="w-[16px] h-[3px] [background:#ff6b6b] rounded-[2px]"></div>Vàng thế giới</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-[20px] min-w-0">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+                  <div class="text-[15.5px] font-extrabold [margin-bottom:6px]">Tỷ suất đầu tư tại Việt Nam</div>
+                  <div class="text-[11.5px] [color:var(--muted)] [line-height:1.6] [margin-bottom:12px]">So sánh hiệu quả đầu tư giữa các kênh phổ biến: gửi tiết kiệm, chứng khoán, vàng, ngoại tệ...</div>
+                  <div class="flex gap-[5px] [margin-bottom:18px]">
+                    <sc-for list="{{ invTabs }}" as="iv" hint-placeholder-count="5">
+                      <div class="text-[11px] font-bold [padding:5px_10px] rounded-[7px] cursor-pointer" onClick="{{ iv.click }}" style="background:{{ iv.bg }};color:{{ iv.color }}">{{ iv.label }}</div>
+                    </sc-for>
+                  </div>
+                  <div class="flex items-end gap-[14px] h-[200px] [padding:0_4px] [border-bottom:1px_solid_var(--border2)]">
+                    <sc-for list="{{ invBars }}" as="ib2" hint-placeholder-count="4">
+                      <div class="flex-1 flex flex-col items-center justify-end gap-[6px] h-[100%]">
+                        <div class="text-[11px] font-bold">{{ ib2.val }}</div>
+                        <div class="w-[70%] [background:#7ea2ff] [border-radius:4px_4px_0_0] [transition:height_0.4s]" style="height:{{ ib2.h }}"></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div class="flex gap-[14px] [padding:8px_4px_0]">
+                    <sc-for list="{{ invBars }}" as="ib3" hint-placeholder-count="4">
+                      <div class="flex-1 text-center text-[10.5px] [color:var(--muted)] [line-height:1.45]">{{ ib3.l1 }}<br>{{ ib3.l2 }}</div>
+                    </sc-for>
+                  </div>
+                  <div class="text-[10.5px] [color:var(--faint)] [line-height:1.6] [margin-top:12px]">Dữ liệu được DTK Capital tổng hợp và tính toán cho mục đích cung cấp thông tin tham khảo.</div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+                  <div class="flex items-center gap-[6px] text-[15.5px] font-extrabold [margin-bottom:4px]">Góc nhìn chuyên gia<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></div>
+                  <sc-for list="{{ expertRows }}" as="ex" hint-placeholder-count="4">
+                    <div class="[padding:12px_0] [border-bottom:1px_solid_var(--hair)]">
+                      <div class="text-[12.5px] font-semibold [line-height:1.5] [color:var(--text)]"><span class="[color:#f2a33c] font-extrabold">▸</span> {{ ex.title }}</div>
+                      <div class="text-[11px] [color:var(--faint)] [margin-top:5px]">{{ ex.date }} · Nguồn <span class="[color:var(--link)] font-bold">{{ ex.src }}</span></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          
+    </main>
+    <dc-import name="Footer" hint-size="100%,320px"></dc-import>
+  </div>
+  <dc-import name="ChatWidget" hint-size="1px,1px"></dc-import>
+  <dc-import name="LoginModal" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { goldRange: '1Y', goldUnit: 'VND', invRange: '5Y' };
+  componentDidMount() { const w = () => { if (window.FV) FV.boot(this); else setTimeout(w, 60); }; w(); }
+  componentWillUnmount() { if (window.FV) FV.unboot(this); }
+  _sync() {
+    FV.ecFor(this, 'ec-gold', () => FV.optGold(this._goldCD, FV.pal()));
+  }
+
+  renderVals() {
+    if (!window.FV) return {};
+    const snap = FV.snap(this);
+    FV.sched(this);
+    return Object.assign({ snap, nowStr: FV.nowStr(snap.time) }, { pageTitle: 'Giá Vàng' }, FV.goldVals(this, snap, FV.nowStr(snap.time)));
+  }
+}
+</script>
+</body>
+</html>

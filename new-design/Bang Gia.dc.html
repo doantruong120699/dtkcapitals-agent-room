@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>(function w(){if(window.tailwind){window.tailwind.config={corePlugins:{preflight:false}}}else{setTimeout(w,30)}})()</script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="./fv-lib.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+<div class="flex [min-height:100vh] [min-width:1440px] [background:var(--bg)] [color:var(--text)] [font-family:'Be_Vietnam_Pro',sans-serif]">
+  <dc-import name="Sidebar" active="Bảng giá thông minh" style="flex-shrink:0" hint-size="212px,900px"></dc-import>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <dc-import name="Header" style="position:sticky;top:0;z-index:30" hint-size="100%,61px"></dc-import>
+    <main class="flex flex-col gap-[20px] [padding:20px_24px]">
+<div class="flex items-center gap-[14px]">
+  <a class="flex items-center gap-[7px] text-[13px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border)] rounded-[9px] [padding:8px_13px] [background:var(--panel)] hover:[color:var(--text)]" href="Tong%20Quan.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Tổng quan</a>
+  <div class="text-[22px] font-extrabold">{{ pageTitle }}</div>
+  <div class="flex items-center gap-[7px] text-[11px] [color:var(--faint)] [margin-left:auto]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>{{ nowStr }}</div>
+</div>
+
+            <div class="grid [grid-template-columns:repeat(auto-fit,minmax(250px,1fr))] gap-[14px]">
+              <sc-for list="{{ boardCols }}" as="bc" hint-placeholder-count="7">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:12px_10px] min-w-0">
+                  <div class="flex items-center gap-[8px] [padding:0_4px_10px] [border-bottom:1px_solid_var(--border2)]">
+                    <div class="w-[26px] h-[26px] rounded-[7px] [background:var(--active)] flex items-center justify-center shrink-0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ bc.d }}"></path></svg></div>
+                    <div class="text-[12px] font-extrabold [letter-spacing:0.3px] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]">{{ bc.name }}</div>
+                    <div class="text-[11.5px] font-bold [margin-left:auto] whitespace-nowrap" style="color:{{ bc.pc }}">{{ bc.pct }}</div>
+                  </div>
+                  <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] text-[10px] [color:var(--faint)] font-semibold [padding:8px_6px_5px]"><div>Mã</div><div class="text-right">Giá</div><div class="text-right">+/-</div><div class="text-right">%</div></div>
+                  <div class="flex flex-col gap-[3px]">
+                    <sc-for list="{{ bc.rows }}" as="br" hint-placeholder-count="8">
+                      <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] text-[11.5px] [padding:6px] rounded-[6px] items-center" style="background:{{ br.bg }}">
+                        <div class="font-extrabold" style="color:{{ br.c }}">{{ br.code }}</div>
+                        <div class="text-right font-semibold">{{ br.price }}</div>
+                        <div class="text-right font-semibold" style="color:{{ br.c }}">{{ br.chg }}</div>
+                        <div class="text-right font-bold" style="color:{{ br.c }}">{{ br.pct }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          
+    </main>
+    <dc-import name="Footer" hint-size="100%,320px"></dc-import>
+  </div>
+  <dc-import name="ChatWidget" hint-size="1px,1px"></dc-import>
+  <dc-import name="LoginModal" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  componentDidMount() { const w = () => { if (window.FV) FV.boot(this); else setTimeout(w, 60); }; w(); }
+  componentWillUnmount() { if (window.FV) FV.unboot(this); }
+
+
+  renderVals() {
+    if (!window.FV) return {};
+    const snap = FV.snap(this);
+    FV.sched(this);
+    return Object.assign({ snap, nowStr: FV.nowStr(snap.time) }, { pageTitle: 'Bảng giá thông minh', boardCols: FV.boardCols(snap, FV.theme()) });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>(function w(){if(window.tailwind){window.tailwind.config={corePlugins:{preflight:false}}}else{setTimeout(w,30)}})()</script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="./fv-lib.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+<div class="flex [min-height:100vh] [min-width:1440px] [background:var(--bg)] [color:var(--text)] [font-family:'Be_Vietnam_Pro',sans-serif]">
+  <dc-import name="Sidebar" active="Cài đặt" style="flex-shrink:0" hint-size="212px,900px"></dc-import>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <dc-import name="Header" style="position:sticky;top:0;z-index:30" hint-size="100%,61px"></dc-import>
+    <main class="flex flex-col gap-[20px] [padding:20px_24px]">
+<div class="flex items-center gap-[14px]">
+  <a class="flex items-center gap-[7px] text-[13px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border)] rounded-[9px] [padding:8px_13px] [background:var(--panel)] hover:[color:var(--text)]" href="Tong%20Quan.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Tổng quan</a>
+  <div class="text-[22px] font-extrabold">{{ pageTitle }}</div>
+  <div class="flex items-center gap-[7px] text-[11px] [color:var(--faint)] [margin-left:auto]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>{{ nowStr }}</div>
+</div>
+
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:6px_22px] [max-width:680px]">
+              <div class="flex items-center justify-between gap-[14px] [padding:16px_0] [border-bottom:1px_solid_var(--hair)]">
+                <div><div class="text-[14px] font-semibold">Giao diện tối</div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Chuyển đổi giữa nền tối và nền sáng</div></div>
+                <div class="w-[46px] h-[26px] rounded-[999px] relative cursor-pointer [transition:background_0.25s] shrink-0" onClick="{{ toggleTheme }}" style="background:{{ swBg }}"><div class="absolute top-[3px] w-[20px] h-[20px] rounded-[50%] [background:#ffffff] [transition:left_0.25s]" style="left:{{ swLeft }}"></div></div>
+              </div>
+              <div class="flex items-center justify-between gap-[14px] [padding:16px_0] [border-bottom:1px_solid_var(--hair)]">
+                <div><div class="text-[14px] font-semibold">Dữ liệu realtime</div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Cập nhật giá và chỉ số trực tiếp qua DataFeed</div></div>
+                <div class="flex items-center gap-[7px] [background:rgba(61,220,151,0.1)] [border:1px_solid_rgba(61,220,151,0.35)] [padding:5px_12px] rounded-[999px] shrink-0"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div><div class="text-[11.5px] font-bold [color:var(--green)]">Đang bật</div></div>
+              </div>
+              <div class="flex items-center justify-between gap-[14px] [padding:16px_0] [border-bottom:1px_solid_var(--hair)]">
+                <div><div class="text-[14px] font-semibold">Ngôn ngữ</div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Ngôn ngữ hiển thị của ứng dụng</div></div>
+                <div class="flex items-center gap-[7px] [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:8px_13px] text-[12.5px] font-semibold cursor-pointer shrink-0 hover:[border-color:#4c6ef5]">Tiếng Việt<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+              </div>
+              <div class="flex items-center justify-between gap-[14px] [padding:16px_0]">
+                <div><div class="text-[14px] font-semibold">Thông báo biến động giá</div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Cảnh báo khi cổ phiếu theo dõi biến động mạnh</div></div>
+                <div class="w-[46px] h-[26px] rounded-[999px] [background:#4c6ef5] relative cursor-pointer shrink-0"><div class="absolute top-[3px] left-[23px] w-[20px] h-[20px] rounded-[50%] [background:#ffffff]"></div></div>
+              </div>
+            </div>
+          
+    </main>
+    <dc-import name="Footer" hint-size="100%,320px"></dc-import>
+  </div>
+  <dc-import name="ChatWidget" hint-size="1px,1px"></dc-import>
+  <dc-import name="LoginModal" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {};
+  componentDidMount() { const w = () => { if (window.FV) FV.boot(this); else setTimeout(w, 60); }; w(); }
+  componentWillUnmount() { if (window.FV) FV.unboot(this); }
+
+
+  renderVals() {
+    if (!window.FV) return {};
+    const snap = FV.snap(this);
+    FV.sched(this);
+    return Object.assign({ snap, nowStr: FV.nowStr(snap.time) }, { pageTitle: 'Cài đặt', toggleTheme: () => FV.toggleTheme(), swBg: FV.theme() === 'dark' ? '#4c6ef5' : 'var(--dim)', swLeft: FV.theme() === 'dark' ? '23px' : '3px' });
+  }
+}
+</script>
+</body>
+</html>

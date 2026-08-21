@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>(function w(){if(window.tailwind){window.tailwind.config={corePlugins:{preflight:false}}}else{setTimeout(w,30)}})()</script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="./fv-lib.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+<div class="flex [min-height:100vh] [min-width:1440px] [background:var(--bg)] [color:var(--text)] [font-family:'Be_Vietnam_Pro',sans-serif]">
+  <dc-import name="Sidebar" active="Top cổ phiếu" style="flex-shrink:0" hint-size="212px,900px"></dc-import>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <dc-import name="Header" style="position:sticky;top:0;z-index:30" hint-size="100%,61px"></dc-import>
+    <main class="flex flex-col gap-[20px] [padding:20px_24px]">
+<div class="flex items-center gap-[14px]">
+  <a class="flex items-center gap-[7px] text-[13px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border)] rounded-[9px] [padding:8px_13px] [background:var(--panel)] hover:[color:var(--text)]" href="Tong%20Quan.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Tổng quan</a>
+  <div class="text-[22px] font-extrabold">{{ pageTitle }}</div>
+  <div class="flex items-center gap-[7px] text-[11px] [color:var(--faint)] [margin-left:auto]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>{{ nowStr }}</div>
+</div>
+
+            <div class="grid [grid-template-columns:repeat(3,minmax(0,1fr))] gap-[16px] [align-items:start]">
+              <sc-for list="{{ topPanels }}" as="pn" hint-placeholder-count="3">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] overflow-hidden min-w-0">
+                  <div class="[padding:15px_16px] flex items-center gap-[11px] [color:#ffffff]" style="background:{{ pn.hbg }}">
+                    <div class="w-[32px] h-[32px] rounded-[9px] [background:rgba(255,255,255,0.16)] flex items-center justify-center shrink-0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ pn.ic }}"></path></svg></div>
+                    <div class="text-[14.5px] font-extrabold [letter-spacing:0.4px]">{{ pn.title }}</div>
+                  </div>
+                  <div class="flex items-center gap-[4px] [padding:0_12px] [border-bottom:1px_solid_var(--border2)]">
+                    <sc-for list="{{ pn.tabs }}" as="tb" hint-placeholder-count="3">
+                      <div class="text-[12.5px] font-bold [padding:11px_12px] cursor-pointer" onClick="{{ tb.click }}" style="color:{{ tb.color }};border-bottom:2px solid {{ tb.bb }}">{{ tb.label }}</div>
+                    </sc-for>
+                    <div class="[margin-left:auto] flex items-center gap-[6px] text-[11.5px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:5px_10px] cursor-pointer hover:[color:var(--text)] hover:[border-color:var(--activeb)]"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"></path></svg>Bộ lọc</div>
+                  </div>
+                  <div class="[padding:4px_12px_0]">
+                    <div class="grid gap-[6px] [padding:9px_2px] [border-bottom:1px_solid_var(--border2)]" style="grid-template-columns:{{ pn.grid }}">
+                      <sc-for list="{{ pn.heads }}" as="hd" hint-placeholder-count="6"><div class="text-[10.5px] [color:var(--faint)] font-bold whitespace-nowrap overflow-hidden" style="text-align:{{ hd.al }}">{{ hd.t }}</div></sc-for>
+                    </div>
+                    <sc-for list="{{ pn.rows }}" as="rw" hint-placeholder-count="10">
+                      <div class="grid gap-[6px] [padding:10px_2px] [border-bottom:1px_solid_var(--hair)] items-center hover:[background:var(--hover)]" style="grid-template-columns:{{ pn.grid }}">
+                        <sc-for list="{{ rw.cells }}" as="cl" hint-placeholder-count="6"><div class="text-[12px] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]" style="text-align:{{ cl.al }};color:{{ cl.c }};font-weight:{{ cl.fw }}">{{ cl.t }}</div></sc-for>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div class="[margin:12px] rounded-[9px] [padding:10px_0] flex items-center justify-center gap-[8px] text-[13px] font-bold cursor-pointer hover:[background:var(--hover)]" style="border:1px solid {{ pn.ac }};color:{{ pn.ac }}">Xem thêm<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></div>
+                </div>
+              </sc-for>
+            </div>
+          
+    </main>
+    <dc-import name="Footer" hint-size="100%,320px"></dc-import>
+  </div>
+  <dc-import name="ChatWidget" hint-size="1px,1px"></dc-import>
+  <dc-import name="LoginModal" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { topEx: ['HOSE', 'HOSE', 'HOSE'] };
+  componentDidMount() { const w = () => { if (window.FV) FV.boot(this); else setTimeout(w, 60); }; w(); }
+  componentWillUnmount() { if (window.FV) FV.unboot(this); }
+
+
+  renderVals() {
+    if (!window.FV) return {};
+    const snap = FV.snap(this);
+    FV.sched(this);
+    return Object.assign({ snap, nowStr: FV.nowStr(snap.time) }, { pageTitle: 'Top cổ phiếu', topPanels: FV.topPanels(this, snap) });
+  }
+}
+</script>
+</body>
+</html>

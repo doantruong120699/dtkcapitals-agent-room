@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>(function w(){if(window.tailwind){window.tailwind.config={corePlugins:{preflight:false}}}else{setTimeout(w,30)}})()</script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+<div class="flex [min-height:100vh] [min-width:1440px] [background:var(--bg)] [color:var(--text)] [font-family:'Be_Vietnam_Pro',sans-serif]">
+  <sc-if value="{{ sbClosed }}" hint-placeholder-val="{{ true }}">
+  <aside class="w-[64px] shrink-0 [background:var(--navbg)] [border-right:1px_solid_var(--border2)] flex flex-col items-center sticky top-[0] h-[100vh] overflow-y-auto [scrollbar-width:none] [padding:14px_0] gap-[4px]">
+    <div class="w-[38px] h-[38px] rounded-[10px] [background:linear-gradient(135deg,#f2a33c,#c47a12)] flex items-center justify-center font-extrabold text-[17px] [color:#ffffff] cursor-pointer [margin-bottom:10px] shrink-0" onClick="{{ toggleSb }}" title="Mở rộng menu">D</div>
+    <div class="w-[42px] h-[42px] rounded-[10px] flex items-center justify-center cursor-pointer shrink-0" onClick="{{ goHome }}" title="Tổng quan" style="background:{{ tqBg }};color:{{ tqColor }};border:1px solid {{ tqBorder }}" style-hover="background:var(--hover);color:var(--text)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10"></path></svg></div>
+    <sc-for list="{{ sideA }}" as="mn" hint-placeholder-count="3">
+      <div class="w-[42px] h-[42px] rounded-[10px] flex items-center justify-center cursor-pointer shrink-0" onClick="{{ mn.go }}" title="{{ mn.label }}" style="background:{{ mn.bg }};color:{{ mn.color }};border:1px solid {{ mn.border }}" style-hover="background:var(--hover);color:var(--text)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ mn.d }}"></path></svg></div>
+    </sc-for>
+    <div class="w-[30px] h-[1px] [background:var(--border2)] [margin:6px_0] shrink-0"></div>
+    <sc-for list="{{ sideB }}" as="mn2" hint-placeholder-count="3">
+      <div class="w-[42px] h-[42px] rounded-[10px] flex items-center justify-center cursor-pointer shrink-0" onClick="{{ mn2.go }}" title="{{ mn2.label }}" style="background:{{ mn2.bg }};color:{{ mn2.color }};border:1px solid {{ mn2.border }}" style-hover="background:var(--hover);color:var(--text)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ mn2.d }}"></path></svg></div>
+    </sc-for>
+    <div class="w-[30px] h-[1px] [background:var(--border2)] [margin:6px_0] shrink-0"></div>
+    <sc-for list="{{ sideC }}" as="mn3" hint-placeholder-count="2">
+      <div class="w-[42px] h-[42px] rounded-[10px] flex items-center justify-center cursor-pointer shrink-0" onClick="{{ mn3.go }}" title="{{ mn3.label }}" style="background:{{ mn3.bg }};color:{{ mn3.color }};border:1px solid {{ mn3.border }}" style-hover="background:var(--hover);color:var(--text)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ mn3.d }}"></path></svg></div>
+    </sc-for>
+    <div class="flex-1"></div>
+    <sc-if value="{{ showUpgrade }}" hint-placeholder-val="{{ true }}">
+      <div class="w-[42px] h-[42px] rounded-[50%] [background:var(--active)] [border:1px_solid_var(--activeb)] flex items-center justify-center cursor-pointer shrink-0 hover:[background:var(--hover)]" title="Nâng cấp trải nghiệm"><svg class="[stroke:var(--link)]" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"></path><path d="M2 9h20"></path><path d="M12 21L8 9l4-6 4 6z"></path></svg></div>
+    </sc-if>
+  </aside>
+  </sc-if>
+  <sc-if value="{{ sbOpen }}" hint-placeholder-val="{{ false }}">
+  <aside class="w-[212px] shrink-0 [background:var(--navbg)] [border-right:1px_solid_var(--border2)] flex flex-col sticky top-[0] h-[100vh] overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--dim)_transparent]">
+    <div class="flex items-center [padding:16px_14px_12px]">
+      <img src="./dtk-logo.png" alt="DTK Capital — Intelligent Investing" class="dtk-logo w-[170px] h-[auto] [filter:brightness(1.5)_saturate(1.05)]"></img>
+    </div>
+    <nav class="flex flex-col gap-[2px] [padding:4px_10px]">
+      <div class="flex items-center gap-[12px] [padding:10px_13px] rounded-[10px] text-[14px] font-semibold cursor-pointer" onClick="{{ goHome }}" style="background:{{ tqBg }};color:{{ tqColor }};border:1px solid {{ tqBorder }}" style-hover="background:var(--hover);color:var(--text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10"></path></svg>Tổng quan</div>
+      <sc-for list="{{ sideA }}" as="sn" hint-placeholder-count="3">
+        <div class="flex items-center gap-[12px] [padding:10px_13px] rounded-[10px] text-[14px] cursor-pointer" onClick="{{ sn.go }}" style="background:{{ sn.bg }};color:{{ sn.color }};font-weight:{{ sn.fw }};border:1px solid {{ sn.border }}" style-hover="background:var(--hover);color:var(--text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ sn.d }}"></path></svg>{{ sn.label }}</div>
+      </sc-for>
+      <div class="h-[1px] [background:var(--border2)] [margin:10px_6px]"></div>
+      <sc-for list="{{ sideB }}" as="sn2" hint-placeholder-count="3">
+        <div class="flex items-center gap-[12px] [padding:10px_13px] rounded-[10px] text-[14px] cursor-pointer" onClick="{{ sn2.go }}" style="background:{{ sn2.bg }};color:{{ sn2.color }};font-weight:{{ sn2.fw }};border:1px solid {{ sn2.border }}" style-hover="background:var(--hover);color:var(--text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ sn2.d }}"></path></svg>{{ sn2.label }}</div>
+      </sc-for>
+      <div class="h-[1px] [background:var(--border2)] [margin:10px_6px]"></div>
+      <sc-for list="{{ sideC }}" as="sn3" hint-placeholder-count="2">
+        <div class="flex items-center gap-[12px] [padding:10px_13px] rounded-[10px] text-[14px] cursor-pointer" onClick="{{ sn3.go }}" style="background:{{ sn3.bg }};color:{{ sn3.color }};font-weight:{{ sn3.fw }};border:1px solid {{ sn3.border }}" style-hover="background:var(--hover);color:var(--text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ sn3.d }}"></path></svg>{{ sn3.label }}</div>
+      </sc-for>
+    </nav>
+    <div class="flex-1"></div>
+    <sc-if value="{{ showUpgrade }}" hint-placeholder-val="{{ true }}">
+      <div class="[margin:14px] [padding:18px_16px] rounded-[14px] [background:var(--upg)] [border:1px_solid_var(--activeb)] text-center">
+        <div class="w-[44px] h-[44px] rounded-[50%] [background:var(--active)] flex items-center justify-center [margin:0_auto_10px]"><svg class="[stroke:var(--link)]" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"></path><path d="M2 9h20"></path><path d="M12 21L8 9l4-6 4 6z"></path></svg></div>
+        <div class="text-[14px] font-bold [margin-bottom:6px]">Nâng cấp trải nghiệm</div>
+        <div class="text-[11.5px] [color:var(--muted)] [line-height:1.55] [margin-bottom:12px]">Truy cập dữ liệu nâng cao, công cụ phân tích chuyên sâu và nhiều tính năng độc quyền.</div>
+        <div class="[background:#1f9d63] [color:#fff] text-[13px] font-semibold [padding:9px_0] rounded-[9px] cursor-pointer hover:[background:#25b673]">Nâng cấp ngay</div>
+      </div>
+    </sc-if>
+  </aside>
+  </sc-if>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="flex items-center gap-[18px] [padding:12px_24px] [border-bottom:1px_solid_var(--border2)] [background:var(--bg)] sticky top-[0] z-[20]">
+      <div class="w-[36px] h-[36px] rounded-[9px] [border:1px_solid_var(--border)] [background:var(--panel)] flex items-center justify-center cursor-pointer [color:var(--muted)] shrink-0 hover:[color:var(--text)] hover:[border-color:var(--activeb)]" onClick="{{ toggleSb }}" title="Ẩn/hiện menu">
+        <sc-if value="{{ sbOpen }}" hint-placeholder-val="{{ true }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="M15 11l-2 1.5 2 1.5"></path></svg></sc-if>
+        <sc-if value="{{ sbClosed }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="M13 11l2 1.5-2 1.5"></path></svg></sc-if>
+      </div>
+      <div class="flex items-center gap-[10px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[10px] [padding:9px_14px] w-[300px]">
+        <svg class="[stroke:var(--faint)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        <input class="[background:none] [border:none] [outline:none] [color:var(--text)] [font-family:inherit] text-[13px] w-[100%]" onKeyDown="{{ searchKey }}" placeholder="Tìm mã CK (VD: FPT) rồi nhấn Enter..."></input>
+      </div>
+      <nav class="flex items-center gap-[26px] flex-1 text-[14.5px]">
+        <div class="relative flex items-center" onMouseEnter="{{ openMkt }}" onMouseLeave="{{ closeMkt }}">
+          <a class="[color:var(--text)] font-semibold [padding:14px_0] [border-bottom:2px_solid_#4c6ef5] flex items-center gap-[5px]" href="#">Thị trường<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <sc-if value="{{ mktOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="absolute top-[100%] left-[-10px] [padding-top:6px] z-[40]">
+              <div class="w-[230px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [box-shadow:0_18px_44px_rgba(5,10,25,0.4)] [padding:6px] flex flex-col">
+                <sc-for list="{{ mktItems }}" as="mi" hint-placeholder-count="5">
+                  <a class="flex items-center gap-[11px] [padding:10px_12px] rounded-[9px] text-[13.5px] font-medium [color:var(--text)] hover:[background:var(--hover)]" href="#" onClick="{{ mi.go }}"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ mi.d }}"></path></svg>{{ mi.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="relative flex items-center" onMouseEnter="{{ openStk }}" onMouseLeave="{{ closeStk }}">
+          <a class="[color:var(--muted)] flex items-center gap-[5px] hover:[color:var(--text)]" href="#">Cổ phiếu<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <sc-if value="{{ stkOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="absolute top-[100%] left-[-10px] [padding-top:6px] z-[40]">
+              <div class="w-[230px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [box-shadow:0_18px_44px_rgba(5,10,25,0.4)] [padding:6px] flex flex-col">
+                <sc-for list="{{ stkItems }}" as="si" hint-placeholder-count="4">
+                  <a class="flex items-center gap-[11px] [padding:10px_12px] rounded-[9px] text-[13.5px] font-medium [color:var(--text)] hover:[background:var(--hover)]" href="#" onClick="{{ si.go }}"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ si.d }}"></path></svg>{{ si.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <a class="[color:var(--muted)] hover:[color:var(--text)]" href="#">Tin tức</a>
+        <div class="relative flex items-center" onMouseEnter="{{ openAna }}" onMouseLeave="{{ closeAna }}">
+          <a class="[color:var(--muted)] flex items-center gap-[5px] hover:[color:var(--text)]" href="#">Phân tích<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <sc-if value="{{ anaOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="absolute top-[100%] left-[-10px] [padding-top:6px] z-[40]">
+              <div class="w-[250px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [box-shadow:0_18px_44px_rgba(5,10,25,0.4)] [padding:6px] flex flex-col">
+                <sc-for list="{{ anaItems }}" as="ai" hint-placeholder-count="2">
+                  <a class="flex items-center gap-[11px] [padding:10px_12px] rounded-[9px] text-[13.5px] font-medium [color:var(--text)] hover:[background:var(--hover)]" href="#" onClick="{{ ai.go }}"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ai.d }}"></path></svg>{{ ai.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="relative flex items-center" onMouseEnter="{{ openTool }}" onMouseLeave="{{ closeTool }}">
+          <a class="[color:var(--muted)] flex items-center gap-[5px] hover:[color:var(--text)]" href="#">Công cụ<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <sc-if value="{{ toolOpen }}" hint-placeholder-val="{{ false }}">
+            <div class="absolute top-[100%] left-[-10px] [padding-top:6px] z-[40]">
+              <div class="w-[230px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [box-shadow:0_18px_44px_rgba(5,10,25,0.4)] [padding:6px] flex flex-col">
+                <sc-for list="{{ toolItems }}" as="ti" hint-placeholder-count="3">
+                  <a class="flex items-center gap-[11px] [padding:10px_12px] rounded-[9px] text-[13.5px] font-medium [color:var(--text)] hover:[background:var(--hover)]" href="#" onClick="{{ ti.go }}"><svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ti.d }}"></path></svg>{{ ti.label }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <a class="[color:var(--muted)] hover:[color:var(--text)]" href="#">Diễn đàn</a>
+      </nav>
+      <div class="flex items-center gap-[16px]">
+        <div class="flex items-center gap-[7px] [background:rgba(61,220,151,0.1)] [border:1px_solid_rgba(61,220,151,0.35)] [padding:6px_12px] rounded-[999px]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div><div class="text-[11.5px] font-bold [color:var(--green)] [letter-spacing:1px]">LIVE</div></div>
+        <div class="[background:#0e3b2e] [color:#34d792] [border:1px_solid_#1d5c47] text-[12.5px] font-bold [padding:6px_16px] rounded-[999px]">Pro</div>
+        <svg class="cursor-pointer [stroke:var(--muted)]" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <div class="cursor-pointer flex items-center [color:var(--muted)]" onClick="{{ toggleTheme }}" title="Đổi giao diện sáng/tối">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2"></path><path d="M12 21v2"></path><path d="M4.22 4.22l1.42 1.42"></path><path d="M18.36 18.36l1.42 1.42"></path><path d="M1 12h2"></path><path d="M21 12h2"></path><path d="M4.22 19.78l1.42-1.42"></path><path d="M18.36 5.64l1.42-1.42"></path></svg></sc-if>
+        </div>
+        <sc-if value="{{ authed }}" hint-placeholder-val="{{ false }}">
+          <div class="flex items-center gap-[8px] cursor-pointer" onClick="{{ doLogout }}" title="Đăng xuất">
+            <div class="w-[34px] h-[34px] rounded-[50%] [background:linear-gradient(135deg,#4c6ef5,#22d3ee)] flex items-center justify-center font-extrabold text-[13px] [color:#ffffff]">{{ authInitial }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notAuthed }}" hint-placeholder-val="{{ true }}">
+          <div class="[background:#4c6ef5] [color:#ffffff] text-[12.5px] font-bold [padding:8px_16px] rounded-[9px] cursor-pointer whitespace-nowrap hover:[background:#5d7dff]" onClick="{{ openLogin }}">Đăng nhập</div>
+        </sc-if>
+      </div>
+    </header>
+    <div class="grid gap-[20px] [padding:20px_24px] [align-items:start]" style="grid-template-columns:minmax(0,1fr) {{ railCol }}">
+      <main class="flex flex-col gap-[20px] min-w-0">
+        <sc-if value="{{ onDash }}" hint-placeholder-val="{{ true }}">
+        <div class="relative h-[255px] rounded-[16px] overflow-hidden [border:1px_solid_var(--border)] [background:#0d1630]">
+          <image-slot style="position:absolute;inset:0;width:100%;height:100%" id="hero-bg" shape="rect" placeholder="Thả ảnh nền (skyline + biểu đồ nến) vào đây"></image-slot>
+          <div class="absolute inset-0 [background:linear-gradient(90deg,rgba(8,13,28,0.92)_0%,rgba(8,13,28,0.55)_45%,rgba(8,13,28,0)_75%)] [pointer-events:none]"></div>
+          <div class="absolute left-[32px] top-[0] bottom-[0] flex flex-col justify-center gap-[8px] [pointer-events:none] [color:#fff]">
+            <div class="text-[30px] font-extrabold">Tổng quan thị trường</div>
+            <div class="text-[14px] [color:rgba(255,255,255,0.78)]">Dữ liệu trực tiếp · {{ nowStr }}</div>
+            <div class="flex gap-[12px] [margin-top:14px]">
+              <div class="[background:#4c6ef5] [color:#fff] text-[13.5px] font-semibold [padding:11px_20px] rounded-[10px] cursor-pointer [pointer-events:auto] hover:[background:#5d7dff]">Xem chi tiết thị trường</div>
+              <div class="[background:rgba(16,26,48,0.8)] [border:1px_solid_rgba(255,255,255,0.28)] [color:#fff] text-[13.5px] font-semibold [padding:11px_20px] rounded-[10px] cursor-pointer [pointer-events:auto] hover:[background:#182444]">Phân tích kỹ thuật</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid [grid-template-columns:repeat(4,minmax(0,1fr))] gap-[16px]">
+          <sc-for list="{{ idxCards }}" as="c" hint-placeholder-count="4">
+            <div class="[border:1px_solid_var(--border)] rounded-[14px] [padding:16px_18px] flex justify-between items-center gap-[8px] [transition:background_0.5s]" style="background:{{ c.bg }}">
+              <div><div class="text-[12px] [color:var(--muted)] font-semibold [margin-bottom:6px]">{{ c.code }}</div><div class="text-[21px] font-extrabold">{{ c.val }}</div><div class="text-[12.5px] font-semibold [margin-top:4px]" style="color:{{ c.dc }}">{{ c.delta }}</div></div>
+              <svg class="h-[38px] [flex:1_1_40px] min-w-0 [max-width:96px]" viewBox="0 0 110 36" preserveAspectRatio="none"><polyline points="{{ c.pts }}" fill="none" stroke="{{ c.sc }}" stroke-width="2"></polyline></svg>
+            </div>
+          </sc-for>
+        </div>
+        <div class="grid [grid-template-columns:1.32fr_1fr] gap-[20px] items-stretch">
+          <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px] min-w-0">
+            <div class="flex justify-between items-center [margin-bottom:14px]">
+              <div class="text-[16.5px] font-bold">Biến động thị trường</div>
+              <div class="flex gap-[2px] [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:3px]">
+                <sc-for list="{{ ctypeTabs }}" as="ct" hint-placeholder-count="3">
+                  <div class="w-[30px] h-[26px] rounded-[6px] cursor-pointer flex items-center justify-center" onClick="{{ ct.click }}" title="{{ ct.tip }}" style="background:{{ ct.bg }};color:{{ ct.color }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ct.d }}"></path></svg></div>
+                </sc-for>
+              </div>
+            </div>
+            <div class="flex gap-[8px] [margin-bottom:14px]">
+              <sc-for list="{{ chartTabs }}" as="t" hint-placeholder-count="3">
+                <div class="text-[12.5px] font-semibold [padding:7px_13px] rounded-[8px] cursor-pointer" onClick="{{ t.click }}" style="background:{{ t.bg }};color:{{ t.color }};border:1px solid {{ t.border }}">{{ t.label }}</div>
+              </sc-for>
+            </div>
+            <div class="flex items-center justify-between gap-[10px] [flex-wrap:wrap] [margin-bottom:10px]">
+              <div class="flex items-baseline gap-[10px]"><div class="text-[24px] font-extrabold">{{ bigVal }}</div><div class="text-[13px] font-semibold" style="color:{{ bigColor }}">{{ bigDelta }}</div></div>
+              <div class="flex gap-[4px] [background:var(--panel2)] [border:1px_solid_var(--border)] rounded-[8px] [padding:3px]">
+                <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="6">
+                  <div class="text-[11.5px] font-semibold [padding:5px_9px] rounded-[6px] cursor-pointer" onClick="{{ r.click }}" style="background:{{ r.bg }};color:{{ r.color }}">{{ r.label }}</div>
+                </sc-for>
+              </div>
+            </div>
+            <div id="ec-main" style="width:100%;height:310px"></div>
+          </div>
+          <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px] flex flex-col min-w-0">
+            <div class="text-[16.5px] font-bold [margin-bottom:14px]">Top tăng/giảm nổi bật</div>
+            <div class="flex gap-[6px] [margin-bottom:14px] [flex-wrap:wrap]">
+              <sc-for list="{{ moverTabs }}" as="m" hint-placeholder-count="3">
+                <div class="text-[12px] font-semibold [padding:7px_12px] rounded-[999px] cursor-pointer" onClick="{{ m.click }}" style="background:{{ m.bg }};color:{{ m.color }};border:1px solid {{ m.border }}">{{ m.label }}</div>
+              </sc-for>
+            </div>
+            <div class="grid [grid-template-columns:1fr_1fr_1fr_1.1fr] text-[11.5px] [color:var(--faint)] font-semibold [padding:0_4px_9px] [border-bottom:1px_solid_var(--border2)]"><div>Mã CK</div><div class="text-right">Giá</div><div class="text-right">Thay đổi</div><div class="text-right">% Thay đổi</div></div>
+            <sc-for list="{{ movers }}" as="mv" hint-placeholder-count="5">
+              <div class="grid [grid-template-columns:1fr_1fr_1fr_1.1fr] text-[13px] [padding:11px_4px] [border-bottom:1px_solid_var(--hair)] items-center">
+                <div class="font-bold cursor-pointer [text-decoration:underline] [text-decoration-color:transparent]" onClick="{{ mv.go }}" style="color:{{ mv.c }}" style-hover="text-decoration-color:{{ mv.c }}">{{ mv.code }}</div>
+                <div class="text-right font-medium">{{ mv.price }}</div>
+                <div class="text-right font-semibold" style="color:{{ mv.c }}">{{ mv.chg }}</div>
+                <div class="text-right font-semibold" style="color:{{ mv.c }}">{{ mv.pct }}</div>
+              </div>
+            </sc-for>
+            <div class="flex-1"></div>
+            <a class="text-[13px] font-semibold [margin-top:12px]" href="#">Xem tất cả</a>
+          </div>
+        </div>
+        <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+          <div class="flex justify-between items-baseline [margin-bottom:16px]">
+            <div class="text-[16.5px] font-bold">Bảng điện</div>
+            <div class="flex items-center gap-[7px] text-[12px] [color:var(--faint)]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>Cập nhật: {{ nowStr }}</div>
+          </div>
+          <div class="grid [grid-template-columns:1.15fr_0.85fr_1.15fr] gap-[14px] [margin-bottom:14px]">
+            <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[12px] [padding:14px] min-w-0">
+              <div class="flex justify-between items-baseline [margin-bottom:10px]"><div class="text-[13.5px] font-bold">Dòng tiền thị trường</div><div class="text-[10.5px] [color:var(--faint)]">Tỷ đồng</div></div>
+              <div id="ec-flow" style="width:100%;height:156px"></div>
+              <div class="flex flex-col gap-[4px] [margin-top:10px] text-[11px] [color:var(--muted)]">
+                <div class="flex items-center gap-[7px]"><div class="w-[8px] h-[8px] rounded-[50%] [background:#3ddc97]"></div>Dòng tiền ròng &gt;0: Mua chủ động</div>
+                <div class="flex items-center gap-[7px]"><div class="w-[8px] h-[8px] rounded-[50%] [background:#ff6b6b]"></div>Dòng tiền ròng &lt;0: Bán chủ động</div>
+              </div>
+            </div>
+            <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[12px] [padding:14px] min-w-0 flex flex-col items-center">
+              <div class="text-[13.5px] font-bold [align-self:flex-start] [margin-bottom:8px]">Tâm lý thị trường</div>
+              <div id="ec-gauge" style="width:170px;height:100px;margin-top:4px"></div>
+              <div class="text-[22px] font-extrabold [margin-top:6px]" style="color:{{ senColor }}">{{ senVal }}</div>
+              <div class="text-[12.5px] font-semibold" style="color:{{ senColor }}">{{ senLabel }}</div>
+              <div class="text-[10.5px] [color:var(--faint)] [margin-top:6px]">Ngắn hạn · Realtime</div>
+            </div>
+            <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[12px] [padding:14px] min-w-0">
+              <div class="text-[13.5px] font-bold [margin-bottom:10px]">Tác động Index</div>
+              <div id="ec-impact" style="width:100%;height:150px"></div>
+            </div>
+          </div>
+          <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[12px] [padding:14px]">
+            <div class="flex justify-between items-center [margin-bottom:12px] gap-[10px]">
+              <div class="text-[13.5px] font-bold">Bản đồ nhiệt dòng tiền</div>
+              <div class="flex items-center gap-[10px]">
+                <div class="flex gap-[2px] [background:var(--panel)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:3px]">
+                  <sc-for list="{{ hmTabs }}" as="hv" hint-placeholder-count="2">
+                    <div class="text-[11px] font-bold [padding:4px_11px] rounded-[6px] cursor-pointer" onClick="{{ hv.click }}" style="background:{{ hv.bg }};color:{{ hv.color }}">{{ hv.label }}</div>
+                  </sc-for>
+                </div>
+                <div class="text-[10.5px] [color:var(--faint)]">Theo giá trị giao dịch</div>
+              </div>
+            </div>
+            <sc-if value="{{ hmBubble }}" hint-placeholder-val="{{ true }}">
+              <div class="w-[100%] h-[400px] rounded-[8px] overflow-hidden" id="dtk-bubble-wrap"></div>
+            </sc-if>
+            <sc-if value="{{ hmGrid }}" hint-placeholder-val="{{ false }}">
+            <div id="ec-heat" style="width:100%;height:400px"></div>
+          </div>
+        </div>
+        <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+          <div class="flex justify-between items-center [margin-bottom:16px]">
+            <div class="text-[16.5px] font-bold">Tin tức nổi bật</div>
+            <a class="text-[13px] font-semibold" href="#">Xem tất cả</a>
+          </div>
+          <div class="grid [grid-template-columns:repeat(4,minmax(0,1fr))] gap-[16px]">
+            <div class="flex gap-[12px] min-w-0">
+              <image-slot style="width:86px;height:86px;flex-shrink:0" id="news-1" shape="rounded" radius="10" placeholder="Ảnh"></image-slot>
+              <div class="min-w-0"><div class="text-[11px] [color:var(--link)] font-semibold [margin-bottom:4px]">Thị trường</div><div class="text-[12.5px] font-semibold [line-height:1.45]">VN-Index tăng hơn 15 điểm, dòng tiền quay trở lại nhóm bluechip</div><div class="text-[11px] [color:var(--faint)] [margin-top:5px]">2 giờ trước</div></div>
+            </div>
+            <div class="flex gap-[12px] min-w-0">
+              <image-slot style="width:86px;height:86px;flex-shrink:0" id="news-2" shape="rounded" radius="10" placeholder="Ảnh"></image-slot>
+              <div class="min-w-0"><div class="text-[11px] [color:var(--link)] font-semibold [margin-bottom:4px]">Doanh nghiệp</div><div class="text-[12.5px] font-semibold [line-height:1.45]">Lợi nhuận quý 1/2024 của các doanh nghiệp tăng trưởng ấn tượng</div><div class="text-[11px] [color:var(--faint)] [margin-top:5px]">3 giờ trước</div></div>
+            </div>
+            <div class="flex gap-[12px] min-w-0">
+              <image-slot style="width:86px;height:86px;flex-shrink:0" id="news-3" shape="rounded" radius="10" placeholder="Ảnh"></image-slot>
+              <div class="min-w-0"><div class="text-[11px] [color:var(--link)] font-semibold [margin-bottom:4px]">Phân tích</div><div class="text-[12.5px] font-semibold [line-height:1.45]">Nhận định thị trường 18/05: Tiếp tục xu hướng tích cực</div><div class="text-[11px] [color:var(--faint)] [margin-top:5px]">4 giờ trước</div></div>
+            </div>
+            <div class="flex gap-[12px] min-w-0">
+              <image-slot style="width:86px;height:86px;flex-shrink:0" id="news-4" shape="rounded" radius="10" placeholder="Ảnh"></image-slot>
+              <div class="min-w-0"><div class="text-[11px] [color:var(--link)] font-semibold [margin-bottom:4px]">Kinh tế vĩ mô</div><div class="text-[12.5px] font-semibold [line-height:1.45]">Lạm phát Mỹ hạ nhiệt, Fed có thể bắt đầu cắt giảm lãi suất</div><div class="text-[11px] [color:var(--faint)] [margin-top:5px]">5 giờ trước</div></div>
+            </div>
+          </div>
+          <div class="flex gap-[6px] justify-center [margin-top:16px]"><div class="w-[8px] h-[8px] rounded-[50%] [background:#4c6ef5]"></div><div class="w-[8px] h-[8px] rounded-[50%] [background:var(--dim)]"></div><div class="w-[8px] h-[8px] rounded-[50%] [background:var(--dim)]"></div></div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ onPage }}" hint-placeholder-val="{{ false }}">
+          <div class="flex items-center gap-[14px]">
+            <div class="flex items-center gap-[7px] text-[13px] font-semibold [color:var(--muted)] cursor-pointer [border:1px_solid_var(--border)] rounded-[9px] [padding:8px_13px] [background:var(--panel)] hover:[color:var(--text)]" onClick="{{ goHome }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Tổng quan</div>
+            <div class="text-[22px] font-extrabold">{{ pageTitle }}</div>
+            <div class="flex items-center gap-[7px] text-[11px] [color:var(--faint)] [margin-left:auto]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>{{ nowStr }}</div>
+          </div>
+          <sc-if value="{{ pgChiso }}" hint-placeholder-val="{{ false }}">
+            <div class="grid [grid-template-columns:repeat(4,minmax(0,1fr))] gap-[16px]">
+              <sc-for list="{{ idxCards }}" as="c2" hint-placeholder-count="4">
+                <div class="[border:1px_solid_var(--border)] rounded-[14px] [padding:16px_18px] flex justify-between items-center gap-[8px] [transition:background_0.5s]" style="background:{{ c2.bg }}">
+                  <div><div class="text-[12px] [color:var(--muted)] font-semibold [margin-bottom:6px]">{{ c2.code }}</div><div class="text-[21px] font-extrabold">{{ c2.val }}</div><div class="text-[12.5px] font-semibold [margin-top:4px]" style="color:{{ c2.dc }}">{{ c2.delta }}</div></div>
+                  <svg class="h-[38px] [flex:1_1_40px] min-w-0 [max-width:96px]" viewBox="0 0 110 36" preserveAspectRatio="none"><polyline points="{{ c2.pts }}" fill="none" stroke="{{ c2.sc }}" stroke-width="2"></polyline></svg>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgStock }}" hint-placeholder-val="{{ false }}">
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px_22px] flex gap-[26px] [flex-wrap:wrap] items-start">
+              <div class="[min-width:280px] [flex:1.2]">
+                <div class="flex items-center gap-[10px] [flex-wrap:wrap]">
+                  <div class="w-[38px] h-[38px] rounded-[50%] [background:var(--active)] [border:1px_solid_var(--activeb)] flex items-center justify-center font-extrabold text-[13px] [color:var(--link)]">{{ stSym }}</div>
+                  <div class="text-[21px] font-extrabold">{{ stSym }}</div>
+                  <div class="text-[12.5px] [color:var(--muted)]">{{ stEx }}</div>
+                </div>
+                <div class="text-[14px] font-bold [margin-top:8px]">{{ stName }}</div>
+                <div class="text-[12px] [color:var(--muted)] [line-height:1.7] [margin-top:8px] [max-width:520px]">{{ stDesc }}</div>
+              </div>
+              <div class="[min-width:210px]">
+                <div class="flex items-baseline gap-[10px]"><div class="text-[30px] font-extrabold">{{ stPrice }}</div><div class="text-[15px] font-extrabold" style="color:{{ stC }}">{{ stChg }}</div><div class="text-[12px] font-extrabold rounded-[6px] [padding:3px_8px]" style="color:{{ stC }};background:{{ stChipBg }}">{{ stPct }}</div></div>
+                <div class="flex gap-[24px] [margin-top:12px] text-[11px] [color:var(--faint)]">
+                  <div>Giá thấp nhất<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stLow }}</div></div>
+                  <div>Giá cao nhất<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stHigh }}</div></div>
+                </div>
+              </div>
+              <div class="grid [grid-template-columns:repeat(3,minmax(120px,1fr))] [gap:12px_26px] [flex:1.4] [min-width:330px] text-[11px] [color:var(--faint)]">
+                <div>Vốn hóa<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stCap }}</div></div>
+                <div>P/E<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stPe }}</div></div>
+                <div>EPS<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stEps }}</div></div>
+                <div>Khối lượng giao dịch<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stVol }}</div></div>
+                <div>P/B<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stPb }}</div></div>
+                <div>Giá trị sổ sách<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stBv }}</div></div>
+                <div>Số CP lưu hành<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stShares }}</div></div>
+                <div>EV/EBITDA<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stEv }}</div></div>
+                <div>Rủi ro<div class="text-[13px] font-bold [color:var(--text)] [margin-top:3px]">{{ stRisk }}</div></div>
+              </div>
+            </div>
+            <div class="flex gap-[4px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:6px] overflow-x-auto [scrollbar-width:none]">
+              <sc-for list="{{ stTabs }}" as="stb" hint-placeholder-count="8">
+                <div class="text-[12.5px] font-semibold [padding:8px_14px] rounded-[8px] cursor-pointer whitespace-nowrap" style="background:{{ stb.bg }};color:{{ stb.color }}" style-hover="color:var(--text)">{{ stb.lb }}</div>
+              </sc-for>
+            </div>
+            <div class="grid [grid-template-columns:minmax(0,1fr)_320px] gap-[20px] [align-items:start]">
+              <div class="flex flex-col gap-[20px] min-w-0">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="flex justify-between items-center [margin-bottom:12px]">
+                    <div class="text-[16px] font-extrabold">Biểu đồ giá</div>
+                    <div class="flex items-center gap-[7px] text-[12.5px] font-bold [color:var(--link)] [background:var(--active)] [border:1px_solid_var(--activeb)] rounded-[9px] [padding:7px_13px] cursor-pointer hover:[background:var(--hover)]" onClick="{{ goSuper }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 16l4-6 3 3 5-8"></path></svg>Siêu biểu đồ</div>
+                  </div>
+                  <div class="flex gap-[14px] items-baseline [flex-wrap:wrap] text-[12.5px] [margin-bottom:10px]">
+                    <div class="text-[13.5px] font-bold">{{ sName }}</div>
+                    <div class="[color:var(--muted)]">O <span class="font-semibold [color:var(--text)]">{{ sO }}</span></div>
+                    <div class="[color:var(--muted)]">H <span class="font-semibold [color:var(--text)]">{{ sH }}</span></div>
+                    <div class="[color:var(--muted)]">L <span class="font-semibold [color:var(--text)]">{{ sL }}</span></div>
+                    <div class="[color:var(--muted)]">C <span class="font-semibold [color:var(--text)]">{{ sC }}</span></div>
+                    <div class="font-bold" style="color:{{ sDc }}">{{ sD }}</div>
+                  </div>
+                  <div id="ec-stock" style="width:100%;height:410px"></div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="text-[16px] font-extrabold [margin-bottom:14px]">Thông tin giao dịch</div>
+                  <div class="text-[13.5px] font-bold [margin-bottom:8px]">Lệnh mua bán</div>
+                  <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] text-[11px] [color:var(--faint)] font-bold [padding-bottom:8px] [border-bottom:1px_solid_var(--border2)]"><div>Khối lượng mua</div><div class="text-right">Giá mua</div><div class="text-right">Giá bán</div><div class="text-right">Khối lượng bán</div></div>
+                  <sc-for list="{{ stObs }}" as="ob" hint-placeholder-count="3">
+                    <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] text-[12.5px] [padding:9px_0] [border-bottom:1px_solid_var(--hair)]"><div class="font-semibold">{{ ob.bk }}</div><div class="text-right [color:var(--green)] font-bold">{{ ob.bg }}</div><div class="text-right [color:var(--red)] font-bold">{{ ob.sg }}</div><div class="text-right font-semibold">{{ ob.sk }}</div></div>
+                  </sc-for>
+                  <div class="text-[13.5px] font-bold [margin:18px_0_10px]">Giao dịch nhà đầu tư nước ngoài</div>
+                  <div class="grid [grid-template-columns:1.2fr_1fr_1fr_1fr] text-[12.5px] [gap:8px_0]">
+                    <div class="[color:var(--faint)] text-[11px] font-bold"></div><div class="[color:var(--faint)] text-[11px] font-bold text-right">Mua</div><div class="[color:var(--faint)] text-[11px] font-bold text-right">Bán</div><div class="[color:var(--faint)] text-[11px] font-bold text-right">Mua bán ròng</div>
+                    <div class="[color:var(--muted)]">Khối lượng</div><div class="text-right font-semibold">{{ stFbuy }}</div><div class="text-right font-semibold">{{ stFsell }}</div><div class="text-right font-extrabold" style="color:{{ stFnetC }}">{{ stFnet }}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-[20px] min-w-0">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px] text-center">
+                  <div class="text-[15px] font-extrabold text-left [margin-bottom:14px]">Đánh giá 360</div>
+                  <div class="w-[150px] h-[150px] rounded-[50%] [margin:0_auto] flex items-center justify-center" style="background:conic-gradient({{ stRatC }} 0 {{ stRatDeg }}, var(--dim) {{ stRatDeg }} 360deg)">
+                    <div class="w-[106px] h-[106px] rounded-[50%] [background:var(--panel)] flex flex-col items-center justify-center"><div class="text-[27px] font-extrabold" style="color:{{ stRatC }}">{{ stRating }}</div><div class="text-[10.5px] [color:var(--faint)]">/100</div></div>
+                  </div>
+                  <div class="flex justify-center gap-[18px] [margin-top:14px] text-[11.5px] [color:var(--muted)]"><div>Định giá: <span class="font-bold [color:var(--text)]">{{ stVal }}</span></div><div>Cơ bản: <span class="font-bold [color:var(--text)]">{{ stRate }}</span></div></div>
+                  <div class="[margin-top:14px] [background:var(--active)] [border:1px_solid_var(--activeb)] [color:var(--link)] text-[12.5px] font-bold [padding:9px_0] rounded-[9px] cursor-pointer hover:[background:var(--hover)]">Xem chi tiết</div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+                  <div class="text-[15px] font-extrabold [margin-bottom:10px]">Chi tiết khớp lệnh</div>
+                  <div class="grid [grid-template-columns:1.1fr_1fr_1fr_0.8fr_0.7fr] text-[10.5px] [color:var(--faint)] font-bold [padding-bottom:8px] [border-bottom:1px_solid_var(--border2)]"><div>Thời gian</div><div class="text-right">KL</div><div class="text-right">Giá</div><div class="text-right">%</div><div class="text-right">M/B</div></div>
+                  <sc-for list="{{ stMatched }}" as="mt" hint-placeholder-count="14">
+                    <div class="grid [grid-template-columns:1.1fr_1fr_1fr_0.8fr_0.7fr] text-[11.5px] [padding:6px_0] [border-bottom:1px_solid_var(--hair)]"><div class="[color:var(--muted)]">{{ mt.time }}</div><div class="text-right font-semibold">{{ mt.kl }}</div><div class="text-right">{{ mt.gia }}</div><div class="text-right" style="color:{{ mt.mbc }}">{{ mt.pc }}</div><div class="text-right font-bold" style="color:{{ mt.mbc }}">{{ mt.mb }}</div></div>
+                  </sc-for>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+                  <div class="text-[15px] font-extrabold [margin-bottom:10px]">Tài chính của {{ stSym }}</div>
+                  <div class="text-[12px] [color:var(--muted)] font-bold [margin-bottom:6px]">Lịch sử giá</div>
+                  <sc-for list="{{ stFin }}" as="fn" hint-placeholder-count="4">
+                    <div class="flex justify-between text-[12.5px] [padding:8px_0] [border-bottom:1px_solid_var(--hair)]"><div class="[color:var(--muted)]">{{ fn.lb }}</div><div class="font-bold" style="color:{{ fn.c }}">{{ fn.v }}</div></div>
+                  </sc-for>
+                  <div class="flex justify-between text-[12.5px] [padding:8px_0] [border-bottom:1px_solid_var(--hair)]"><div class="[color:var(--muted)]">KLGD TB 10 phiên</div><div class="font-bold">{{ stAvgVol }}</div></div>
+                  <div class="flex justify-between text-[12.5px] [padding:8px_0]"><div class="[color:var(--muted)]">Beta 5 năm</div><div class="font-bold">{{ stBeta }}</div></div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ superGate }}" hint-placeholder-val="{{ false }}">
+            <div class="relative [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] overflow-hidden [min-height:520px]">
+              <svg class="absolute inset-0 w-[100%] h-[100%] [filter:blur(14px)] [opacity:0.55]" viewBox="0 0 1200 520" preserveAspectRatio="none">
+                <path d="M0,430 L120,370 L240,400 L360,300 L480,340 L620,220 L760,280 L900,160 L1050,210 L1200,110 L1200,520 L0,520 Z" fill="#a7c4f5"></path>
+                <path d="M0,480 L150,455 L300,470 L450,430 L600,450 L750,410 L900,430 L1050,395 L1200,415" fill="none" stroke="#f2c58f" stroke-width="10"></path>
+              </svg>
+              <div class="relative flex flex-col items-center justify-center [min-height:520px] gap-[10px] text-center [padding:30px]">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <div class="text-[23px] font-extrabold">Đăng nhập để xem Siêu biểu đồ</div>
+                <div class="text-[13.5px] [color:var(--muted)]">Vui lòng đăng nhập để xem biểu đồ phân tích kỹ thuật nâng cao</div>
+                <div class="[margin-top:8px] [background:#4c6ef5] [color:#ffffff] text-[13.5px] font-bold [padding:11px_24px] rounded-[10px] cursor-pointer hover:[background:#5d7dff]" onClick="{{ openLogin }}">Đăng nhập để xem</div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgSuperShow }}" hint-placeholder-val="{{ false }}">
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+              <div class="flex gap-[8px] [margin-bottom:12px] items-center [flex-wrap:wrap]">
+                <sc-for list="{{ superTabs }}" as="st" hint-placeholder-count="5">
+                  <div class="text-[12.5px] font-semibold [padding:7px_13px] rounded-[8px] cursor-pointer" onClick="{{ st.click }}" style="background:{{ st.bg }};color:{{ st.color }};border:1px solid {{ st.border }}">{{ st.label }}</div>
+                </sc-for>
+                <div class="[margin-left:auto] flex gap-[14px] text-[12px] [color:var(--muted)] items-center"><div class="flex items-center gap-[5px]"><div class="w-[16px] h-[2px] [background:#f97316]"></div>EMA10</div><div class="flex items-center gap-[5px]"><div class="w-[16px] h-[0] [border-top:2px_dashed_#ff8fa3]"></div>EMA20</div></div>
+              </div>
+              <div class="flex gap-[14px] items-baseline [flex-wrap:wrap] text-[12.5px] [margin-bottom:10px]">
+                <div class="text-[14.5px] font-bold">{{ sName }}</div>
+                <div class="[color:var(--muted)]">O <span class="font-semibold [color:var(--text)]">{{ sO }}</span></div>
+                <div class="[color:var(--muted)]">H <span class="font-semibold [color:var(--text)]">{{ sH }}</span></div>
+                <div class="[color:var(--muted)]">L <span class="font-semibold [color:var(--text)]">{{ sL }}</span></div>
+                <div class="[color:var(--muted)]">C <span class="font-semibold [color:var(--text)]">{{ sC }}</span></div>
+                <div class="font-bold" style="color:{{ sDc }}">{{ sD }}</div>
+              </div>
+              <div class="relative">
+                <div id="ec-super" style="width:100%;height:410px"></div>
+                
+                <div class="absolute top-[10px] right-[64px] w-[272px] [background:var(--panel)] [border:1px_solid_var(--activeb)] rounded-[12px] [padding:14px_16px] [box-shadow:0_14px_34px_rgba(5,10,25,0.35)] flex flex-col gap-[8px]">
+                  <div class="text-[12px] font-extrabold [color:var(--green)] [letter-spacing:0.5px]">TÍN HIỆU THEO DÒNG TIỀN</div>
+                  <div class="flex justify-between items-baseline"><div class="text-[20px] font-extrabold [color:var(--link)]">{{ scSym }}</div><div class="text-[15px] font-extrabold">{{ scPrice }}</div></div>
+                  <div class="text-[12px] [color:var(--muted)]">TRẠNG THÁI: <span class="[color:var(--link)] font-bold">{{ scState }}</span></div>
+                  <div class="flex justify-between gap-[10px] [border-top:1px_solid_var(--border2)] [padding-top:8px]">
+                    <div><div class="text-[11px] [color:var(--muted)]">LỢI NHUẬN</div><div class="text-[21px] font-extrabold" style="color:{{ scPc }}">{{ scProfit }}</div></div>
+                    <div class="text-[11.5px] [color:var(--muted)] text-right [line-height:1.7]">Giá vốn: <span class="[color:var(--text)] font-semibold">{{ scCost }}</span><br>Ngày mua: <span class="[color:var(--text)] font-semibold">07/08/26</span><br>Nắm giữ: <span class="[color:var(--text)] font-semibold">8 phiên</span></div>
+                  </div>
+                  <div class="text-[11.5px] [color:#f97316] font-semibold">EMA20: {{ scEma }} | Sell: {{ scSell }}</div>
+                  <div class="text-[11.5px] [color:#c084fc] font-semibold">Chốt lãi dự kiến: {{ scT1 }} | {{ scT2 }} | {{ scT3 }}</div>
+                  <div class="text-[11.5px] [color:var(--green)] font-extrabold">KHUYẾN NGHỊ: {{ scRec }}</div>
+                </div>
+              </div>
+              
+              
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgDgia }}" hint-placeholder-val="{{ false }}">
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] overflow-hidden">
+              <div class="flex gap-[2px] [padding:0_14px] [border-bottom:1px_solid_var(--border2)] overflow-x-auto [scrollbar-width:none]">
+                <sc-for list="{{ dgTabs }}" as="dt" hint-placeholder-count="7">
+                  <div class="text-[12.5px] [padding:13px_11px] cursor-pointer whitespace-nowrap" onClick="{{ dt.click }}" style="font-weight:{{ dt.fw }};color:{{ dt.color }};border-bottom:2px solid {{ dt.bb }}">{{ dt.label }}</div>
+                </sc-for>
+              </div>
+              <div class="overflow-x-auto">
+                <div class="[min-width:1100px] [padding:0_14px_8px]">
+                  <div class="grid [grid-template-columns:70px_76px_76px_84px_84px_88px_88px_92px_88px_66px_82px_96px] gap-[6px] [padding:12px_2px] [border-bottom:1px_solid_var(--border2)] text-[10.5px] [color:var(--faint)] font-bold [align-items:end]">
+                    <div>Tên</div><div class="text-right">Giá</div><div class="text-right">Tăng lên</div><div class="text-right">Giá trị hợp lý</div><div>Sức khỏe tài chính</div><div>Xếp hạng dòng tiền</div><div>Xếp hạng tăng trưởng</div><div>Xếp hạng khả năng sinh lời</div><div>Xếp hạng phân tích</div><div class="text-right">Tỉ số P/E</div><div class="text-right">EV/EBITDA</div><div class="text-right">Vốn hóa T.Trg</div>
+                  </div>
+                  <sc-for list="{{ dgRows }}" as="dg" hint-placeholder-count="20">
+                    <div class="grid [grid-template-columns:70px_76px_76px_84px_84px_88px_88px_92px_88px_66px_82px_96px] gap-[6px] [padding:11px_2px] [border-bottom:1px_solid_var(--hair)] text-[12px] items-center hover:[background:var(--hover)]">
+                      <div class="font-extrabold [color:var(--link)] cursor-pointer [user-select:none] hover:[text-decoration:underline]" onClick="{{ dg.go }}" style="filter:{{ dg.blur }}">{{ dg.code }}</div>
+                      <div class="text-right font-semibold">{{ dg.price }}</div>
+                      <div class="text-right font-bold" style="color:{{ dg.upc }}">{{ dg.up }}</div>
+                      <div class="text-right [color:var(--muted)]">{{ dg.fair }}</div>
+                      <div class="font-semibold" style="color:{{ dg.fhC }}">{{ dg.fhL }}</div>
+                      <div class="font-semibold" style="color:{{ dg.dtC }}">{{ dg.dtL }}</div>
+                      <div class="font-semibold" style="color:{{ dg.ttC }}">{{ dg.ttL }}</div>
+                      <div class="font-semibold" style="color:{{ dg.slC }}">{{ dg.slL }}</div>
+                      <div class="font-bold" style="color:{{ dg.rcC }}">{{ dg.rcL }}</div>
+                      <div class="text-right">{{ dg.pe }}</div>
+                      <div class="text-right">{{ dg.ev }}</div>
+                      <div class="text-right [color:var(--muted)]">{{ dg.cap }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgChartArea }}" hint-placeholder-val="{{ false }}">
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+              <div class="flex gap-[8px] [margin-bottom:14px]">
+                <sc-for list="{{ chartTabs }}" as="t2" hint-placeholder-count="3">
+                  <div class="text-[12.5px] font-semibold [padding:7px_13px] rounded-[8px] cursor-pointer" onClick="{{ t2.click }}" style="background:{{ t2.bg }};color:{{ t2.color }};border:1px solid {{ t2.border }}">{{ t2.label }}</div>
+                </sc-for>
+              </div>
+              <div class="flex items-center justify-between gap-[10px] [flex-wrap:wrap] [margin-bottom:10px]">
+                <div class="flex items-baseline gap-[10px]"><div class="text-[24px] font-extrabold">{{ bigVal }}</div><div class="text-[13px] font-semibold" style="color:{{ bigColor }}">{{ bigDelta }}</div></div>
+                <div class="flex gap-[4px] [background:var(--panel2)] [border:1px_solid_var(--border)] rounded-[8px] [padding:3px]">
+                  <sc-for list="{{ ranges }}" as="r2" hint-placeholder-count="6">
+                    <div class="text-[11.5px] font-semibold [padding:5px_9px] rounded-[6px] cursor-pointer" onClick="{{ r2.click }}" style="background:{{ r2.bg }};color:{{ r2.color }}">{{ r2.label }}</div>
+                  </sc-for>
+                </div>
+              </div>
+              <div id="ec-page" style="width:100%;height:280px"></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgLoc }}" hint-placeholder-val="{{ false }}">
+            <div class="flex gap-[10px] [flex-wrap:wrap] items-center">
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[9px] [padding:9px_14px] text-[12.5px] font-semibold [color:var(--text)] cursor-pointer flex items-center gap-[7px] hover:[border-color:#4c6ef5]">Ngành: Tất cả<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[9px] [padding:9px_14px] text-[12.5px] font-semibold [color:var(--text)] cursor-pointer flex items-center gap-[7px] hover:[border-color:#4c6ef5]">Vốn hóa: &gt; 10.000 tỷ<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[9px] [padding:9px_14px] text-[12.5px] font-semibold [color:var(--text)] cursor-pointer flex items-center gap-[7px] hover:[border-color:#4c6ef5]">P/E: &lt; 15<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[9px] [padding:9px_14px] text-[12.5px] font-semibold [color:var(--text)] cursor-pointer flex items-center gap-[7px] hover:[border-color:#4c6ef5]">Xu hướng: Tăng giá<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+              <div class="[background:#4c6ef5] [color:#fff] text-[12.5px] font-semibold [padding:9px_18px] rounded-[9px] cursor-pointer hover:[background:#5d7dff]">Lọc cổ phiếu</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgBoard }}" hint-placeholder-val="{{ false }}">
+            <div class="grid [grid-template-columns:repeat(auto-fit,minmax(250px,1fr))] gap-[14px]">
+              <sc-for list="{{ boardCols }}" as="bc" hint-placeholder-count="7">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:12px_10px] min-w-0">
+                  <div class="flex items-center gap-[8px] [padding:0_4px_10px] [border-bottom:1px_solid_var(--border2)]">
+                    <div class="w-[26px] h-[26px] rounded-[7px] [background:var(--active)] flex items-center justify-center shrink-0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ bc.d }}"></path></svg></div>
+                    <div class="text-[12px] font-extrabold [letter-spacing:0.3px] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]">{{ bc.name }}</div>
+                    <div class="text-[11.5px] font-bold [margin-left:auto] whitespace-nowrap" style="color:{{ bc.pc }}">{{ bc.pct }}</div>
+                  </div>
+                  <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] text-[10px] [color:var(--faint)] font-semibold [padding:8px_6px_5px]"><div>Mã</div><div class="text-right">Giá</div><div class="text-right">+/-</div><div class="text-right">%</div></div>
+                  <div class="flex flex-col gap-[3px]">
+                    <sc-for list="{{ bc.rows }}" as="br" hint-placeholder-count="8">
+                      <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] text-[11.5px] [padding:6px] rounded-[6px] items-center" style="background:{{ br.bg }}">
+                        <div class="font-extrabold" style="color:{{ br.c }}">{{ br.code }}</div>
+                        <div class="text-right font-semibold">{{ br.price }}</div>
+                        <div class="text-right font-semibold" style="color:{{ br.c }}">{{ br.chg }}</div>
+                        <div class="text-right font-bold" style="color:{{ br.c }}">{{ br.pct }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgTop3 }}" hint-placeholder-val="{{ false }}">
+            <div class="grid [grid-template-columns:repeat(3,minmax(0,1fr))] gap-[16px] [align-items:start]">
+              <sc-for list="{{ topPanels }}" as="pn" hint-placeholder-count="3">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] overflow-hidden min-w-0">
+                  <div class="[padding:15px_16px] flex items-center gap-[11px] [color:#ffffff]" style="background:{{ pn.hbg }}">
+                    <div class="w-[32px] h-[32px] rounded-[9px] [background:rgba(255,255,255,0.16)] flex items-center justify-center shrink-0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ pn.ic }}"></path></svg></div>
+                    <div class="text-[14.5px] font-extrabold [letter-spacing:0.4px]">{{ pn.title }}</div>
+                  </div>
+                  <div class="flex items-center gap-[4px] [padding:0_12px] [border-bottom:1px_solid_var(--border2)]">
+                    <sc-for list="{{ pn.tabs }}" as="tb" hint-placeholder-count="3">
+                      <div class="text-[12.5px] font-bold [padding:11px_12px] cursor-pointer" onClick="{{ tb.click }}" style="color:{{ tb.color }};border-bottom:2px solid {{ tb.bb }}">{{ tb.label }}</div>
+                    </sc-for>
+                    <div class="[margin-left:auto] flex items-center gap-[6px] text-[11.5px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:5px_10px] cursor-pointer hover:[color:var(--text)] hover:[border-color:var(--activeb)]"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"></path></svg>Bộ lọc</div>
+                  </div>
+                  <div class="[padding:4px_12px_0]">
+                    <div class="grid gap-[6px] [padding:9px_2px] [border-bottom:1px_solid_var(--border2)]" style="grid-template-columns:{{ pn.grid }}">
+                      <sc-for list="{{ pn.heads }}" as="hd" hint-placeholder-count="6"><div class="text-[10.5px] [color:var(--faint)] font-bold whitespace-nowrap overflow-hidden" style="text-align:{{ hd.al }}">{{ hd.t }}</div></sc-for>
+                    </div>
+                    <sc-for list="{{ pn.rows }}" as="rw" hint-placeholder-count="10">
+                      <div class="grid gap-[6px] [padding:10px_2px] [border-bottom:1px_solid_var(--hair)] items-center hover:[background:var(--hover)]" style="grid-template-columns:{{ pn.grid }}">
+                        <sc-for list="{{ rw.cells }}" as="cl" hint-placeholder-count="6"><div class="text-[12px] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]" style="text-align:{{ cl.al }};color:{{ cl.c }};font-weight:{{ cl.fw }}">{{ cl.t }}</div></sc-for>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div class="[margin:12px] rounded-[9px] [padding:10px_0] flex items-center justify-center gap-[8px] text-[13px] font-bold cursor-pointer hover:[background:var(--hover)]" style="border:1px solid {{ pn.ac }};color:{{ pn.ac }}">Xem thêm<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showTable }}" hint-placeholder-val="{{ false }}">
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+              <div class="grid [grid-template-columns:0.8fr_1.6fr_1fr_1fr_0.9fr_1.1fr] text-[11.5px] [color:var(--faint)] font-semibold [padding:0_4px_10px] [border-bottom:1px_solid_var(--border2)]"><div>Mã CK</div><div>Công ty</div><div class="text-right">Giá</div><div class="text-right">Thay đổi</div><div class="text-right">%</div><div class="text-right">Khối lượng</div></div>
+              <sc-for list="{{ stockRows }}" as="sr" hint-placeholder-count="12">
+                <div class="grid [grid-template-columns:0.8fr_1.6fr_1fr_1fr_0.9fr_1.1fr] text-[13px] [padding:11px_4px] [border-bottom:1px_solid_var(--hair)] items-center">
+                  <div class="font-bold" style="color:{{ sr.c }}">{{ sr.code }}</div>
+                  <div class="[color:var(--muted)]">{{ sr.name }}</div>
+                  <div class="text-right font-semibold">{{ sr.price }}</div>
+                  <div class="text-right" style="color:{{ sr.c }}">{{ sr.chg }}</div>
+                  <div class="text-right font-semibold" style="color:{{ sr.c }}">{{ sr.pct }}</div>
+                  <div class="text-right [color:var(--muted)]">{{ sr.vol }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgGold }}" hint-placeholder-val="{{ false }}">
+            <div class="flex flex-col gap-[16px]">
+              <div class="text-[26px] font-extrabold">Giá vàng hôm nay ngày {{ goldDate }}</div>
+              <div class="[background:var(--active)] [border:1px_solid_var(--activeb)] rounded-[12px] [padding:14px_18px] text-[13px] [line-height:1.7] [color:var(--text)]">Theo dữ liệu DTK Capital (cập nhật lúc {{ goldNow }}), {{ goldSummary1 }} <a href="#">Vàng nhẫn trơn</a>{{ goldSummary2 }}<a href="#">Giá vàng thế giới</a>{{ goldSummary3 }}</div>
+              <div class="grid [grid-template-columns:repeat(3,minmax(0,1fr))] gap-[16px]">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="flex items-baseline gap-[7px] [margin-bottom:16px]"><div class="text-[16.5px] font-extrabold">Giá vàng miếng</div><div class="text-[12px] [color:var(--faint)]">(vnđ/lượng)</div></div>
+                  <div class="grid [grid-template-columns:1fr_1fr] gap-[14px]">
+                    <div class="[border-left:3px_solid_var(--red)] [padding-left:11px]"><div class="text-[18px] font-extrabold [color:var(--red)]">{{ sjcBuy }}</div><div class="text-[12.5px] [color:var(--muted)] [margin-top:3px]">Mua vào</div></div>
+                    <div class="[border-left:3px_solid_var(--green)] [padding-left:11px]"><div class="text-[18px] font-extrabold [color:var(--green)]">{{ sjcSell }}</div><div class="text-[12.5px] [color:var(--muted)] [margin-top:3px]">Bán ra</div></div>
+                  </div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="flex items-baseline gap-[7px] [margin-bottom:16px]"><div class="text-[16.5px] font-extrabold">Giá vàng nhẫn</div><div class="text-[12px] [color:var(--faint)]">(vnđ/lượng)</div></div>
+                  <div class="grid [grid-template-columns:1fr_1fr] gap-[14px]">
+                    <div class="[border-left:3px_solid_var(--red)] [padding-left:11px]"><div class="text-[18px] font-extrabold [color:var(--red)]">{{ ringBuy }}</div><div class="text-[12.5px] [color:var(--muted)] [margin-top:3px]">Mua vào</div></div>
+                    <div class="[border-left:3px_solid_var(--green)] [padding-left:11px]"><div class="text-[18px] font-extrabold [color:var(--green)]">{{ ringSell }}</div><div class="text-[12.5px] [color:var(--muted)] [margin-top:3px]">Bán ra</div></div>
+                  </div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="text-[16.5px] font-extrabold [margin-bottom:16px]">Giá vàng thế giới</div>
+                  <div class="flex items-center gap-[12px] [flex-wrap:wrap]">
+                    <div><div class="flex items-baseline gap-[5px]"><div class="text-[18px] font-extrabold">{{ wOz }}</div><div class="text-[12px] [color:var(--muted)]">USD/ounce</div></div><div class="text-[12px] font-bold [margin-top:3px]" style="color:{{ wChgC }}">{{ wChg }}</div></div>
+                    <div class="text-[15px] [color:var(--faint)]">~</div>
+                    <div><div class="flex items-baseline gap-[5px]"><div class="text-[18px] font-extrabold">{{ wVnd }}</div><div class="text-[12px] [color:var(--muted)]">vnđ/lượng</div></div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Chênh lệch trong nước: <span class="font-bold [color:var(--text)]">{{ wDiff }}</span> vnđ/lượng</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgGold }}" hint-placeholder-val="{{ false }}">
+            <div class="grid [grid-template-columns:minmax(0,1fr)_330px] gap-[20px] [align-items:start]">
+              <div class="flex flex-col gap-[18px] min-w-0">
+                <div class="text-[20px] font-extrabold">Thống kê giá vàng miếng SJC</div>
+                <div class="grid [grid-template-columns:repeat(3,minmax(0,1fr))] gap-[12px]">
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">GIÁ HIỆN TẠI</div><div class="text-[17px] font-extrabold">{{ gStatCur }}</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">CAO NHẤT LỊCH SỬ</div><div class="text-[17px] font-extrabold">{{ gStatHiAll }}</div><div class="text-[11px] [color:var(--faint)] [margin-top:2px]">02/03/2026</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">CAO NHẤT 52 TUẦN</div><div class="text-[17px] font-extrabold">{{ gStatHi52 }}</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">THẤP NHẤT 52 TUẦN</div><div class="text-[17px] font-extrabold">{{ gStatLo52 }}</div><div class="text-[11px] [color:var(--faint)] [margin-top:2px]">20/08/2025</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">TỪ ĐẦU NĂM</div><div class="text-[17px] font-extrabold" style="color:{{ gStatYtdC }}">{{ gStatYtd }}</div></div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:14px_16px]"><div class="text-[10.5px] [color:var(--faint)] font-bold [letter-spacing:0.5px] [margin-bottom:5px]">1 NĂM</div><div class="text-[17px] font-extrabold" style="color:{{ gStatY1C }}">{{ gStatY1 }}</div></div>
+                </div>
+                <div class="text-[11.5px] [color:var(--faint)]">Giá bán vàng miếng SJC 1 lượng · dữ liệu DTK Capital từ 01/01/2012 · Đơn vị: triệu đồng/lượng.</div>
+                <div class="text-[20px] font-extrabold [margin-top:6px]">Biểu đồ giá vàng Việt Nam và Thế Giới</div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:16px_18px]">
+                  <div class="flex items-center gap-[2px] [margin-bottom:14px]">
+                    <sc-for list="{{ goldRanges }}" as="gt" hint-placeholder-count="6">
+                      <div class="text-[12.5px] font-semibold [padding:8px_11px] cursor-pointer" onClick="{{ gt.click }}" style="color:{{ gt.color }};border-bottom:2px solid {{ gt.bb }}">{{ gt.label }}</div>
+                    </sc-for>
+                    <div class="[margin-left:auto] flex gap-[2px] [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:3px]">
+                      <sc-for list="{{ goldUnits }}" as="gu" hint-placeholder-count="2">
+                        <div class="text-[11.5px] font-bold [padding:5px_13px] rounded-[6px] cursor-pointer" onClick="{{ gu.click }}" style="background:{{ gu.bg }};color:{{ gu.color }}">{{ gu.label }}</div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div id="ec-gold" style="width:100%;height:390px"></div>
+                  <div class="flex gap-[22px] [margin-top:14px] [padding-top:12px] [border-top:1px_solid_var(--border2)] text-[12px] [color:var(--muted)] [flex-wrap:wrap]">
+                    <div class="flex items-center gap-[7px]"><div class="w-[16px] h-[3px] [background:#4c6ef5] rounded-[2px]"></div>Vàng miếng</div>
+                    <div class="flex items-center gap-[7px]"><div class="w-[16px] h-[3px] [background:#f2a33c] rounded-[2px]"></div>Vàng nhẫn</div>
+                    <div class="flex items-center gap-[7px]"><div class="w-[16px] h-[3px] [background:#0da95f] rounded-[2px]"></div>Vàng trang sức</div>
+                    <div class="flex items-center gap-[7px]"><div class="w-[16px] h-[3px] [background:#ff6b6b] rounded-[2px]"></div>Vàng thế giới</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-[20px] min-w-0">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+                  <div class="text-[15.5px] font-extrabold [margin-bottom:6px]">Tỷ suất đầu tư tại Việt Nam</div>
+                  <div class="text-[11.5px] [color:var(--muted)] [line-height:1.6] [margin-bottom:12px]">So sánh hiệu quả đầu tư giữa các kênh phổ biến: gửi tiết kiệm, chứng khoán, vàng, ngoại tệ...</div>
+                  <div class="flex gap-[5px] [margin-bottom:18px]">
+                    <sc-for list="{{ invTabs }}" as="iv" hint-placeholder-count="5">
+                      <div class="text-[11px] font-bold [padding:5px_10px] rounded-[7px] cursor-pointer" onClick="{{ iv.click }}" style="background:{{ iv.bg }};color:{{ iv.color }}">{{ iv.label }}</div>
+                    </sc-for>
+                  </div>
+                  <div class="flex items-end gap-[14px] h-[200px] [padding:0_4px] [border-bottom:1px_solid_var(--border2)]">
+                    <sc-for list="{{ invBars }}" as="ib2" hint-placeholder-count="4">
+                      <div class="flex-1 flex flex-col items-center justify-end gap-[6px] h-[100%]">
+                        <div class="text-[11px] font-bold">{{ ib2.val }}</div>
+                        <div class="w-[70%] [background:#7ea2ff] [border-radius:4px_4px_0_0] [transition:height_0.4s]" style="height:{{ ib2.h }}"></div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div class="flex gap-[14px] [padding:8px_4px_0]">
+                    <sc-for list="{{ invBars }}" as="ib3" hint-placeholder-count="4">
+                      <div class="flex-1 text-center text-[10.5px] [color:var(--muted)] [line-height:1.45]">{{ ib3.l1 }}<br>{{ ib3.l2 }}</div>
+                    </sc-for>
+                  </div>
+                  <div class="text-[10.5px] [color:var(--faint)] [line-height:1.6] [margin-top:12px]">Dữ liệu được DTK Capital tổng hợp và tính toán cho mục đích cung cấp thông tin tham khảo.</div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+                  <div class="flex items-center gap-[6px] text-[15.5px] font-extrabold [margin-bottom:4px]">Góc nhìn chuyên gia<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></div>
+                  <sc-for list="{{ expertRows }}" as="ex" hint-placeholder-count="4">
+                    <div class="[padding:12px_0] [border-bottom:1px_solid_var(--hair)]">
+                      <div class="text-[12.5px] font-semibold [line-height:1.5] [color:var(--text)]"><span class="[color:#f2a33c] font-extrabold">▸</span> {{ ex.title }}</div>
+                      <div class="text-[11px] [color:var(--faint)] [margin-top:5px]">{{ ex.date }} · Nguồn <span class="[color:var(--link)] font-bold">{{ ex.src }}</span></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgFx }}" hint-placeholder-val="{{ false }}">
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:8px_20px]">
+              <sc-for list="{{ fxPage }}" as="fp" hint-placeholder-count="4">
+                <div class="flex items-center justify-between gap-[10px] [padding:16px_0] [border-bottom:1px_solid_var(--hair)]">
+                  <div class="flex items-center gap-[12px]"><div class="w-[34px] h-[34px] rounded-[50%] flex items-center justify-center text-[12px] font-extrabold shrink-0" style="background:{{ fp.ibg }};color:{{ fp.ifg }}">{{ fp.ic }}</div><div class="text-[14.5px] font-semibold">{{ fp.name }}</div></div>
+                  <div class="text-right"><div class="text-[16px] font-extrabold">{{ fp.val }}</div><div class="text-[12px] font-semibold" style="color:{{ fp.dc }}">{{ fp.delta }}</div></div>
+                </div>
+              </sc-for>
+              <div class="text-[11px] [color:var(--faint)] [padding:12px_0]">Dữ liệu cập nhật realtime qua DataFeed · Giá trong nước theo niêm yết của các doanh nghiệp lớn, mang tính tham khảo.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgCalc }}" hint-placeholder-val="{{ false }}">
+            <div class="grid [grid-template-columns:1fr_1fr] gap-[20px] [align-items:start]">
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:22px] flex flex-col gap-[16px]">
+                <div class="text-[15px] font-bold">Thông số đầu tư</div>
+                <label class="flex flex-col gap-[7px] text-[12.5px] [color:var(--muted)] font-semibold">Số tiền đầu tư (triệu đồng)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_14px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ calcP }}" onChange="{{ onCalcP }}"></input></label>
+                <label class="flex flex-col gap-[7px] text-[12.5px] [color:var(--muted)] font-semibold">Lãi suất (%/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_14px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ calcR }}" onChange="{{ onCalcR }}"></input></label>
+                <label class="flex flex-col gap-[7px] text-[12.5px] [color:var(--muted)] font-semibold">Kỳ hạn (năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_14px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ calcY }}" onChange="{{ onCalcY }}"></input></label>
+              </div>
+              <div class="[background:var(--upg)] [border:1px_solid_var(--activeb)] rounded-[14px] [padding:22px] flex flex-col gap-[16px]">
+                <div class="text-[15px] font-bold">Kết quả (lãi kép hàng năm)</div>
+                <div><div class="text-[12px] [color:var(--muted)] [margin-bottom:4px]">Tổng nhận được sau {{ calcYears }} năm</div><div class="text-[28px] font-extrabold [color:var(--green)]">{{ calcFV }}</div></div>
+                <div><div class="text-[12px] [color:var(--muted)] [margin-bottom:4px]">Tiền lãi</div><div class="text-[19px] font-extrabold">{{ calcInt }}</div></div>
+                <div class="text-[11.5px] [color:var(--faint)] [line-height:1.6]">Công thức lãi kép: FV = P × (1 + r)ⁿ. Kết quả mang tính tham khảo, chưa tính thuế và phí.</div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgTools }}" hint-placeholder-val="{{ false }}">
+            <div class="grid [grid-template-columns:repeat(3,minmax(0,1fr))] gap-[16px]">
+              <sc-for list="{{ toolCards }}" as="tc" hint-placeholder-count="3">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:22px] flex flex-col gap-[10px] cursor-pointer hover:[border-color:#4c6ef5]" onClick="{{ tc.go }}">
+                  <div class="w-[42px] h-[42px] rounded-[10px] [background:var(--active)] flex items-center justify-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tc.d }}"></path></svg></div>
+                  <div class="text-[15.5px] font-bold">{{ tc.label }}</div>
+                  <div class="text-[12.5px] [color:var(--muted)] [line-height:1.6]">{{ tc.sum }}</div>
+                  <div class="text-[13px] font-semibold [color:var(--link)]">Mở công cụ →</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgAbout }}" hint-placeholder-val="{{ false }}">
+            <div class="flex flex-col gap-[26px]">
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:26px] text-[13.5px] [color:var(--muted)] [line-height:1.8] [max-width:860px]">DTK Capital là nền tảng dữ liệu và phân tích đầu tư chứng khoán, mang triết lý <span class="[color:#f2a33c] font-bold">Intelligent Investing</span> — giúp nhà đầu tư Việt Nam ra quyết định dựa trên dữ liệu realtime, công cụ định giá và góc nhìn chuyên gia.</div>
+              <div>
+                <div class="text-center text-[12px] font-extrabold [letter-spacing:2px] [color:var(--link)] [margin-bottom:8px]">ĐỘI NGŨ</div>
+                <div class="text-center text-[22px] font-extrabold [margin-bottom:22px]">Đội ngũ chúng tôi</div>
+                <div class="grid [grid-template-columns:repeat(4,minmax(0,1fr))] gap-[18px]">
+                  <sc-for list="{{ teamCards }}" as="tm" hint-placeholder-count="4">
+                    <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] overflow-hidden flex flex-col">
+                      <image-slot style="width:100%;height:210px" id="{{ tm.id }}" shape="rect" placeholder="Ảnh chân dung"></image-slot>
+                      <div class="[padding:14px_12px] text-center [border-top:1px_solid_var(--border2)]">
+                        <div class="text-[14.5px] font-extrabold">{{ tm.name }}</div>
+                        <div class="text-[12.5px] [color:var(--link)] font-semibold [margin-top:4px]">{{ tm.role }}</div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgSet }}" hint-placeholder-val="{{ false }}">
+            <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:6px_22px] [max-width:680px]">
+              <div class="flex items-center justify-between gap-[14px] [padding:16px_0] [border-bottom:1px_solid_var(--hair)]">
+                <div><div class="text-[14px] font-semibold">Giao diện tối</div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Chuyển đổi giữa nền tối và nền sáng</div></div>
+                <div class="w-[46px] h-[26px] rounded-[999px] relative cursor-pointer [transition:background_0.25s] shrink-0" onClick="{{ toggleTheme }}" style="background:{{ swBg }}"><div class="absolute top-[3px] w-[20px] h-[20px] rounded-[50%] [background:#ffffff] [transition:left_0.25s]" style="left:{{ swLeft }}"></div></div>
+              </div>
+              <div class="flex items-center justify-between gap-[14px] [padding:16px_0] [border-bottom:1px_solid_var(--hair)]">
+                <div><div class="text-[14px] font-semibold">Dữ liệu realtime</div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Cập nhật giá và chỉ số trực tiếp qua DataFeed</div></div>
+                <div class="flex items-center gap-[7px] [background:rgba(61,220,151,0.1)] [border:1px_solid_rgba(61,220,151,0.35)] [padding:5px_12px] rounded-[999px] shrink-0"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div><div class="text-[11.5px] font-bold [color:var(--green)]">Đang bật</div></div>
+              </div>
+              <div class="flex items-center justify-between gap-[14px] [padding:16px_0] [border-bottom:1px_solid_var(--hair)]">
+                <div><div class="text-[14px] font-semibold">Ngôn ngữ</div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Ngôn ngữ hiển thị của ứng dụng</div></div>
+                <div class="flex items-center gap-[7px] [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:8px_13px] text-[12.5px] font-semibold cursor-pointer shrink-0 hover:[border-color:#4c6ef5]">Tiếng Việt<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+              </div>
+              <div class="flex items-center justify-between gap-[14px] [padding:16px_0]">
+                <div><div class="text-[14px] font-semibold">Thông báo biến động giá</div><div class="text-[12px] [color:var(--muted)] [margin-top:3px]">Cảnh báo khi cổ phiếu theo dõi biến động mạnh</div></div>
+                <div class="w-[46px] h-[26px] rounded-[999px] [background:#4c6ef5] relative cursor-pointer shrink-0"><div class="absolute top-[3px] left-[23px] w-[20px] h-[20px] rounded-[50%] [background:#ffffff]"></div></div>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ pgCards }}" hint-placeholder-val="{{ false }}">
+            <div class="grid [grid-template-columns:1fr_1fr] gap-[16px]">
+              <sc-for list="{{ ideaCards }}" as="idc" hint-placeholder-count="4">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px] flex flex-col gap-[10px]">
+                  <div class="flex justify-between items-center"><div class="text-[11px] font-bold [color:var(--link)] [background:var(--active)] [border:1px_solid_var(--activeb)] rounded-[999px] [padding:4px_11px]">{{ idc.tag }}</div><div class="text-[11.5px] [color:var(--faint)]">{{ idc.date }}</div></div>
+                  <div class="text-[15.5px] font-bold [line-height:1.4]">{{ idc.title }}</div>
+                  <div class="text-[13px] [color:var(--muted)] [line-height:1.6]">{{ idc.sum }}</div>
+                  <a class="text-[13px] font-semibold [margin-top:auto]" href="#">Đọc chi tiết →</a>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+      </main>
+      <sc-if value="{{ onDash }}" hint-placeholder-val="{{ true }}">
+      <aside class="flex flex-col gap-[20px] min-w-0">
+        <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+          <div class="flex justify-between items-center [margin-bottom:6px]"><div class="text-[15.5px] font-bold">Chỉ số thế giới</div><a class="text-[12.5px]" href="#">Xem thêm</a></div>
+          <sc-for list="{{ world }}" as="wi" hint-placeholder-count="5">
+            <div class="flex items-center justify-between gap-[10px] [padding:12px_0] [border-bottom:1px_solid_var(--hair)]">
+              <div class="flex items-center gap-[10px]"><div class="w-[26px] h-[26px] rounded-[50%] flex items-center justify-center font-extrabold shrink-0" style="background:{{ wi.ibg }};color:{{ wi.ifg }};font-size:{{ wi.ifs }}">{{ wi.ic }}</div><div class="text-[13px] font-semibold">{{ wi.name }}</div></div>
+              <div class="text-right"><div class="text-[14px] font-bold">{{ wi.val }}</div><div class="text-[11.5px] font-semibold" style="color:{{ wi.dc }}">{{ wi.delta }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+        <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+          <div class="flex justify-between items-center [margin-bottom:6px]"><div class="text-[15.5px] font-bold">Tỷ giá &amp; Hàng hóa</div><a class="text-[12.5px]" href="#">Xem thêm</a></div>
+          <sc-for list="{{ fx }}" as="fi" hint-placeholder-count="5">
+            <div class="flex items-center justify-between gap-[10px] [padding:12px_0] [border-bottom:1px_solid_var(--hair)]">
+              <div class="flex items-center gap-[10px]"><div class="w-[26px] h-[26px] rounded-[50%] flex items-center justify-center font-extrabold shrink-0" style="background:{{ fi.ibg }};color:{{ fi.ifg }};font-size:{{ fi.ifs }}">{{ fi.ic }}</div><div class="text-[13px] font-semibold">{{ fi.name }}</div></div>
+              <div class="text-right"><div class="text-[14px] font-bold">{{ fi.val }}</div><div class="text-[11.5px] font-semibold" style="color:{{ fi.dc }}">{{ fi.delta }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+        <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px]">
+          <div class="flex justify-between items-center [margin-bottom:16px]"><div class="text-[15.5px] font-bold">Danh mục của tôi</div><a class="text-[12.5px]" href="#">Xem chi tiết</a></div>
+          <div class="flex items-center gap-[18px]">
+            <div class="w-[118px] h-[118px] rounded-[50%] [background:conic-gradient(#4c6ef5_0_70.5%,#3ddc97_70.5%_90.8%,#f2c14e_90.8%_100%)] flex items-center justify-center shrink-0"><div class="w-[74px] h-[74px] rounded-[50%] [background:var(--panel)]"></div></div>
+            <div class="min-w-0">
+              <div class="text-[12px] [color:var(--muted)] [margin-bottom:4px]">Tổng giá trị</div>
+              <div class="text-[19px] font-extrabold">{{ pfTotal }}</div>
+              <div class="text-[13px] font-bold [margin-bottom:12px]" style="color:{{ pfColor }}">{{ pfPct }}</div>
+              <div class="flex flex-col gap-[6px] text-[12px]">
+                <div class="flex items-center gap-[8px]"><div class="w-[8px] h-[8px] rounded-[50%] [background:#4c6ef5]"></div><div class="[color:var(--muted)]">Cổ phiếu</div><div class="[margin-left:auto] font-semibold">70.5%</div></div>
+                <div class="flex items-center gap-[8px]"><div class="w-[8px] h-[8px] rounded-[50%] [background:#3ddc97]"></div><div class="[color:var(--muted)]">ETF</div><div class="[margin-left:auto] font-semibold">20.3%</div></div>
+                <div class="flex items-center gap-[8px]"><div class="w-[8px] h-[8px] rounded-[50%] [background:#f2c14e]"></div><div class="[color:var(--muted)]">Tiền mặt</div><div class="[margin-left:auto] font-semibold">9.2%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      </sc-if>
+    </div>
+    <footer class="[border-top:1px_solid_var(--border)] [background:var(--panel)] [padding:44px_40px_40px] grid [grid-template-columns:minmax(240px,1fr)_minmax(0,2fr)] gap-[40px] [margin-top:8px]">
+      <div>
+        <img src="./dtk-logo.png" alt="DTK Capital" class="dtk-logo w-[190px] h-[auto] [filter:brightness(1.5)_saturate(1.05)]"></img>
+        <div class="text-[19px] font-extrabold [color:#f2a33c] [margin-top:12px]">Intelligent <span class="[text-decoration:underline] [text-underline-offset:5px]">Investing</span></div>
+      </div>
+      <div class="grid [grid-template-columns:repeat(3,minmax(0,1fr))] [gap:34px_28px]">
+        <div class="flex flex-col gap-[11px]"><div class="text-[14.5px] font-extrabold [margin-bottom:2px]">Sản phẩm</div><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Danh sách cổ phiếu</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Quản lý danh mục</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Top cổ phiếu tốt</a></div>
+        <div class="flex flex-col gap-[11px]"><div class="text-[14.5px] font-extrabold [margin-bottom:2px]">Công ty</div><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Chính sách giá</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Điều khoản sử dụng</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#" onClick="{{ goAbout }}">Về chúng tôi</a></div>
+        <div class="flex flex-col gap-[11px]"><div class="text-[14.5px] font-extrabold [margin-bottom:2px]">Hỗ trợ</div><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Email</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Live chat</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Liên hệ</a></div>
+        <div class="flex flex-col gap-[11px]"><div class="text-[14.5px] font-extrabold [margin-bottom:2px]">DTK Learning</div><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Hướng dẫn sử dụng</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Kiến thức đầu tư</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Video kiến thức</a></div>
+        <div class="flex flex-col gap-[11px]"><div class="text-[14.5px] font-extrabold [margin-bottom:2px]">Chính sách</div><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Chính sách bảo mật</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Chính sách nội dung</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Chính sách Cookies</a></div>
+        <div class="flex flex-col gap-[11px]"><div class="text-[14.5px] font-extrabold [margin-bottom:2px]">Mạng xã hội</div><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Facebook</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Youtube</a><a class="text-[13px] [color:var(--muted)] hover:[color:var(--text)]" href="#">Review của người dùng</a></div>
+      </div>
+    </footer>
+  </div>
+  <sc-if value="{{ loginOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="fixed inset-0 [background:rgba(4,8,20,0.6)] [backdrop-filter:blur(3px)] z-[80] flex items-center justify-center" onClick="{{ closeLogin }}">
+      <div class="w-[380px] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[16px] [padding:26px] [box-shadow:0_30px_80px_rgba(0,0,0,0.5)]" onClick="{{ stopProp }}">
+        <div class="flex items-center gap-[10px] [margin-bottom:6px]"><div class="w-[34px] h-[34px] rounded-[9px] [background:linear-gradient(135deg,#f2a33c,#c47a12)] flex items-center justify-center font-extrabold text-[16px] [color:#ffffff]">D</div><div class="text-[17px] font-extrabold">Đăng nhập DTK Capital</div></div>
+        <div class="text-[12px] [color:var(--muted)] [margin-bottom:18px]">Truy cập đầy đủ công cụ phân tích chuyên sâu</div>
+        <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold [margin-bottom:12px]">Email<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_13px] [color:var(--text)] [font-family:inherit] text-[13.5px] [outline:none]" value="{{ loginEmail }}" onChange="{{ onLoginEmail }}" placeholder="ban@email.com"></input></label>
+        <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold [margin-bottom:18px]">Mật khẩu<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_13px] [color:var(--text)] [font-family:inherit] text-[13.5px] [outline:none]" type="password" value="{{ loginPass }}" onChange="{{ onLoginPass }}" onKeyDown="{{ loginKey }}" placeholder="••••••••"></input></label>
+        <div class="[background:#4c6ef5] [color:#ffffff] text-[13.5px] font-bold [padding:12px_0] rounded-[10px] cursor-pointer text-center hover:[background:#5d7dff]" onClick="{{ doLogin }}">Đăng nhập</div>
+        <div class="flex items-center gap-[10px] [margin:14px_0]"><div class="flex-1 h-[1px] [background:var(--border2)]"></div><div class="text-[11px] [color:var(--faint)]">hoặc</div><div class="flex-1 h-[1px] [background:var(--border2)]"></div></div>
+        <div class="flex items-center justify-center gap-[10px] [background:var(--panel2)] [border:1px_solid_var(--border)] [color:var(--text)] text-[13.5px] font-semibold [padding:11px_0] rounded-[10px] cursor-pointer hover:[border-color:var(--activeb)] hover:[background:var(--hover)]" onClick="{{ doGoogleLogin }}">
+          <svg width="17" height="17" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>Đăng nhập với Google
+        </div>
+        <div class="text-[11.5px] [color:var(--faint)] text-center [margin-top:12px]">Bản demo — nhập email bất kỳ để đăng nhập</div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="fixed right-[24px] bottom-[94px] w-[362px] [height:min(580px,_calc(100vh_-_126px))] [background:var(--panel)] [border:1px_solid_var(--border)] rounded-[16px] [box-shadow:0_24px_60px_rgba(5,10,25,0.45)] flex flex-col overflow-hidden z-[60]">
+      <div class="[background:linear-gradient(135deg,#4c6ef5,#22d3ee)] [padding:13px_16px] flex items-center gap-[10px] [color:#fff]">
+        <div class="w-[34px] h-[34px] rounded-[50%] [background:rgba(255,255,255,0.22)] flex items-center justify-center shrink-0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"></path></svg></div>
+        <div class="flex-1 min-w-0"><div class="text-[14.5px] font-extrabold">DTK Agent</div><div class="text-[11px] [opacity:0.85]">Trợ lý đầu tư thông minh</div></div>
+        <div class="cursor-pointer w-[28px] h-[28px] flex items-center justify-center rounded-[8px] hover:[background:rgba(255,255,255,0.18)]" onClick="{{ toggleChat }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg></div>
+      </div>
+      <div class="flex-1 overflow-y-auto [padding:14px] flex flex-col gap-[10px] [scrollbar-width:thin] [scrollbar-color:var(--dim)_transparent]">
+        <div class="text-center [padding:4px_6px_2px]">
+          <div class="text-[16px] font-extrabold [margin-bottom:6px]">Xin chào 👋</div>
+          <div class="text-[12.5px] [color:var(--muted)] [line-height:1.6]">Hỏi mình về chỉ số tài chính, dòng tiền khối ngoại/tự doanh, tín hiệu thị trường hay lọc cổ phiếu.</div>
+        </div>
+        <sc-if value="{{ showQuick }}" hint-placeholder-val="{{ true }}">
+          <div class="flex flex-col gap-[8px] [margin-top:4px]">
+            <sc-for list="{{ quickActions }}" as="q" hint-placeholder-count="6">
+              <div class="flex items-center gap-[10px] [padding:11px_14px] [border:1px_solid_var(--border2)] [background:var(--panel2)] rounded-[12px] cursor-pointer text-[13px] font-semibold [color:var(--text)] hover:[border-color:#4c6ef5]" onClick="{{ q.click }}">
+                <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ q.d }}"></path></svg>{{ q.label }}
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-for list="{{ msgs }}" as="mg" hint-placeholder-count="2">
+          <div class="flex" style="justify-content:{{ mg.j }}"><div class="[max-width:82%] [padding:9px_13px] rounded-[14px] text-[13px] [line-height:1.5]" style="background:{{ mg.bg }};color:{{ mg.color }};border:1px solid {{ mg.border }}">{{ mg.text }}</div></div>
+        </sc-for>
+      </div>
+      <div class="flex gap-[8px] [padding:12px_12px_8px] [border-top:1px_solid_var(--border2)]">
+        <input class="flex-1 [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[999px] [padding:10px_16px] [color:var(--text)] [font-family:inherit] text-[13px] [outline:none] min-w-0" value="{{ chatInput }}" onChange="{{ onChatInput }}" onKeyDown="{{ onChatKey }}" placeholder="Hỏi về cổ phiếu, dòng tiền, tín hiệu..."></input>
+        <div class="w-[40px] h-[40px] rounded-[50%] [background:#4c6ef5] flex items-center justify-center cursor-pointer shrink-0 hover:[background:#5d7dff]" onClick="{{ sendChatClick }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg></div>
+      </div>
+      <div class="text-[10.5px] [color:var(--faint)] text-center [padding:0_12px_10px]">Dữ liệu tham khảo, không phải khuyến nghị đầu tư.</div>
+    </div>
+  </sc-if>
+  <div class="fixed right-[24px] bottom-[24px] w-[56px] h-[56px] rounded-[50%] [background:linear-gradient(135deg,#4c6ef5,#22d3ee)] flex items-center justify-center cursor-pointer [box-shadow:0_12px_30px_rgba(76,110,245,0.45)] z-[60] hover:[transform:scale(1.06)]" onClick="{{ toggleChat }}" title="Hỗ trợ">
+    <sc-if value="{{ chatClosed }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.38 8.38 0 0 1 8.5-8.5h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></sc-if>
+    <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showUpgradeCard&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Giao diện&quot;},&quot;defaultRange&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;1D&quot;,&quot;1W&quot;,&quot;1M&quot;,&quot;3M&quot;,&quot;1Y&quot;,&quot;5Y&quot;],&quot;default&quot;:&quot;1D&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Giao diện&quot;},&quot;simulate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Dữ liệu realtime&quot;},&quot;tickMs&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2000,&quot;min&quot;:500,&quot;max&quot;:5000,&quot;step&quot;:250,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Dữ liệu realtime&quot;}}">
+class Component extends DCLogic {
+  state = { tab: 'VN-INDEX', range: null, mtab: 'Tăng mạnh', theme: null, chatOpen: false, chatInput: '', msgs: [], page: null, calcP: 100, calcR: 8, calcY: 10, superStock: 'FPT', topEx: ['HOSE', 'HOSE', 'HOSE'], dgTab: 'Bị định giá thấp nhất', goldRange: '1Y', goldUnit: 'VND', invRange: '5Y' };
+  componentDidMount() {
+    const t = localStorage.getItem('dtk-theme');
+    if (t === 'light' || t === 'dark') this.setState({ theme: t });
+    if (localStorage.getItem('dtk-sidebar') === 'open') this.setState({ sbOpen: true });
+    const au = localStorage.getItem('dtk-auth');
+    if (au) this.setState({ auth: au });
+    import('./data-feed.js').then(m => {
+      this.feed = new m.DataFeed({ base: this.baseSnap(), interval: this.props.tickMs ?? 2000 });
+      window.dtkFeed = this.feed; // điểm nối dữ liệu thật: dtkFeed.connect(url) hoặc dtkFeed.push({...})
+      this.feed.onTick(snap => {
+        const flash = {};
+        if (this._prev) for (const ix of snap.indices) {
+          const p = this._prev[ix.code];
+          if (p !== undefined && p !== ix.value) flash[ix.code] = ix.value > p ? 'up' : 'down';
+        }
+        this._prev = Object.fromEntries(snap.indices.map(ix => [ix.code, ix.value]));
+        this.setState({ live: Object.assign({}, snap), flash });
+        clearTimeout(this._ft);
+        this._ft = setTimeout(() => this.setState({ flash: {} }), 800);
+      });
+      if (this.props.simulate ?? true) this.feed.start();
+    });
+    this._ec = {};
+    this._onRz = () => { for (const k in this._ec) this._ec[k].resize(); };
+    window.addEventListener('resize', this._onRz);
+    this._syncEC();
+  }
+  componentWillUnmount() { if (this.feed) this.feed.stop(); clearTimeout(this._ft); this._stopBubbles(); clearTimeout(this._ecT); if (this._onRz) window.removeEventListener('resize', this._onRz); for (const k in (this._ec || {})) this._ec[k].dispose(); this._ec = {}; }
+  componentDidUpdate() { this._syncEC(); }
+  _pal() {
+    const light = (this.state.theme ?? 'dark') === 'light';
+    return light
+      ? { txt: '#5f6c8a', faint: '#8a94ad', grid: '#dfe6f0', green: '#0d9e5e', red: '#d93a3a', strong: '#1a2440', panel: '#ffffff' }
+      : { txt: '#8b99ba', faint: '#5a6a8f', grid: '#17213b', green: '#3ddc97', red: '#ff6b6b', strong: '#e9eefa', panel: '#101a30' };
+  }
+  _ecFor(id, mk) {
+    const el = document.getElementById(id);
+    this._ec = this._ec || {};
+    let c = this._ec[id];
+    if (!el) { if (c) { c.dispose(); delete this._ec[id]; } return; }
+    if (c && c.getDom() !== el) { c.dispose(); c = null; }
+    if (!c) { c = echarts.init(el); this._ec[id] = c; }
+    try { c.setOption(mk(), true); c.resize(); }
+    catch (err) { console.warn('echarts option failed for ' + id, err); }
+  }
+  _tip(P) { return { trigger: 'axis', backgroundColor: P.panel, borderColor: P.grid, textStyle: { color: P.strong, fontSize: 11, fontFamily: "'Be Vietnam Pro',sans-serif" } }; }
+  _catAxis(n, labels, P, extra) {
+    return Object.assign({
+      type: 'category', data: Array.from({ length: n }, (_, i) => i),
+      axisTick: { show: false }, axisLine: { lineStyle: { color: P.grid } },
+      axisLabel: { color: P.faint, fontSize: 10.5, interval: Math.max(1, Math.round((n - 1) / (labels.length - 1)) - 1), formatter: v => labels[Math.round((+v) / (n - 1) * (labels.length - 1))] }
+    }, extra || {});
+  }
+  _syncEC() {
+    if (typeof document === 'undefined') return;
+    if (!window.echarts) { clearTimeout(this._ecT); this._ecT = setTimeout(() => this._syncEC(), 150); return; }
+    const cd = this._cd; if (!cd) return;
+    const P = this._pal();
+    this._ecFor('ec-main', () => this._optMain(cd, P, true));
+    this._ecFor('ec-page', () => this._optMain(cd, P, false));
+    this._ecFor('ec-flow', () => this._optFlow(cd, P));
+    this._ecFor('ec-gauge', () => this._optGauge(cd, P));
+    this._ecFor('ec-impact', () => this._optImpact(cd, P));
+    this._ecFor('ec-heat', () => this._optHeat(cd, P));
+    this._ecFor('ec-super', () => this._optSuper(cd, P));
+    this._ecFor('ec-stock', () => this._optSuper(cd, P));
+    this._ecFor('ec-gold', () => this._optGold(P));
+  }
+  _optMain(cd, P, withVol) {
+    const s = cd.series, n = s.length, col = cd.chartColor;
+    const tl = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00'];
+    const ctype = withVol ? cd.ctype : 'line';
+    const yA = { type: 'value', min: v => v.min - (v.max - v.min) * 0.1, max: v => v.max + (v.max - v.min) * 0.1, splitLine: { lineStyle: { color: P.grid, type: [4, 5] } }, axisLabel: { color: P.faint, fontSize: 10.5, formatter: v => this.fmt(v, v >= 1000 ? 0 : 2) } };
+    let mainSeries, nx = n;
+    if (ctype === 'candle') {
+      const nc = 40, bkt = Math.max(2, Math.floor(n / nc)), data = [];
+      for (let i = 0; i < nc; i++) {
+        const seg = s.slice(i * bkt, Math.min(n, (i + 1) * bkt + 1));
+        if (seg.length < 2) break;
+        data.push([seg[0], seg[seg.length - 1], Math.min(...seg), Math.max(...seg)]);
+      }
+      nx = data.length;
+      mainSeries = { type: 'candlestick', data, itemStyle: { color: P.green, color0: P.red, borderColor: P.green, borderColor0: P.red } };
+    } else if (ctype === 'bar') {
+      mainSeries = { type: 'bar', barWidth: '62%', data: s.map((v, i) => ({ value: v, itemStyle: { color: v >= (i ? s[i - 1] : v) ? P.green : P.red, opacity: 0.85 } })) };
+    } else {
+      mainSeries = { type: 'line', data: s, symbol: 'none', lineStyle: { color: col, width: 2 }, areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1, colorStops: [{ offset: 0, color: col + '4D' }, { offset: 1, color: col + '00' }] } } };
+    }
+    const base = { textStyle: { fontFamily: "'Be Vietnam Pro',sans-serif" }, tooltip: this._tip(P) };
+    if (!withVol) return Object.assign(base, { grid: { left: 54, right: 10, top: 10, bottom: 22 }, xAxis: this._catAxis(nx, tl, P), yAxis: yA, series: [mainSeries] });
+    const vol = this.gen('vol' + cd.tab + cd.range, 56, 0.4);
+    return Object.assign(base, {
+      grid: [{ left: 54, right: 8, top: 8, height: '56%' }, { left: 54, right: 8, top: '72%', height: '18%' }],
+      xAxis: [Object.assign(this._catAxis(nx, tl, P), { gridIndex: 0, axisLabel: { show: false } }), Object.assign(this._catAxis(vol.length, tl, P), { gridIndex: 1 })],
+      yAxis: [Object.assign({ gridIndex: 0 }, yA), { gridIndex: 1, type: 'value', show: false }],
+      series: [Object.assign({ xAxisIndex: 0, yAxisIndex: 0 }, mainSeries),
+        { type: 'bar', xAxisIndex: 1, yAxisIndex: 1, barWidth: '60%', data: vol.map(v => ({ value: +v.toFixed(3), itemStyle: { color: v > 0.5 ? P.green : P.red, opacity: 0.55 } })) }]
+    });
+  }
+  _optFlow(cd, P) {
+    const f = cd.flow, xl = ['9h', '10h', '11h', '13h', '14h', '15h'];
+    return { textStyle: { fontFamily: "'Be Vietnam Pro',sans-serif" }, tooltip: this._tip(P),
+      grid: { left: 4, right: 4, top: 6, bottom: 18 },
+      xAxis: this._catAxis(f.length, xl, P, { boundaryGap: false }),
+      yAxis: { type: 'value', show: false },
+      series: [
+        { type: 'line', data: f.map(v => +(Math.max(v, 0) * 100).toFixed(1)), symbol: 'none', lineStyle: { width: 1, color: P.green }, areaStyle: { opacity: 0.75, color: P.green } },
+        { type: 'line', data: f.map(v => +(Math.min(v, 0) * 100).toFixed(1)), symbol: 'none', lineStyle: { width: 1, color: P.red }, areaStyle: { opacity: 0.8, color: P.red } }
+      ] };
+  }
+  _optGauge(cd, P) {
+    return { series: [{ type: 'gauge', startAngle: 180, endAngle: 0, min: 0, max: 100, center: ['50%', '90%'], radius: '155%',
+      axisLine: { lineStyle: { width: 13, color: [[0.2, '#ff6b6b'], [0.35, '#f97316'], [0.55, '#f2c14e'], [0.75, '#84cc16'], [1, '#3ddc97']] } },
+      pointer: { length: '58%', width: 4, itemStyle: { color: P.strong } },
+      anchor: { show: true, size: 9, itemStyle: { color: P.strong } },
+      axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false }, detail: { show: false },
+      data: [{ value: cd.sv }] }] };
+  }
+  _optImpact(cd, P) {
+    const items = [...cd.hsort.slice(0, 7), ...cd.hsort.slice(-5).reverse()];
+    return { textStyle: { fontFamily: "'Be Vietnam Pro',sans-serif" }, tooltip: this._tip(P),
+      grid: { left: 4, right: 4, top: 8, bottom: 16 },
+      xAxis: { type: 'category', data: items.map(x => x.code), axisTick: { show: false }, axisLine: { lineStyle: { color: P.grid } }, axisLabel: { color: P.txt, fontSize: 8.5, interval: 0 } },
+      yAxis: { type: 'value', show: false },
+      series: [{ type: 'bar', barWidth: '62%', data: items.map(x => ({ value: +(x.pct * 0.25).toFixed(2), itemStyle: { color: x.pct >= 0 ? P.green : P.red, borderRadius: x.pct >= 0 ? [2, 2, 0, 0] : [0, 0, 2, 2] } })) }] };
+  }
+  _optHeat(cd, P) {
+    const spans = { VCB: 4, VHM: 4, FPT: 4, HPG: 2, PDR: 2 };
+    const hc = p => p >= 6.5 ? '#8b2fd6' : p >= 2.5 ? '#0da95f' : p >= 1 ? '#1b7a4b' : p > 0.05 ? '#235c40' : p >= -0.05 ? '#3d4a6b' : p > -1 ? '#5c2b35' : p > -2.5 ? '#c23a3a' : p > -6.5 ? '#e23c3c' : '#0e7fc9';
+    return { series: [{ type: 'treemap', roam: false, nodeClick: false, breadcrumb: { show: false }, left: 0, top: 0, right: 0, bottom: 0,
+      itemStyle: { borderColor: P.panel, borderWidth: 2, gapWidth: 2 },
+      label: { fontFamily: "'Be Vietnam Pro',sans-serif", fontWeight: 800, fontSize: 12, lineHeight: 16, formatter: p => p.data.name + '\n' + p.data.lbl },
+      data: cd.heat.map(h => ({ name: h.code, lbl: (h.pct >= 0 ? '+' : '') + h.pct.toFixed(2) + '%', value: (spans[h.code] || 1) * 6 + Math.abs(h.pct), itemStyle: { color: hc(h.pct) } })) }] };
+  }
+  _optSuper(cd, P) {
+    const sr = cd.superRaw;
+    if (!sr) return {};
+    const raw = sr.raw, eF = sr.eF, eS = sr.eS;
+    const n = raw.length, xl = ['Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8/2026'];
+    const marks = [];
+    for (let i = 2; i < n; i++) {
+      const a = eF[i - 1] - eS[i - 1], b = eF[i] - eS[i];
+      if (a <= 0 && b > 0) marks.push({ coord: [i, raw[i].l * 0.995], value: 'B', itemStyle: { color: '#0da95f' } });
+      else if (a >= 0 && b < 0) marks.push({ coord: [i, raw[i].h * 1.005], value: 'S', itemStyle: { color: '#e23c3c' } });
+    }
+    return { textStyle: { fontFamily: "'Be Vietnam Pro',sans-serif" }, tooltip: this._tip(P),
+      grid: [{ left: 8, right: 58, top: 10, height: '64%' }, { left: 8, right: 58, top: '80%', height: '14%' }],
+      xAxis: [Object.assign(this._catAxis(n, xl, P), { gridIndex: 0, axisLabel: { show: false } }), Object.assign(this._catAxis(n, xl, P), { gridIndex: 1 })],
+      yAxis: [{ gridIndex: 0, scale: true, position: 'right', splitLine: { lineStyle: { color: P.grid, type: [4, 5] } }, axisLabel: { color: P.faint, fontSize: 10.5, formatter: v => this.fmt(v * 1000, 0) } }, { gridIndex: 1, type: 'value', show: false }],
+      series: [
+        { type: 'candlestick', xAxisIndex: 0, yAxisIndex: 0, data: raw.map(q => [q.o, q.c, q.l, q.h]), itemStyle: { color: '#0da95f', color0: '#e23c3c', borderColor: '#0da95f', borderColor0: '#e23c3c' },
+          markPoint: { symbol: 'rect', symbolSize: 16, label: { show: true, color: '#ffffff', fontWeight: 800, fontSize: 11, formatter: p => p.value }, data: marks } },
+        { type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: eF.map(v => +v.toFixed(3)), symbol: 'none', lineStyle: { color: '#f97316', width: 2 } },
+        { type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: eS.map(v => +v.toFixed(3)), symbol: 'none', lineStyle: { color: '#ff8fa3', width: 1.5, type: [5, 4] } },
+        { type: 'bar', xAxisIndex: 1, yAxisIndex: 1, barWidth: '55%', data: raw.map(q => ({ value: +q.vv.toFixed(3), itemStyle: { color: q.c >= q.o ? 'rgba(13,169,95,0.55)' : 'rgba(226,60,60,0.55)' } })) }
+      ] };
+  }
+  _optGold(P) {
+    const g = this._goldCD;
+    if (!g) return {};
+    const cols = ['#4c6ef5', '#f2a33c', '#0da95f', '#ff6b6b'];
+    const n = g.cs[0].length;
+    return { textStyle: { fontFamily: "'Be Vietnam Pro',sans-serif" }, tooltip: this._tip(P),
+      grid: { left: 8, right: 56, top: 12, bottom: 24 },
+      xAxis: this._catAxis(n, g.xs, P, { boundaryGap: false }),
+      yAxis: { type: 'value', scale: true, position: 'right', splitLine: { lineStyle: { color: P.grid, type: [4, 5] } }, axisLabel: { color: P.faint, fontSize: 10.5, formatter: v => g.pct ? this.fmt(v, 1) + '%' : this.fmt(v, 0) + 'Tr' } },
+      series: g.cs.map((sr, i) => ({ type: 'line', data: sr.map(v => +v.toFixed(3)), symbol: 'none', lineStyle: { color: cols[i], width: i === 0 ? 2 : 1.6 } })) };
+  }
+  _stopBubbles() { if (this._bubRaf) { cancelAnimationFrame(this._bubRaf); this._bubRaf = null; } }
+  _syncBubbles(heat, active, theme) {
+    this._bubHeat = heat; this._bubTheme = theme;
+    if (!active) { this._stopBubbles(); return; }
+    if (this._bubRaf) return;
+    if (!this._balls) {
+      this._balls = heat.map((hm, i) => ({
+        code: hm.code, pct: hm.pct,
+        x: 60 + (i * 173) % 800, y: 50 + (i * 97) % 300,
+        vx: ((i * 7919) % 100 - 50) / 90, vy: ((i * 104729) % 100 - 50) / 90
+      }));
+    }
+    const step = () => {
+      this._bubRaf = null;
+      const wrap = document.getElementById('dtk-bubble-wrap');
+      let cv = null;
+      if (wrap) {
+        cv = wrap.querySelector('canvas');
+        if (!cv) {
+          cv = document.createElement('canvas');
+          cv.style.cssText = 'width:100%;height:100%;display:block';
+          wrap.appendChild(cv);
+        }
+      }
+      const light = this._bubTheme === 'light';
+      if (cv && cv.isConnected) {
+        const dpr = window.devicePixelRatio || 1;
+        const W = cv.clientWidth || 900, H = cv.clientHeight || 400;
+        if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+        const ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        const balls = this._balls;
+        const pmap = Object.fromEntries(this._bubHeat.map(h => [h.code, h.pct]));
+        for (const b of balls) {
+          if (pmap[b.code] !== undefined) b.pct = pmap[b.code];
+          b.r = 26 + Math.min(5.5, Math.abs(b.pct)) * 8;
+        }
+        for (const b of balls) {
+          b.x += b.vx; b.y += b.vy;
+          if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx); }
+          if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx); }
+          if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy); }
+          if (b.y + b.r > H) { b.y = H - b.r; b.vy = -Math.abs(b.vy); }
+        }
+        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], c = balls[j];
+          const dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || 0.01, min = a.r + c.r;
+          if (d < min) {
+            const nx = dx / d, ny = dy / d, ov = (min - d) / 2;
+            a.x -= nx * ov; a.y -= ny * ov; c.x += nx * ov; c.y += ny * ov;
+            const dv = (a.vx - c.vx) * nx + (a.vy - c.vy) * ny;
+            if (dv > 0) { a.vx -= dv * nx; a.vy -= dv * ny; c.vx += dv * nx; c.vy += dv * ny; }
+          }
+        }
+        // sort so big bubbles render first (small ones on top)
+        const drawOrder = [...balls].sort((a2, b2) => b2.r - a2.r);
+        for (const b of drawOrder) {
+          const ceilHit = b.pct >= 6.5, floorHit = b.pct <= -6.5; // trần / sàn (biên độ ~7%)
+          const up = b.pct > 0.04, dn = b.pct < -0.04;
+          const mag = Math.min(1, Math.abs(b.pct) / 4.5); // 0..1 intensity
+          // vivid hue per state, deepening with intensity
+          let hue, sat, l1, l2, l3;
+          if (ceilHit) { hue = 275; sat = 90; l1 = 66; l2 = 52; l3 = 32; }        // tím: tăng trần
+          else if (floorHit) { hue = 197; sat = 92; l1 = 62; l2 = 47; l3 = 28; }  // xanh dương: giảm sàn
+          else if (up) { hue = 152 - mag * 10; sat = 88; l1 = 62 - mag * 6; l2 = 44 - mag * 10; l3 = 26 - mag * 8; }
+          else if (dn) { hue = 356; sat = 86; l1 = 64 - mag * 6; l2 = 48 - mag * 10; l3 = 28 - mag * 8; }
+          else { hue = 42; sat = 92; l1 = 62; l2 = 48; l3 = 30; }
+          const C = (l, a = 1) => `hsla(${hue},${sat}%,${l}%,${a})`;
+          // soft colored glow
+          ctx.save();
+          ctx.shadowColor = C(l2, 0.55);
+          ctx.shadowBlur = b.r * 0.55;
+          // glossy sphere: light spot upper-left -> deep rim
+          const g = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.4, b.r * 0.1, b.x, b.y, b.r);
+          g.addColorStop(0, C(Math.min(78, l1 + 16)));
+          g.addColorStop(0.35, C(l1));
+          g.addColorStop(0.75, C(l2));
+          g.addColorStop(1, C(l3));
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = g; ctx.fill();
+          ctx.restore();
+          // bright rim
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r - 1, 0, Math.PI * 2);
+          ctx.lineWidth = 2; ctx.strokeStyle = C(Math.min(80, l1 + 14), 0.9); ctx.stroke();
+          // specular highlight
+          const hl = ctx.createRadialGradient(b.x - b.r * 0.38, b.y - b.r * 0.45, 0, b.x - b.r * 0.38, b.y - b.r * 0.45, b.r * 0.5);
+          hl.addColorStop(0, 'rgba(255,255,255,0.55)');
+          hl.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.beginPath(); ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.35, b.r * 0.45, 0, Math.PI * 2);
+          ctx.fillStyle = hl; ctx.fill();
+          // labels — white with subtle shadow for crispness
+          ctx.textAlign = 'center';
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 1;
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `800 ${Math.max(11, b.r * 0.42)}px 'Be Vietnam Pro', sans-serif`;
+          ctx.fillText(b.code, b.x, b.y - 2);
+          ctx.font = `700 ${Math.max(9.5, b.r * 0.3)}px 'Be Vietnam Pro', sans-serif`;
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.fillText((b.pct >= 0 ? '+' : '') + b.pct.toFixed(2) + '%', b.x, b.y + Math.max(11, b.r * 0.36));
+          ctx.restore();
+        }
+      }
+      this._bubRaf = requestAnimationFrame(step);
+    };
+    this._bubRaf = requestAnimationFrame(step);
+  }
+  _doLogin() {
+    const em = (this.state.loginEmail || '').trim();
+    if (!em || em.indexOf('@') < 0) return;
+    localStorage.setItem('dtk-auth', em);
+    this.setState({ auth: em, loginOpen: false, loginPass: '' });
+  }
+  fmt(v, dp) { return v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
+  sign(v, dp) { return (v >= 0 ? '+' : '') + this.fmt(v, dp); }
+  baseSnap() {
+    const S = (seed, val, n) => this.gen(seed, n, 0.13).map(x => val * (1 + (x - 0.5) * 0.012));
+    const Q = a => a.map(([code, price, ref]) => ({ code, price, ref }));
+    return {
+      time: Date.now(), sentiment: 68,
+      indices: [
+        { code: 'VN-INDEX', value: 1284.09, prevClose: 1268.41, series: S('vni', 1284.09, 60) },
+        { code: 'HNX-INDEX', value: 245.21, prevClose: 242.86, series: S('hnx', 245.21, 60) },
+        { code: 'UPCOM-INDEX', value: 94.71, prevClose: 94.13, series: S('upc', 94.71, 60) },
+        { code: 'VN30', value: 1324.15, prevClose: 1303.7, series: S('v30', 1324.15, 60) }
+      ],
+      movers: {
+        gain: Q([['FPT', 128.5, 124], ['MWG', 62.3, 60.2], ['GVR', 35.7, 34.6], ['TCB', 23.8, 23.1], ['HPG', 27.15, 26.4]]),
+        lose: Q([['VIC', 42.1, 43.7], ['NVL', 13.25, 13.7], ['PDR', 18.4, 18.95], ['VHM', 38.2, 39.25], ['DIG', 21.3, 21.85]]),
+        liq: Q([['HPG', 27.15, 26.4], ['SSI', 33.4, 32.8], ['VND', 21.75, 21.4], ['SHB', 11.9, 11.8], ['STB', 30.1, 30.35]])
+      },
+      world: [
+        { ic: 'US', name: 'Dow Jones', value: 39869.38, change: 134.21, dp: 2 },
+        { ic: 'US', name: 'S&P 500', value: 5308.15, change: 23.57, dp: 2 },
+        { ic: 'US', name: 'Nasdaq', value: 16698.32, change: 126.67, dp: 2 },
+        { ic: 'JP', name: 'Nikkei 225', value: 38920.26, change: 198.41, dp: 2 },
+        { ic: 'CN', name: 'Shanghai', value: 3156.81, change: 23.67, dp: 2 }
+      ],
+      fx: [
+        { ic: 'US', name: 'USD/VND', value: 24250, change: -20, dp: 0 },
+        { ic: 'B', name: 'Dầu Brent', value: 82.45, change: 0.65, dp: 2 },
+        { ic: 'Au', name: 'Vàng (USD/oz)', value: 2384.5, change: 15.3, dp: 2 },
+        { ic: '₿', name: 'Bitcoin (USD)', value: 66245.3, change: 1245.2, dp: 2 },
+        { ic: 'EU', name: 'EUR/VND', value: 26350, change: -15, dp: 0 }
+      ],
+      heatmap: [
+        { code: 'VCB', pct: 1.2 }, { code: 'VHM', pct: -2.67 }, { code: 'FPT', pct: 3.63 }, { code: 'TCB', pct: 3.03 }, { code: 'MWG', pct: 3.49 }, { code: 'HPG', pct: 2.84 }, { code: 'VIC', pct: -3.66 }, { code: 'NVL', pct: -3.28 }, { code: 'CTG', pct: 1.5 }, { code: 'SSI', pct: 1.83 }, { code: 'VND', pct: 6.85 }, { code: 'MBB', pct: 0.9 }, { code: 'BID', pct: 0.8 }, { code: 'GAS', pct: 0.3 }, { code: 'VNM', pct: -0.2 }, { code: 'SAB', pct: -0.9 }, { code: 'VPB', pct: -0.5 }, { code: 'PDR', pct: -6.85 }
+      ],
+      flow: this.gen('flow1D', 60, 0.2).map(v => v * 1.4 - 0.42),
+      portfolio: { total: 1285680000, pct: 2.35 }
+    };
+  }
+  gen(seedStr, n, vol) {
+    let seed = 7;
+    for (const c of seedStr) seed = (seed * 31 + c.charCodeAt(0)) % 233280;
+    const out = []; let v = 0.35;
+    for (let i = 0; i < n; i++) {
+      seed = (seed * 9301 + 49297) % 233280;
+      v += (seed / 233280 - 0.44) * vol;
+      v = Math.max(0.06, Math.min(0.94, v));
+      out.push(v);
+    }
+    return out;
+  }
+  chatVals() {
+    const replies = {
+      'Phân tích cổ phiếu': 'Bạn muốn phân tích mã nào? Ví dụ: "Phân tích FPT" — tôi sẽ tổng hợp định giá, dòng tiền và tín hiệu kỹ thuật.',
+      'Danh mục theo dõi': 'Danh mục của bạn đang +2.35% hôm nay. Đóng góp tốt nhất: FPT (+3.63%), MWG (+3.49%).',
+      'Phân tích quỹ đầu tư': 'Bạn quan tâm nhóm quỹ cổ phiếu, trái phiếu hay cân bằng? Tôi sẽ so sánh hiệu suất 1 năm gần nhất.',
+      'Tín hiệu mua bán': 'Tín hiệu hôm nay: 12 mã báo MUA, 5 mã báo BÁN. HPG, FPT, MWG đang có tín hiệu tích cực.',
+      'Phân tích thị trường': 'VN-Index +1.24%, dòng tiền lan tỏa nhóm bluechip, thanh khoản cải thiện. Tâm lý thị trường: Lạc quan (68).',
+      'Kiến thức đầu tư': 'Bạn muốn tìm hiểu chủ đề nào: P/E và định giá, phân tích kỹ thuật, hay quản trị rủi ro?'
+    };
+    const send = (txt) => {
+      const text = (txt ?? this.state.chatInput).trim();
+      if (!text) return;
+      const reply = replies[text] || 'Cảm ơn câu hỏi của bạn! Đây là bản demo — DTK Agent sẽ sớm kết nối dữ liệu thời gian thực để trả lời chi tiết hơn.';
+      this.setState(s => ({ msgs: [...s.msgs, { who: 'u', text }], chatInput: '' }));
+      setTimeout(() => this.setState(s => ({ msgs: [...s.msgs, { who: 'b', text: reply }] })), 550);
+    };
+    const icons = {
+      'Phân tích cổ phiếu': 'M3 3v18h18 M7 14l4-4 3 3 5-6',
+      'Danh mục theo dõi': 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+      'Phân tích quỹ đầu tư': 'M21.21 15.89A10 10 0 1 1 8 2.83 M22 12A10 10 0 0 0 12 2v10z',
+      'Tín hiệu mua bán': 'M13 2L3 14h9l-1 8 10-12h-9z',
+      'Phân tích thị trường': 'M12 20V10 M18 20V4 M6 20v-4',
+      'Kiến thức đầu tư': 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'
+    };
+    return {
+      chatOpen: this.state.chatOpen, chatClosed: !this.state.chatOpen,
+      toggleChat: () => this.setState(s => ({ chatOpen: !s.chatOpen })),
+      chatInput: this.state.chatInput,
+      onChatInput: e => this.setState({ chatInput: e.target.value }),
+      onChatKey: e => { if (e.key === 'Enter') send(); },
+      sendChatClick: () => send(),
+      showQuick: this.state.msgs.length === 0,
+      quickActions: Object.keys(replies).map(label => ({ label, d: icons[label], click: () => send(label) })),
+      msgs: this.state.msgs.map(mg => mg.who === 'u'
+        ? { text: mg.text, j: 'flex-end', bg: '#4c6ef5', color: '#fff', border: '#4c6ef5' }
+        : { text: mg.text, j: 'flex-start', bg: 'var(--panel2)', color: 'var(--text)', border: 'var(--border2)' })
+    };
+  }
+  goldVals(snap, page, nowStr) {
+    if (page !== 'Giá Vàng') return { pgGold: false };
+    const oz = snap.fx[2].value, usd = snap.fx[0].value;
+    const chg = snap.fx[2].change, chgPct = chg / (oz - chg) * 100;
+    const vnWorld = oz * 1.20565 * usd;
+    const sjcBuy = Math.round(vnWorld * 0.999 / 100000) * 100000 - 1500000;
+    const sjcSell = sjcBuy + 2900000;
+    const rBuy = sjcBuy - 500000, rSell = sjcSell - 1900000;
+    const diff = sjcSell - vnWorld;
+    const M = v => this.fmt(Math.round(v / 100000) / 10, 1).replace('.', ',');
+    const d = new Date(snap.time);
+    const p2 = x => String(x).padStart(2, '0');
+    return {
+      pgGold: true,
+      goldDate: `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()}`,
+      goldNow: nowStr,
+      goldSummary1: `giá vàng miếng SJC hôm nay mua vào ${M(sjcBuy)} triệu, bán ra ${M(sjcSell)} triệu đồng/lượng.`,
+      goldSummary2: ` 9999 ở mức ${M(rBuy)} - ${M(rSell)} triệu đồng/lượng. `,
+      goldSummary3: ` đạt ${this.fmt(oz, 0)} USD/ounce, quy đổi khoảng ${M(vnWorld)} triệu đồng/lượng.`,
+      sjcBuy: this.fmt(sjcBuy, 0), sjcSell: this.fmt(sjcSell, 0),
+      ringBuy: this.fmt(rBuy, 0), ringSell: this.fmt(rSell, 0),
+      wOz: this.fmt(oz, 2), wVnd: this.fmt(Math.round(vnWorld), 0),
+      wChg: `${this.sign(chg, 2)} (${this.sign(chgPct, 2)}%)`, wChgC: chg >= 0 ? 'var(--green)' : 'var(--red)',
+      wDiff: (diff >= 0 ? '+' : '-') + this.fmt(Math.abs(diff) / 1000000, 1) + 'Tr',
+      ...this.goldChart(sjcSell)
+    };
+  }
+  goldChart(sjcSell) {
+    const gr = this.state.goldRange, unit = this.state.goldUnit, inv = this.state.invRange;
+    const lens = { '1M': 24, '3M': 66, '6M': 130, 'YTD': 165, '1Y': 250, 'Tất cả': 340 };
+    const n = lens[gr] || 250;
+    const cur = sjcSell / 1e6;
+    const mk = (seed, vol, endV) => {
+      const g = this.gen(seed + gr, n, vol);
+      const shaped = g.map((v, i) => 1 + (v - 0.5) * 0.55 + Math.sin(i / n * 5.2 + seed.length) * 0.13);
+      const k = endV / shaped[n - 1];
+      return shaped.map(v => v * k);
+    };
+    const sM = mk('gmieng', 0.10, cur), sN = mk('gnhan', 0.10, cur * 0.986), sT = mk('gtsuc', 0.11, cur * 0.978), sW = mk('gworld', 0.16, cur * 0.983);
+    const all = [sM, sN, sT, sW];
+    const pct = unit === '%';
+    const conv = s => pct ? s.map(v => (v / s[0] - 1) * 100) : s;
+    const cs = all.map(conv);
+    const flat = cs.flat();
+    let lo = Math.min(...flat), hi = Math.max(...flat);
+    const pad = (hi - lo) * 0.07 || 1; lo -= pad; hi += pad;
+    const W = 900, H = 360;
+    const path = s => 'M' + s.map((v, i) => (i * W / (n - 1)).toFixed(1) + ',' + ((1 - (v - lo) / (hi - lo)) * H).toFixed(1)).join(' L');
+    const goldYs = [];
+    for (let i = 0; i <= 6; i++) { const v = hi - (hi - lo) * i / 6; goldYs.push(pct ? this.fmt(v, 1) + '%' : this.fmt(v, 0) + 'Tr'); }
+    const xsets = { '1M': ['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4'], '3M': ['Tháng 6', 'Tháng 7', 'Tháng 8'], '6M': ['Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8'], 'YTD': ['Tháng 1', 'Tháng 3', 'Tháng 5', 'Tháng 7'], '1Y': ['Tháng 9', 'Tháng 11', '2026', 'Tháng 3', 'Tháng 5', 'Tháng 7'], 'Tất cả': ['2022', '2023', '2024', '2025', '2026'] };
+    const hi52 = Math.max(...sM) , lo52 = Math.min(...sM);
+    const ytdPct = (sM[n - 1] / sM[Math.max(0, n - Math.round(n * 0.62))] - 1) * 100;
+    const y1Pct = (sM[n - 1] / sM[0] - 1) * 100;
+    const invData = {
+      'YTD': [12.4, 6.2, 8.9, 1.8], '1Y': [15.4, 9.6, 12.3, 2.4], '3Y': [68.2, 21.4, 44.6, 7.8], '5Y': [152.5, 26.0, 87.2, 14.9], '10Y': [244.8, 96.3, 158.4, 28.6]
+    };
+    const invMax = Math.max(...invData[inv]);
+    const invNames = [['Vàng miếng', 'SJC'], ['Cổ phiếu', '(VNINDEX)'], ['Chứng chỉ', 'quỹ (VEOF)'], ['Ngoại tệ', '(USD/VND)']];
+    this._goldCD = { cs, pct, xs: xsets[gr] || xsets['1Y'] };
+    return {
+      gStatCur: this.fmt(cur, 1).replace('.', ',') + ' tr',
+      gStatHiAll: this.fmt(hi52 * 1.028, 1).replace('.', ',') + ' tr',
+      gStatHi52: this.fmt(hi52, 1).replace('.', ',') + ' tr',
+      gStatLo52: this.fmt(lo52, 1).replace('.', ',') + ' tr',
+      gStatYtd: this.sign(ytdPct, 1).replace('.', ',') + '%', gStatYtdC: ytdPct >= 0 ? 'var(--green)' : 'var(--red)',
+      gStatY1: this.sign(y1Pct, 1).replace('.', ',') + '%', gStatY1C: y1Pct >= 0 ? 'var(--green)' : 'var(--red)',
+      gPathM: path(cs[0]), gPathN: path(cs[1]), gPathT: path(cs[2]), gPathW: path(cs[3]),
+      goldYs, goldXs: xsets[gr] || xsets['1Y'],
+      goldRanges: ['1M', '3M', '6M', 'YTD', '1Y', 'Tất cả'].map(l => ({ label: l, click: () => this.setState({ goldRange: l }), color: l === gr ? 'var(--link)' : 'var(--muted)', bb: l === gr ? 'var(--link)' : 'transparent' })),
+      goldUnits: ['VND', '%'].map(l => ({ label: l, click: () => this.setState({ goldUnit: l }), bg: l === unit ? 'var(--active)' : 'transparent', color: l === unit ? 'var(--text)' : 'var(--muted)' })),
+      invTabs: ['YTD', '1Y', '3Y', '5Y', '10Y'].map(l => ({ label: l, click: () => this.setState({ invRange: l }), bg: l === inv ? '#4c6ef5' : 'var(--panel2)', color: l === inv ? '#ffffff' : 'var(--muted)' })),
+      invBars: invData[inv].map((v, i) => ({ val: this.fmt(v, 1) + '%', h: Math.max(8, Math.round(v / invMax * 170)) + 'px', l1: invNames[i][0], l2: invNames[i][1] })),
+      expertRows: [
+        { title: 'PNJ: Cập nhật nhanh PNJ – KHÔNG ĐÁNH GIÁ', date: '31/07/2026', src: 'ACBS' },
+        { title: 'SJC: Chênh lệch giá trong nước và thế giới thu hẹp', date: '22/07/2026', src: 'ACBS' },
+        { title: 'PNJ: Cập nhật thông tin doanh nghiệp: CTCP Vàng bạc Đá quý Phú Nhuận (PNJ)', date: '16/07/2026', src: 'MAS' },
+        { title: 'Vàng: Fed hạ lãi suất — động lực mới cho kim loại quý', date: '07/07/2026', src: 'ACBS' }
+      ]
+    };
+  }
+  dgiaVals(snap, ptype) {
+    if (ptype !== 'dgia') return { dgTabs: [], dgRows: [] };
+    const cur = this.state.dgTab;
+    const tabs = ['Bị định giá thấp nhất', 'Bị định giá cao nhất', 'Mức đỉnh 52 tuần', 'Mức đáy 52 tuần', 'H.động mạnh nhất', 'Mã mạnh nhất', 'Mã yếu nhất'];
+    const dgTabs = tabs.map(tb => ({ label: tb, click: () => this.setState({ dgTab: tb }), color: tb === cur ? 'var(--link)' : 'var(--muted)', bb: tb === cur ? 'var(--link)' : 'transparent', fw: tb === cur ? '700' : '500' }));
+    const codes = ['FPT', 'VCB', 'HPG', 'MWG', 'TCB', 'SSI', 'GAS', 'VNM', 'CTG', 'MBB', 'VND', 'BID', 'VPB', 'SAB', 'GVR', 'STB', 'PNJ', 'DGC', 'VHM', 'PDR'];
+    const h3 = (c, m) => { let a = 5; for (const x of c + m) a = (a * 43 + x.charCodeAt(0)) % 99991; return a; };
+    const rate = v => v > 82 ? ['Xuất sắc', 'var(--green)'] : v > 62 ? ['Rất tốt', 'var(--green)'] : v > 42 ? ['Tốt', '#f2a33c'] : v > 22 ? ['Hợp lý', 'var(--muted)'] : ['Yếu', 'var(--red)'];
+    const rec = v => v > 70 ? ['Mua mạnh', 'var(--green)'] : v > 45 ? ['Mua', 'var(--green)'] : v > 25 ? ['Trung tính', '#f2a33c'] : ['-', 'var(--faint)'];
+    const vnr = (snap.indices[0].value / snap.indices[0].prevClose - 1) * 100;
+    let rows = codes.map(code => {
+      const hv = h3(code, cur);
+      const price = (h3(code, 'p') % 900 + 45) * 100;
+      const upPct = (hv % 5200) / 100 + 8 + vnr;
+      const neg = cur === 'Bị định giá cao nhất' || cur === 'Mã yếu nhất' || cur === 'Mức đáy 52 tuần';
+      const fair = price * (1 + (neg ? -upPct : upPct) / 100);
+      const [fhL, fhC] = rate(hv % 100), [dtL, dtC] = rate((hv >> 2) % 100), [ttL, ttC] = rate((hv >> 4) % 100), [slL, slC] = rate((hv >> 6) % 100), [rcL, rcC] = rec((hv >> 3) % 100);
+      return { code, price: this.fmt(price, 0), up: (neg ? '-' : '+') + this.fmt(upPct, 2) + '%', upc: neg ? 'var(--red)' : 'var(--green)', fair: this.fmt(fair, 1),
+        fhL, fhC, dtL, dtC, ttL, ttC, slL, slC, rcL, rcC,
+        blur: this.state.auth ? 'none' : 'blur(5px)',
+        go: () => this.state.auth ? this.setState({ page: 'CP:' + code }) : this.setState({ loginOpen: true }),
+        pe: this.fmt((hv % 1400) / 100 + 2.5, 2), ev: this.fmt((hv % 950) / 100 + 1.5, 2),
+        cap: this.fmt((hv % 1700) / 100 + 1.2, 2) + ' Ngàn Tỷ', _u: upPct };
+    });
+    rows.sort((a, b) => b._u - a._u);
+    return { dgTabs, dgRows: rows };
+  }
+  stockVals(snap, sym) {
+    if (!sym) return {};
+    const h4 = (m) => { let a = 9; for (const x of sym + m) a = (a * 47 + x.charCodeAt(0)) % 99991; return a; };
+    const names = { VCB: 'Ngân hàng TMCP Ngoại thương Việt Nam', VHM: 'CTCP Vinhomes', FPT: 'CTCP FPT', TCB: 'Ngân hàng TMCP Kỹ thương', MWG: 'CTCP Đầu tư Thế Giới Di Động', HPG: 'CTCP Tập đoàn Hòa Phát', VNM: 'CTCP Sữa Việt Nam', GAS: 'Tổng công ty Khí Việt Nam', SSI: 'CTCP Chứng khoán SSI', VND: 'CTCP Chứng khoán VNDirect', MBB: 'Ngân hàng TMCP Quân đội', CTG: 'Ngân hàng TMCP Công thương', BID: 'Ngân hàng TMCP Đầu tư và Phát triển', VPB: 'Ngân hàng TMCP Việt Nam Thịnh Vượng', SAB: 'CTCP Bia - Rượu - NGK Sài Gòn', VIC: 'Tập đoàn Vingroup', NVL: 'CTCP Đầu tư Địa ốc No Va', PDR: 'CTCP Phát triển BĐS Phát Đạt', GVR: 'Tập đoàn Công nghiệp Cao su VN', STB: 'Ngân hàng TMCP Sài Gòn Thương Tín', DIG: 'Tổng CTCP Đầu tư Phát triển Xây dựng', SHB: 'Ngân hàng TMCP Sài Gòn - Hà Nội' };
+    const hm = snap.heatmap.find(x => x.code === sym);
+    const vnr = (snap.indices[0].value / snap.indices[0].prevClose - 1) * 100;
+    const pct = hm ? hm.pct : ((h4('p') % 500) / 100 - 2.5) + vnr * 0.4;
+    let a = 7; for (const x of sym) a = (a * 31 + x.charCodeAt(0)) % 997;
+    const base = (a % 110 + 12) * 1000;
+    const price = base * (1 + pct / 100);
+    const chg = price - base;
+    const K0 = v => this.fmt(Math.round(v / 100) * 100, 0);
+    const up = chg >= 0;
+    const c = up ? 'var(--green)' : 'var(--red)';
+    const shares = (h4('sh') % 4000 + 500) * 1000000;
+    const eps = Math.round((h4('e') % 6000 + 1200));
+    const bv = Math.round(price / ((h4('pb') % 300) / 100 + 1.2));
+    const d2x = x => String(x).padStart(2, '0');
+    const now = new Date(snap.time);
+    const matched = [];
+    for (let i = 0; i < 14; i++) {
+      const tm = new Date(now.getTime() - i * 13000 - (h4('t' + i) % 9000));
+      const mp = price + ((h4('mp' + i) % 5) - 2) * base * 0.001;
+      const mb = h4('mb' + i) % 3 !== 0;
+      matched.push({ time: d2x(tm.getHours()) + ':' + d2x(tm.getMinutes()) + ':' + d2x(tm.getSeconds()), kl: this.fmt((h4('k' + i) % 90 + 1) * 100, 0), gia: K0(mp), pc: this.sign((mp / base - 1) * 100, 2), mb: mb ? 'Mua' : 'Bán', mbc: mb ? 'var(--green)' : 'var(--red)' });
+    }
+    const step = base * 0.001;
+    const ob = i2 => ({ bk: this.fmt((h4('bk' + i2) % 240 + 10) * 100, 0), bg: K0(price - step * i2), sg: K0(price + step * i2), sk: this.fmt((h4('sk' + i2) % 240 + 10) * 100, 0) });
+    const rating = Math.min(96, Math.max(20, 55 + pct * 6 + (h4('r') % 20)));
+    const fin = [
+      ['% 7D', (h4('f7') % 400) / 100 - 2 + vnr * 0.3], ['% 1M', (h4('f1') % 900) / 100 - 4.5], ['% YTD', (h4('fy') % 2400) / 100 - 8], ['% 1Y', (h4('fz') % 4000) / 100 - 12]
+    ].map(([lb, v]) => ({ lb, v: this.sign(v, 2) + '%', c: v >= 0 ? 'var(--green)' : 'var(--red)' }));
+    return {
+      stSym: sym, stEx: '(HOSE) · VN-Index · VN30', stName: names[sym] || ('CTCP ' + sym),
+      stDesc: (names[sym] || sym) + ' là một trong những doanh nghiệp niêm yết hàng đầu trong ngành, hoạt động chính trong lĩnh vực sản xuất – kinh doanh cốt lõi với vị thế thị phần lớn và nền tảng tài chính ổn định.',
+      stPrice: K0(price), stChg: (up ? '+' : '') + this.fmt(Math.round(chg / 100) * 100, 0), stPct: this.sign(pct, 2) + '%', stC: c, stChipBg: up ? 'rgba(61,220,151,0.12)' : 'rgba(255,107,107,0.14)',
+      stLow: K0(Math.min(price, base * 0.985)), stHigh: K0(Math.max(price, base * 1.02)),
+      stCap: this.fmt(price * shares / 1e12, 1) + 'T', stPe: this.fmt(price / eps, 2), stEps: this.fmt(eps, 0),
+      stVol: this.fmt((h4('v') % 2600 + 300) * 1000, 0), stPb: this.fmt(price / bv, 2), stBv: this.fmt(bv, 0),
+      stEv: this.fmt((h4('ev') % 900) / 100 + 3, 1), stShares: this.fmt(shares, 0),
+      stRate: rating >= 70 ? 'Rất tốt' : rating >= 45 ? 'Ổn định' : 'Trung bình', stRisk: rating >= 60 ? 'Thấp' : 'Trung bình', stVal: rating >= 55 ? 'Đủ biên an toàn' : 'Định giá cao',
+      stRating: Math.round(rating), stRatC: rating >= 70 ? '#3ddc97' : rating >= 45 ? '#f2c14e' : '#ff6b6b',
+      stRatDeg: Math.round(rating * 3.6) + 'deg',
+      stMatched: matched, stObs: [ob(1), ob(2), ob(3)],
+      stFin: fin, stBeta: this.fmt((h4('b') % 130) / 100 + 0.3, 2), stAvgVol: this.fmt((h4('av') % 4500 + 800) * 1000, 0),
+      stFbuy: this.fmt((h4('fb') % 900 + 100) * 1000, 0), stFsell: this.fmt((h4('fs') % 900 + 100) * 1000, 0),
+      stFnet: this.sign(((h4('fb') % 900) - (h4('fs') % 900)) * 1000, 0),
+      stFnetC: (h4('fb') % 900) >= (h4('fs') % 900) ? 'var(--green)' : 'var(--red)',
+      stTabs: ['Tổng quan', 'Tin tức & Sự kiện', 'Phân tích 360', 'So sánh', 'Số liệu tài chính', 'Tài liệu báo cáo', 'Hồ sơ doanh nghiệp', 'Lịch sử giá'].map((lb, i3) => ({ lb, bg: i3 === 0 ? '#4c6ef5' : 'transparent', color: i3 === 0 ? '#ffffff' : 'var(--muted)' }))
+    };
+  }
+  renderVals() {
+    const range = this.state.range ?? (this.props.defaultRange ?? '1D');
+    const { tab, mtab } = this.state;
+    const theme = this.state.theme ?? 'dark';
+    if (typeof document !== 'undefined') document.body.classList.toggle('light', theme === 'light');
+    const snap = this.state.live ?? this._base ?? (this._base = this.baseSnap());
+    const flash = this.state.flash || {};
+    const d2 = x => String(x).padStart(2, '0');
+    const dtm = new Date(snap.time);
+    const nowStr = `${d2(dtm.getDate())}/${d2(dtm.getMonth() + 1)}/${dtm.getFullYear()} ${d2(dtm.getHours())}:${d2(dtm.getMinutes())}:${d2(dtm.getSeconds())}`;
+    const idx = snap.indices.find(ix => ix.code === tab) || snap.indices[0];
+    const series = range === '1D' ? idx.series : this.gen(tab + range, 80, 0.13).map(v => idx.value * (1 + (v - 0.5) * 0.08));
+    const w = 860, h = 200, n = series.length;
+    let lo = Math.min(...series), hi = Math.max(...series);
+    const padv = (hi - lo) * 0.12 || 1; lo -= padv; hi += padv;
+    const pts = series.map((v, i) => `${(i * w / (n - 1)).toFixed(1)},${((1 - (v - lo) / (hi - lo)) * h).toFixed(1)}`);
+    const linePath = 'M' + pts.join(' L');
+    const areaPath = linePath + ` L${w},${h} L0,${h} Z`;
+    const yLabels = [hi, lo + (hi - lo) * 2 / 3, lo + (hi - lo) / 3, lo].map(v => this.fmt(v, hi >= 1000 ? 0 : 2));
+    const ctype = this.state.chartType || 'line';
+    const ctypeTabs = [
+      ['line', 'Đường', 'M3 17l5-6 4 4 6-8 3 3'],
+      ['bar', 'Cột', 'M5 20V10 M12 20V4 M19 20v-8'],
+      ['candle', 'Nến', 'M8 6v12 M6 8h4v8H6z M16 4v16 M14 7h4v8h-4z']
+    ].map(([id2, tip, d3]) => ({ tip, d: d3, click: () => this.setState({ chartType: id2 }), bg: ctype === id2 ? 'var(--active)' : 'transparent', color: ctype === id2 ? 'var(--link)' : 'var(--muted)' }));
+    let mainBars = [], mainCandles = [];
+    const Ym = v => (1 - (v - lo) / (hi - lo)) * h;
+    if (ctype === 'bar') {
+      const nb = 60, bw2 = w / nb;
+      for (let i = 0; i < nb; i++) {
+        const v = series[Math.min(n - 1, Math.round(i * (n - 1) / (nb - 1)))];
+        const pv = i === 0 ? series[0] : series[Math.min(n - 1, Math.round((i - 1) * (n - 1) / (nb - 1)))];
+        const y2 = Ym(v);
+        mainBars.push({ x: (i * bw2 + 1.5).toFixed(1), w: (bw2 - 3).toFixed(1), y: y2.toFixed(1), h: (h - y2).toFixed(1), f: v >= pv ? '#3ddc97' : '#ff6b6b' });
+      }
+    } else if (ctype === 'candle') {
+      const nc = 40, bkt = Math.max(2, Math.floor(n / nc)), cw2 = w / nc;
+      for (let i = 0; i < nc; i++) {
+        const seg = series.slice(i * bkt, Math.min(n, (i + 1) * bkt + 1));
+        if (seg.length < 2) break;
+        const o = seg[0], cl = seg[seg.length - 1], hh = Math.max(...seg), ll = Math.min(...seg);
+        const byv = Ym(Math.max(o, cl));
+        mainCandles.push({ cx: (i * cw2 + cw2 / 2).toFixed(1), wy1: Ym(hh).toFixed(1), wy2: Ym(ll).toFixed(1), bx: (i * cw2 + cw2 * 0.2).toFixed(1), bw: (cw2 * 0.6).toFixed(1), by: byv.toFixed(1), bh: Math.max(1.2, Ym(Math.min(o, cl)) - byv).toFixed(1), f: cl >= o ? '#3ddc97' : '#ff6b6b' });
+      }
+    }
+    const chg = idx.value - idx.prevClose, chgPct = chg / idx.prevClose * 100, up = chg >= 0;
+    const chartColor = up ? '#3ddc97' : '#ff6b6b';
+    const idxCards = snap.indices.map(ix => {
+      const c = ix.value - ix.prevClose, p = c / ix.prevClose * 100, u = c >= 0;
+      const sp = ix.series.slice(-16);
+      const l = Math.min(...sp), pd = (Math.max(...sp) - l) || 1;
+      return {
+        code: ix.code, val: this.fmt(ix.value, 2),
+        delta: `${this.sign(c, 2)} (${this.sign(p, 2)}%)`,
+        dc: u ? 'var(--green)' : 'var(--red)', sc: u ? '#3ddc97' : '#ff6b6b',
+        pts: sp.map((v, i) => `${(i * 110 / (sp.length - 1)).toFixed(1)},${(33 - (v - l) / pd * 30).toFixed(1)}`).join(' '),
+        bg: flash[ix.code] === 'up' ? 'color-mix(in srgb, #3ddc97 10%, var(--panel))' : flash[ix.code] === 'down' ? 'color-mix(in srgb, #ff6b6b 10%, var(--panel))' : 'var(--panel)'
+      };
+    });
+    const volBars = this.gen('vol' + tab + range, 56, 0.4).map(v => ({
+      h: `${Math.round(v * 40 + 4)}px`,
+      f: v > 0.5 ? '#3ddc97' : '#ff6b6b'
+    }));
+    const fv = snap.flow;
+    const fw = 400, zy = 78, m = fv.length;
+    const P = arr => arr.map((v, i) => `${(i * fw / (m - 1)).toFixed(1)},${(zy - v * 75).toFixed(1)}`).join(' L');
+    const flowPos = `M0,${zy} L` + P(fv.map(v => Math.max(v, 0))) + ` L${fw},${zy} Z`;
+    const flowNeg = `M0,${zy} L` + P(fv.map(v => Math.min(v, 0))) + ` L${fw},${zy} Z`;
+    const hsort = [...snap.heatmap].sort((a, b) => b.pct - a.pct);
+    const impactBars = [
+      ...hsort.slice(0, 7).map(x => ({ label: (Math.max(0, x.pct) * 0.25).toFixed(1), gh: Math.min(52, Math.round(Math.max(0, x.pct) * 15)) + 'px', rh: '0px' })),
+      ...hsort.slice(-5).reverse().map(x => ({ label: (Math.min(0, x.pct) * 0.25).toFixed(1), gh: '0px', rh: Math.min(76, Math.round(Math.max(0, -x.pct) * 28)) + 'px' }))
+    ];
+    const chartTabs = ['VN-INDEX', 'HNX-INDEX', 'UPCOM-INDEX'].map(l => ({
+      label: l, click: () => this.setState({ tab: l }),
+      bg: l === tab ? 'var(--active)' : 'transparent',
+      color: l === tab ? 'var(--text)' : 'var(--muted)',
+      border: l === tab ? 'var(--activeb)' : 'transparent'
+    }));
+    const ranges = ['1D', '1W', '1M', '3M', '1Y', '5Y'].map(l => ({
+      label: l, click: () => this.setState({ range: l }),
+      bg: l === range ? '#4c6ef5' : 'transparent',
+      color: l === range ? '#ffffff' : 'var(--muted)'
+    }));
+    const G = 'var(--green)', R = 'var(--red)';
+    const goStock = code => this.setState({ page: 'CP:' + code, mktOpen: false, stkOpen: false, toolOpen: false, anaOpen: false });
+    const mkMv = list => list.map(q => {
+      const c = q.price - q.ref, p = c / q.ref * 100;
+      return { code: q.code, price: this.fmt(q.price, 2), chg: this.sign(c, 2), pct: this.sign(p, 2) + '%', c: c >= 0 ? G : R, _p: p, go: () => goStock(q.code) };
+    });
+    const moverData = {
+      'Tăng mạnh': mkMv(snap.movers.gain).sort((a, b) => b._p - a._p),
+      'Giảm mạnh': mkMv(snap.movers.lose).sort((a, b) => a._p - b._p),
+      'Thanh khoản cao': mkMv(snap.movers.liq)
+    };
+    const iconMap = {
+      US: { bg: 'var(--active)', fg: 'var(--link)', fs: '9.5px' },
+      JP: { bg: '#3a1420', fg: '#ff8fa3', fs: '9.5px' },
+      CN: { bg: '#3a1414', fg: '#ff7b6b', fs: '9.5px' },
+      EU: { bg: '#14233a', fg: '#4fc3f7', fs: '9.5px' },
+      B: { bg: '#123047', fg: '#4fc3f7', fs: '11px' },
+      Au: { bg: '#3a2f10', fg: '#f2c14e', fs: '11px' },
+      GB: { bg: '#14233a', fg: '#8fa8ff', fs: '9.5px' },
+      '₿': { bg: '#3a2a10', fg: '#f7931a', fs: '12px' }
+    };
+    const mkRow = q => {
+      const ii = iconMap[q.ic] || iconMap.US;
+      const p = q.change / (q.value - q.change) * 100;
+      return { ic: q.ic, ibg: ii.bg, ifg: ii.fg, ifs: ii.fs, name: q.name, val: this.fmt(q.value, q.dp), delta: `${this.sign(q.change, q.dp)} (${this.sign(p, 2)}%)`, dc: q.change >= 0 ? G : R };
+    };
+    const hmView = this.state.hmView || 'bubble';
+    const hmTabs = [['Bong bóng', 'bubble'], ['Lưới', 'grid']].map(([lb, vv]) => ({
+      label: lb, click: () => this.setState({ hmView: vv }),
+      bg: hmView === vv ? 'var(--active)' : 'transparent', color: hmView === vv ? 'var(--text)' : 'var(--muted)'
+    }));
+    this._syncBubbles(snap.heatmap, hmView === 'bubble' && !this.state.page, theme);
+    const spans = { VCB: [2, 2], VHM: [2, 2], FPT: [2, 2], HPG: [2, 1], PDR: [2, 1] };
+    const heatColor = p => p >= 6.5 ? '#8b2fd6' : p >= 2.5 ? '#0da95f' : p >= 1 ? '#1b7a4b' : p > 0.05 ? '#235c40' : p >= -0.05 ? '#3d4a6b' : p > -1 ? '#5c2b35' : p > -2.5 ? '#c23a3a' : p > -6.5 ? '#e23c3c' : '#0e7fc9';
+    const heat = snap.heatmap.map(hm => {
+      const [cs, rs] = spans[hm.code] || [1, 1];
+      return { code: hm.code, cs: String(cs), rs: String(rs), bg: heatColor(hm.pct), pct: this.sign(hm.pct, 2) + '%', f1: rs === 2 ? '15px' : cs === 2 ? '12.5px' : '11.5px', f2: rs === 2 ? '11.5px' : cs === 2 ? '10px' : '9.5px' };
+    });
+    const sv = Math.round(snap.sentiment);
+    const sa = Math.PI * (1 - sv / 100);
+    const senX = (90 + 52 * Math.cos(sa)).toFixed(1), senY = (90 - 52 * Math.sin(sa)).toFixed(1);
+    const senLabel = sv < 40 ? 'Bi quan' : sv < 60 ? 'Trung lập' : 'Lạc quan';
+    const senColor = sv < 40 ? 'var(--red)' : sv < 60 ? '#f2c14e' : 'var(--green)';
+    const page = this.state.page;
+    const pageMap = { 'Bảng giá thông minh': 'board', 'Danh mục theo dõi': 'table', 'Top cổ phiếu': 'top3', 'Khuyến nghị nổi bật': 'table', 'Chỉ số': 'chiso', 'Siêu biểu đồ': 'super', 'Định giá cổ phiếu': 'dgia', 'Giá Vàng': 'fx', 'Tỷ Giá': 'fx', 'Hàng Hóa': 'fx', 'Tính lãi suất': 'calc', 'Bộ lọc cổ phiếu': 'loc', 'Ý tưởng đầu tư': 'cards', 'Phân tích báo cáo tài chính': 'cards', 'Tin tức': 'cards', 'Lịch sự kiện': 'cards', 'Báo cáo': 'cards', 'Công cụ': 'tools', 'Cài đặt': 'set', 'Về chúng tôi': 'about' };
+    const ptype = page ? (page.slice(0, 3) === 'CP:' ? 'stock' : (pageMap[page] || 'table')) : null;
+    const mkGo = arr => arr.map(it => ({ ...it, go: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ page: it.label, mktOpen: false, stkOpen: false, toolOpen: false, anaOpen: false }); } }));
+    const sideDef = [
+      ['Thị trường', 'M22 7l-8.5 8.5-5-5L2 17 M16 7h6v6', 'Chỉ số'],
+      ['Cổ phiếu', 'M12 20V10 M18 20V4 M6 20v-4', 'Bảng giá thông minh'],
+      ['Danh mục', 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z', 'Danh mục theo dõi'],
+      ['Tin tức', 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8', 'Tin tức'],
+      ['Lịch sự kiện', 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M16 2v4 M8 2v4 M3 10h18', 'Lịch sự kiện'],
+      ['Báo cáo', 'M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M8 2h8v4H8z', 'Báo cáo'],
+      ['Công cụ', 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z', 'Công cụ'],
+      ['Cài đặt', 'M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6', 'Cài đặt']
+    ];
+    const mkSide = arr => arr.map(([label, d, target]) => {
+      const act = page === target;
+      return { label, d, go: () => this.setState({ page: target }), bg: act ? 'var(--active)' : 'transparent', color: act ? 'var(--text)' : 'var(--muted)', border: act ? 'var(--activeb)' : 'transparent', fw: act ? '600' : '400' };
+    });
+    const sideA = mkSide(sideDef.slice(0, 3)), sideB = mkSide(sideDef.slice(3, 6)), sideC = mkSide(sideDef.slice(6));
+    const toolDefs = [
+      ['Tính lãi suất', 'M4 2h16v20H4z M8 6h8 M8 10h.01 M12 10h.01 M16 10h.01 M8 14h.01 M12 14h.01 M16 14h.01 M8 18h.01 M12 18h.01 M16 18h.01', 'Tính lãi kép cho khoản đầu tư theo số vốn, lãi suất và kỳ hạn.'],
+      ['Siêu biểu đồ', 'M3 3v18h18 M7 16l4-6 3 3 5-8', 'Biểu đồ nến chuyên sâu với EMA, khối lượng và tín hiệu mua bán.'],
+      ['Bộ lọc cổ phiếu', 'M22 3H2l8 9.46V19l4 2v-8.54z', 'Lọc cổ phiếu theo ngành, vốn hóa, P/E và xu hướng giá.']
+    ];
+    const toolCards = ptype === 'tools' ? toolDefs.map(([label, d, sum]) => ({ label, d, sum, go: () => this.setState({ page: label }) })) : [];
+    let topPanels = [];
+    if (ptype === 'top3') {
+      const vnr = (snap.indices[0].value / snap.indices[0].prevClose - 1) * 100;
+      const h2 = (c, m) => { let a = 11; for (const x of c + m) a = (a * 41 + x.charCodeAt(0)) % 99991; return a; };
+      const exCodes = {
+        HOSE: [['FPT', 'GAS', 'BSR', 'VIC', 'GVR', 'VHM', 'GEX', 'STB', 'MSN', 'GMD'], ['FUEVFVND', 'MWG', 'CTG', 'PLX', 'NVL', 'VHM', 'FUESSVFL', 'FPT', 'GEX', 'TCB'], ['GAS', 'E1VFVN30', 'PLX', 'MBB', 'MSN', 'SAB', 'VIC', 'BID', 'HDB', 'GMD']],
+        HNX: [['SHS', 'PVS', 'CEO', 'IDC', 'MBS', 'HUT', 'TNG', 'VCS', 'LAS', 'NTP'], ['PVS', 'SHS', 'IDC', 'MBS', 'CEO', 'TNG', 'HUT', 'VCS', 'PVI', 'NTP'], ['PVS', 'SHS', 'MBS', 'IDC', 'CEO', 'NTP', 'PVI', 'TNG', 'HUT', 'LAS']],
+        UPCOM: [['BSR', 'OIL', 'VGT', 'DDV', 'MCH', 'ACV', 'VEA', 'QNS', 'MSR', 'VGI'], ['ACV', 'BSR', 'MCH', 'VEA', 'QNS', 'OIL', 'VGI', 'MSR', 'VGT', 'DDV'], ['BSR', 'ACV', 'VEA', 'MCH', 'OIL', 'QNS', 'VGT', 'VGI', 'DDV', 'MSR']]
+      };
+      const defs = [
+        { title: 'TOP 10 CỔ PHIẾU', ic: 'M8 21h8 M12 17v4 M17 4H7v5a5 5 0 0 0 10 0z M7 4H4v2a3 3 0 0 0 3 3 M17 4h3v2a3 3 0 0 1-3 3', hbg: 'linear-gradient(100deg,#0d2a6e,#123a9e 55%,#0d2a6e)', ac: '#4c9bff', grid: '22px 1.15fr 0.95fr 0.95fr 0.9fr 1.5fr', heads: ['#', 'Mã CK', 'Giá', 'Thay đổi', '%', 'KL'] },
+        { title: 'GIAO DỊCH KHỐI NGOẠI', ic: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z', hbg: 'linear-gradient(100deg,#3b1174,#5b21b6 55%,#3b1174)', ac: '#c084fc', grid: '22px 1.6fr 1.25fr 1fr 1.1fr', heads: ['#', 'Mã CK', 'GT mua ròng', 'KL', 'GT (tỷ)'] },
+        { title: 'GIAO DỊCH TỰ DOANH', ic: 'M4 7h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2', hbg: 'linear-gradient(100deg,#7a3803,#c2590a 55%,#7a3803)', ac: '#fb923c', grid: '22px 1.05fr 1.1fr 1.1fr 1fr 1.05fr', heads: ['#', 'Mã CK', 'GT mua', 'GT bán', 'M-B (tỷ)', 'GT ròng'] }
+      ];
+      topPanels = defs.map((df, pi) => {
+        const ex = this.state.topEx[pi] || 'HOSE';
+        const codes = exCodes[ex][pi];
+        const rows = codes.map((code, ri) => {
+          const hv = h2(code, ex + pi);
+          const drift = 1 + vnr / 100 * (0.3 + (hv % 7) / 10);
+          const cells = [];
+          cells.push({ t: String(ri + 1), c: 'var(--faint)', fw: '600', al: 'center' });
+          cells.push({ t: code, c: df.ac, fw: '800', al: 'left' });
+          if (pi === 0) {
+            const base = (hv % 180 + 15);
+            const pct = ((hv % 570) / 100 + 0.3) * (vnr >= 0 ? 1 : -1) * drift;
+            const price = base * (1 + pct / 100);
+            cells.push({ t: this.fmt(price * 1000, 0), c: 'var(--text)', fw: '600', al: 'right' });
+            cells.push({ t: (pct >= 0 ? '▲ ' : '▼ ') + this.fmt(Math.abs(price - base) * 1000, 0), c: pct >= 0 ? G : R, fw: '600', al: 'right' });
+            cells.push({ t: this.sign(pct, 2) + '%', c: pct >= 0 ? G : R, fw: '700', al: 'right' });
+            cells.push({ t: this.fmt((hv % 260 + 40) * 100000 * drift, 0), c: 'var(--muted)', fw: '400', al: 'right' });
+          } else if (pi === 1) {
+            const gt = (hv % 440 + 60) * drift;
+            cells.push({ t: this.fmt(gt, 2) + 'B', c: 'var(--text)', fw: '600', al: 'right' });
+            cells.push({ t: this.fmt(gt / (hv % 40 + 42), 2) + 'M', c: 'var(--muted)', fw: '400', al: 'right' });
+            cells.push({ t: this.fmt(gt / (10 - ri * 0.4), 2), c: G, fw: '700', al: 'right' });
+          } else {
+            const mua = (hv % 900 + 100) * drift / 10, ban = mua * ((hv % 17 + 78) / 100);
+            cells.push({ t: this.fmt(mua, 2) + 'B', c: 'var(--text)', fw: '600', al: 'right' });
+            cells.push({ t: this.fmt(ban, 2) + 'B', c: 'var(--muted)', fw: '400', al: 'right' });
+            cells.push({ t: this.fmt(mua + ban, 2), c: 'var(--muted)', fw: '400', al: 'right' });
+            cells.push({ t: '▲ ' + this.fmt(mua - ban, 2), c: G, fw: '700', al: 'right' });
+          }
+          return { cells, _k: code + ri };
+        });
+        return {
+          title: df.title, ic: df.ic, hbg: df.hbg, ac: df.ac, grid: df.grid,
+          heads: df.heads.map((hh, i2) => ({ t: hh, al: i2 === 0 ? 'center' : i2 === 1 ? 'left' : 'right' })),
+          tabs: ['HOSE', 'HNX', 'UPCOM'].map(exn => ({
+            label: exn,
+            click: () => { const te = [...this.state.topEx]; te[pi] = exn; this.setState({ topEx: te }); },
+            color: exn === ex ? df.ac : 'var(--muted)', bb: exn === ex ? df.ac : 'transparent'
+          })),
+          rows
+        };
+      });
+    }
+    const names = { VCB: 'Vietcombank', VHM: 'Vinhomes', FPT: 'FPT Corp', TCB: 'Techcombank', MWG: 'Thế Giới Di Động', HPG: 'Hòa Phát', VIC: 'Vingroup', NVL: 'Novaland', CTG: 'VietinBank', SSI: 'Chứng khoán SSI', VND: 'VNDirect', MBB: 'MB Bank', BID: 'BIDV', GAS: 'PV GAS', VNM: 'Vinamilk', SAB: 'Sabeco', VPB: 'VPBank', PDR: 'Phát Đạt' };
+    const chash = c => { let a = 7; for (const x of c) a = (a * 31 + x.charCodeAt(0)) % 997; return a % 110 + 12; };
+    let boardCols = [];
+    if (ptype === 'board') {
+      const vnr = (snap.indices[0].value / snap.indices[0].prevClose - 1) * 100;
+      const sectors = [
+        ['BẤT ĐỘNG SẢN', 'M3 21h18 M5 21V7l8-4v18 M19 21V11l-6-4', ['VHM', 'BCM', 'KBC', 'TCH', 'VRE', 'KDH', 'NLG', 'DXG']],
+        ['CHỨNG KHOÁN', 'M3 3v18h18 M7 14l4-4 3 3 5-6', ['SSI', 'VIX', 'HCM', 'VND', 'VCI', 'MBS', 'SHS', 'FTS']],
+        ['NGÂN HÀNG', 'M3 21h18 M3 10h18 M5 6l7-3 7 3 M4 10v11 M20 10v11 M8 14v3 M12 14v3 M16 14v3', ['VCB', 'CTG', 'TCB', 'BID', 'MBB', 'ACB', 'STB', 'VPB']],
+        ['THÉP', 'M2 20h20 M4 16h16v4H4z M6 8h12v4H6z', ['HPG', 'HSG', 'NKG', 'TLH', 'POM', 'VGS', 'TVN', 'TIS']],
+        ['DẦU KHÍ', 'M12 2.7l5.7 8.5a7 7 0 1 1-11.4 0z', ['GAS', 'PVS', 'PLX', 'PVD', 'BSR', 'PVC', 'OIL', 'PVT']],
+        ['BÁN LẺ', 'M6 6h15l-1.5 9h-12z M6 6L5 2H2 M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z', ['MWG', 'FRT', 'DGW', 'PET', 'PNJ', 'HTM', 'KDC', 'SAB']],
+        ['HÓA CHẤT', 'M9 3h6 M10 3v6l-6 10a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 9V3', ['DGC', 'DPM', 'DCM', 'AAA', 'CSV', 'DPR', 'PHR', 'NHH']]
+      ];
+      const hp = c => { let a = 3; for (const x of c) a = (a * 37 + x.charCodeAt(0)) % 1009; return (a % 700) / 100 - 2.8; };
+      boardCols = sectors.map(([name, d, codes]) => {
+        const rows = codes.map(code => {
+          const p0 = hp(code) + vnr * 0.35;
+          const pct = Math.round(p0 * 100) / 100;
+          const base = chash(code);
+          const price = base * (1 + pct / 100);
+          // Trần (tím) ≥ +6.7% | tăng mạnh ≥ +2% (xanh lá đậm) | tăng (xanh lá nhạt) | tham chiếu (vàng) | giảm (đỏ nhạt) | giảm mạnh ≤ -2% (đỏ đậm) | sàn (xanh dương) ≤ -6.7%
+          const lightUi = theme === 'light';
+          const col = pct >= 6.7 ? (lightUi ? '#9333ea' : '#c084fc') : pct >= 2 ? (lightUi ? '#047b46' : '#0da95f') : pct > 0.04 ? (lightUi ? '#14b8a6' : '#5eead4') : pct >= -0.04 ? (lightUi ? '#b45309' : '#f2c14e') : pct > -2 ? (lightUi ? '#e05d5d' : '#ff9f9f') : pct > -6.7 ? (lightUi ? '#b91c1c' : '#e23c3c') : (lightUi ? '#0e7490' : '#22d3ee');
+          const bgc = pct >= 6.7 ? 'rgba(192,132,252,0.12)' : pct >= 2 ? 'rgba(13,169,95,0.14)' : pct > 0.04 ? 'rgba(94,234,212,0.08)' : pct >= -0.04 ? 'rgba(242,193,78,0.10)' : pct > -2 ? 'rgba(255,159,159,0.08)' : pct > -6.7 ? 'rgba(226,60,60,0.14)' : 'rgba(34,211,238,0.12)';
+          return { code, price: this.fmt(price, 2), chg: this.sign(price - base, 2), pct: this.sign(pct, 2) + '%', c: col, bg: bgc, _pct: pct };
+        }).sort((a, b) => b._pct - a._pct);
+        const avg = codes.reduce((a, code) => a + hp(code), 0) / codes.length + vnr * 0.35;
+        return { name, d, pct: (avg >= 0 ? '▲' : '▼') + this.sign(Math.abs(avg), 2).slice(1) + '%', pc: avg >= 0 ? 'var(--green)' : 'var(--red)', rows, _avg: avg };
+      }).sort((a, b) => b._avg - a._avg);
+    }
+
+    const stockRows = snap.heatmap.map(hm => {
+      const base = chash(hm.code);
+      const price = base * (1 + hm.pct / 100);
+      return { code: hm.code, name: names[hm.code] || hm.code, price: this.fmt(price, 2), chg: this.sign(price - base, 2), pct: this.sign(hm.pct, 2) + '%', vol: this.fmt(((base * 37) % 20 + 3) * 100000, 0), c: hm.pct >= 0 ? G : R };
+    });
+    const mk2 = (icx, nm, val, delta, upb) => { const ii = iconMap[icx] || iconMap.US; return { ic: icx, ibg: ii.bg, ifg: ii.fg, ifs: ii.fs, name: nm, val, delta, dc: upb ? G : R }; };
+    let fxPage = [];
+    if (ptype === 'fx') {
+      if (page === 'Giá Vàng') fxPage = []; // trang Giá Vàng dùng các thẻ mới, không lặp lại danh sách cũ
+      else if (page === 'Tỷ Giá') fxPage = [mkRow(snap.fx[0]), mkRow(snap.fx[4]), mk2('JP', 'JPY/VND', '164.20', '+0.30 (+0.18%)', true), mk2('GB', 'GBP/VND', '30,850', '-45 (-0.15%)', false)];
+      else fxPage = [mkRow(snap.fx[1]), mkRow(snap.fx[2]), mkRow(snap.fx[3]), mk2('US', 'Khí tự nhiên (USD/MMBtu)', '2.85', '+0.04 (+1.42%)', true)];
+    }
+    const cardSets = {
+      'Ý tưởng đầu tư': [
+        { tag: 'Ngân hàng', title: 'TCB — Định giá hấp dẫn sau nhịp điều chỉnh', sum: 'P/B 1.1x, ROE 18%. Kỳ vọng tăng trưởng tín dụng cải thiện trong nửa cuối năm.', date: '18/08/2026' },
+        { tag: 'Công nghệ', title: 'FPT — Đà tăng trưởng mảng AI và chuyển đổi số', sum: 'Doanh thu ký mới khối công nghệ +28% YoY, hưởng lợi trực tiếp từ xu hướng AI.', date: '17/08/2026' },
+        { tag: 'Bán lẻ', title: 'MWG — Bách Hóa Xanh đạt điểm hòa vốn', sum: 'Biên lợi nhuận cải thiện, kỳ vọng đóng góp lợi nhuận rõ rệt từ 2026.', date: '15/08/2026' },
+        { tag: 'Thép', title: 'HPG — Hưởng lợi chu kỳ đầu tư công', sum: 'Sản lượng HRC phục hồi, Dung Quất 2 vận hành đủ công suất.', date: '14/08/2026' }
+      ],
+      'Phân tích báo cáo tài chính': [
+        { tag: 'Quý 2/2026', title: 'VCB — Lợi nhuận +12% YoY, chất lượng tài sản tốt', sum: 'NIM ổn định 3.2%, nợ xấu dưới 1%, bộ đệm dự phòng dày.', date: '16/08/2026' },
+        { tag: 'Quý 2/2026', title: 'VNM — Biên gộp cải thiện nhờ giá sữa bột giảm', sum: 'Biên gộp 42.5% (+180bps). Doanh thu nội địa phục hồi nhẹ.', date: '15/08/2026' },
+        { tag: 'Quý 2/2026', title: 'GAS — Dòng tiền mạnh, kỳ vọng cổ tức tiền mặt cao', sum: 'Tiền ròng hơn 40.000 tỷ đồng, kỳ vọng cổ tức 60% mệnh giá.', date: '13/08/2026' },
+        { tag: 'Hướng dẫn', title: 'Đọc nhanh BCTC: 5 chỉ số cần xem đầu tiên', sum: 'ROE, biên gộp, dòng tiền HĐKD, nợ vay/VCSH, vòng quay tồn kho.', date: '10/08/2026' }
+      ],
+      'Tin tức': [
+        { tag: 'Thị trường', title: 'VN-Index tăng hơn 15 điểm, dòng tiền quay lại bluechip', sum: 'Thanh khoản khớp lệnh HOSE vượt 25.000 tỷ, khối ngoại mua ròng phiên thứ 3 liên tiếp.', date: 'Hôm nay 14:45' },
+        { tag: 'Doanh nghiệp', title: 'Lợi nhuận quý 2/2026 nhóm VN30 tăng trưởng ấn tượng', sum: '24/30 doanh nghiệp vượt kế hoạch; ngân hàng và bán lẻ dẫn dắt đà tăng.', date: 'Hôm nay 11:20' },
+        { tag: 'Phân tích', title: 'Nhận định phiên 19/08: Xu hướng tích cực tiếp diễn', sum: 'VN-Index hướng lên vùng 1.300 điểm; lưu ý rung lắc tại vùng cản tâm lý.', date: 'Hôm nay 08:30' },
+        { tag: 'Kinh tế vĩ mô', title: 'Lạm phát Mỹ hạ nhiệt, Fed phát tín hiệu nới lỏng', sum: 'CPI tháng 7 thấp hơn dự báo; thị trường kỳ vọng Fed hạ lãi suất trong tháng 9.', date: 'Hôm qua 21:05' }
+      ],
+      'Lịch sự kiện': [
+        { tag: '20/08/2026', title: 'HPG — GDKHQ nhận cổ tức tiền mặt 10%', sum: 'Ngày đăng ký cuối cùng 21/08, thanh toán dự kiến 05/09/2026.', date: 'Sắp diễn ra' },
+        { tag: '22/08/2026', title: 'FPT — Công bố kết quả kinh doanh tháng 7', sum: 'Dự kiến doanh thu lũy kế 7 tháng +21% YoY theo ước tính của khối phân tích.', date: 'Sắp diễn ra' },
+        { tag: '25/08/2026', title: 'VNM — ĐHCĐ bất thường về phương án cổ tức', sum: 'Trình phương án nâng tỷ lệ cổ tức tiền mặt năm 2026 lên 45% mệnh giá.', date: 'Đã chốt quyền' },
+        { tag: '28/08/2026', title: 'GAS — Chốt quyền tham dự ĐHCĐ bất thường', sum: 'Thảo luận kế hoạch đầu tư kho LNG giai đoạn 2 tại Thị Vải.', date: 'Đã công bố' }
+      ],
+      'Báo cáo': [
+        { tag: 'Chiến lược', title: 'Báo cáo chiến lược tháng 8/2026', sum: 'Duy trì tỷ trọng cổ phiếu 70%. Ưu tiên ngân hàng, công nghệ, đầu tư công.', date: '01/08/2026' },
+        { tag: 'Ngành', title: 'Ngành ngân hàng: NIM tạo đáy, chi phí vốn giảm', sum: 'Kỳ vọng NIM phục hồi từ quý 4/2026; ưu tiên TCB, MBB, CTG.', date: '11/08/2026' },
+        { tag: 'Vĩ mô', title: 'Cập nhật vĩ mô: Tỷ giá ổn định, xuất khẩu tăng tốc', sum: 'Xuất khẩu 7 tháng +14% YoY; dự trữ ngoại hối cải thiện hỗ trợ tỷ giá.', date: '08/08/2026' },
+        { tag: 'Doanh nghiệp', title: 'FPT — Cập nhật định giá sau KQKD quý 2', sum: 'Nâng giá mục tiêu lên 145.000 đồng/cp, khuyến nghị MUA.', date: '05/08/2026' }
+      ]
+    };
+    const ideaCards = ptype === 'cards' ? (cardSets[page] || []) : [];
+    const cP = Number(this.state.calcP) || 0, cR = Number(this.state.calcR) || 0, cY = Number(this.state.calcY) || 0;
+    const cFV = cP * Math.pow(1 + cR / 100, cY);
+    const fmtM = v => v >= 1000 ? this.fmt(v / 1000, 2) + ' tỷ đồng' : this.fmt(v, 0) + ' triệu đồng';
+    let candles = [], emaFPath = '', emaSPath = '', sigMarks = [], volCd = [], superTabs = [], sOhlc = null, sCard = null, superYs = [], superXs = [], superRaw = null;
+    if (ptype === 'super' || ptype === 'stock') {
+      const sym = ptype === 'stock' ? page.slice(3) : (this.state.superStock || 'FPT');
+      superTabs = ['FPT', 'HPG', 'VCB', 'MWG', 'SSI'].map(s2 => ({ label: s2, click: () => this.setState({ superStock: s2 }), bg: s2 === sym ? 'var(--active)' : 'transparent', color: s2 === sym ? 'var(--text)' : 'var(--muted)', border: s2 === sym ? 'var(--activeb)' : 'transparent' }));
+      let seed = 5; for (const ch of sym) seed = (seed * 31 + ch.charCodeAt(0)) % 233280;
+      const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - 0.5; };
+      const NB = 90; let pr = chash(sym); const raw = [];
+      for (let i = 0; i < NB; i++) {
+        const o = pr;
+        const drift = Math.sin(i / 11 + seed % 7) * 0.9;
+        const cl = Math.max(5, o * (1 + (rnd() * 2.6 + drift * 0.4) / 100));
+        const hh = Math.max(o, cl) * (1 + Math.abs(rnd()) * 0.014);
+        const ll = Math.min(o, cl) * (1 - Math.abs(rnd()) * 0.014);
+        raw.push({ o, c: cl, h: hh, l: ll, vv: Math.abs(cl - o) / o * 25 + Math.abs(rnd()) * 1.2 });
+        pr = cl;
+      }
+      const vn0 = snap.indices[0];
+      const lastCd = raw[NB - 1];
+      lastCd.c = lastCd.c * (1 + (vn0.value / vn0.prevClose - 1) * 0.5);
+      lastCd.h = Math.max(lastCd.h, lastCd.c); lastCd.l = Math.min(lastCd.l, lastCd.c);
+      const ema = k => { const out = []; let e = raw[0].c; for (const q of raw) { e = q.c * (2 / (k + 1)) + e * (1 - 2 / (k + 1)); out.push(e); } return out; };
+      const eF = ema(10), eS = ema(20);
+      superRaw = { raw, eF, eS };
+      const allV = raw.flatMap(q => [q.h, q.l]);
+      let sLo = Math.min(...allV), sHi = Math.max(...allV);
+      const spad = (sHi - sLo) * 0.06; sLo -= spad; sHi += spad;
+      const CW = 940, CH = 300;
+      const X = i => 8 + i * (CW - 16) / (NB - 1);
+      const Y = v => (1 - (v - sLo) / (sHi - sLo)) * CH;
+      candles = raw.map((q, i) => {
+        const u = q.c >= q.o;
+        const byv = Y(Math.max(q.o, q.c));
+        return { cx: X(i).toFixed(1), wy1: Y(q.h).toFixed(1), wy2: Y(q.l).toFixed(1), bx: (X(i) - 3).toFixed(1), by: byv.toFixed(1), bh: Math.max(1, Y(Math.min(q.o, q.c)) - byv).toFixed(1), f: u ? '#0da95f' : '#e23c3c' };
+      });
+      emaFPath = 'M' + eF.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L');
+      emaSPath = 'M' + eS.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L');
+      for (let i = 2; i < NB; i++) {
+        const a = eF[i - 1] - eS[i - 1], b = eF[i] - eS[i];
+        if (a <= 0 && b > 0) { const mx = X(i) - 8, my = Math.min(CH - 20, Y(raw[i].l) + 8); sigMarks.push({ x: mx.toFixed(1), y: my.toFixed(1), tx: (mx + 8).toFixed(1), ty: (my + 12).toFixed(1), f: '#0da95f', t: 'B' }); }
+        else if (a >= 0 && b < 0) { const mx = X(i) - 8, my = Math.max(4, Y(raw[i].h) - 24); sigMarks.push({ x: mx.toFixed(1), y: my.toFixed(1), tx: (mx + 8).toFixed(1), ty: (my + 12).toFixed(1), f: '#e23c3c', t: 'S' }); }
+      }
+      const mV = Math.max(...raw.map(q => q.vv));
+      volCd = raw.map((q, i) => { const bh2 = Math.max(2, q.vv / mV * 66); return { x: (X(i) - 3).toFixed(1), h: bh2.toFixed(1), y: (70 - bh2).toFixed(1), f: q.c >= q.o ? 'rgba(13,169,95,0.55)' : 'rgba(226,60,60,0.55)' }; });
+      const K = v => this.fmt(v * 1000, 0);
+      const lc = raw[NB - 1];
+      const dl = (lc.c - lc.o) * 1000, dpc = (lc.c / lc.o - 1) * 100;
+      sOhlc = { name: sym + ' · 1D · HOSE', o: K(lc.o), h: K(lc.h), l: K(lc.l), c: K(lc.c), d: this.sign(dl, 0) + ' (' + this.sign(dpc, 2) + '%)', dc: dl >= 0 ? G : R };
+      const cost = raw[NB - 9].c;
+      const prof = (lc.c / cost - 1) * 100;
+      sCard = {
+        sym, price: K(lc.c), profit: this.sign(prof, 2) + '%', pc: prof >= 0 ? G : R,
+        cost: K(cost), ema20: K(eS[NB - 1]), sell: K(eS[NB - 1] * 0.955),
+        t1: K(lc.c * 1.14), t2: K(lc.c * 1.33), t3: K(lc.c * 1.71),
+        state: prof >= 0 ? 'Nắm Giữ' : 'Quan Sát', rec: prof >= 0 ? 'NẮM GIỮ / CANH MUA' : 'CHỜ TÍN HIỆU MUA'
+      };
+      superYs = [sHi, sHi - (sHi - sLo) / 4, sHi - (sHi - sLo) / 2, sLo + (sHi - sLo) / 4, sLo].map(v => K(v));
+      superXs = ['Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8/2026'];
+    }
+    const moverTabs = Object.keys(moverData).map(l => ({
+      label: l, click: () => this.setState({ mtab: l }),
+      bg: l === mtab ? 'var(--active)' : 'transparent',
+      color: l === mtab ? 'var(--text)' : 'var(--muted)',
+      border: l === mtab ? 'var(--activeb)' : 'var(--border)'
+    }));
+    this._cd = { series, ctype, chartColor, flow: fv, sv, heat: snap.heatmap, hsort, tab, range, superRaw };
+    if (typeof window !== 'undefined') { clearTimeout(this._ecS); this._ecS = setTimeout(() => this._syncEC(), 30); }
+    return {
+      showUpgrade: this.props.showUpgradeCard ?? true,
+      isDark: theme === 'dark', isLight: theme === 'light',
+      sbOpen: this.state.sbOpen === true, sbClosed: this.state.sbOpen !== true,
+      toggleSb: () => {
+        const nv = !(this.state.sbOpen === true);
+        localStorage.setItem('dtk-sidebar', nv ? 'open' : 'closed');
+        this.setState({ sbOpen: nv });
+      },
+      mktOpen: this.state.mktOpen === true,
+      openMkt: () => { clearTimeout(this._mt); this.setState({ mktOpen: true }); },
+      closeMkt: () => { clearTimeout(this._mt); this._mt = setTimeout(() => this.setState({ mktOpen: false }), 180); },
+      anaOpen: this.state.anaOpen === true,
+      openAna: () => { clearTimeout(this._at); this.setState({ anaOpen: true }); },
+      closeAna: () => { clearTimeout(this._at); this._at = setTimeout(() => this.setState({ anaOpen: false }), 180); },
+      anaItems: mkGo([
+        { label: 'Top cổ phiếu', d: 'M8 21h8 M12 17v4 M17 4H7v5a5 5 0 0 0 10 0z M7 4H4v2a3 3 0 0 0 3 3 M17 4h3v2a3 3 0 0 1-3 3' },
+        { label: 'Phân tích báo cáo tài chính', d: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 16l2-2 2 1 3-4' }
+      ]),
+      toolOpen: this.state.toolOpen === true,
+      openTool: () => { clearTimeout(this._tt); this.setState({ toolOpen: true }); },
+      closeTool: () => { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toolOpen: false }), 180); },
+      toolItems: mkGo([
+        { label: 'Tính lãi suất', d: 'M4 2h16v20H4z M8 6h8 M8 10h.01 M12 10h.01 M16 10h.01 M8 14h.01 M12 14h.01 M16 14h.01 M8 18h.01 M12 18h.01 M16 18h.01' },
+        { label: 'Siêu biểu đồ', d: 'M3 3v18h18 M7 16l4-6 3 3 5-8' },
+        { label: 'Bộ lọc cổ phiếu', d: 'M22 3H2l8 9.46V19l4 2v-8.54z' }
+      ]),
+      stkOpen: this.state.stkOpen === true,
+      openStk: () => { clearTimeout(this._st); this.setState({ stkOpen: true }); },
+      closeStk: () => { clearTimeout(this._st); this._st = setTimeout(() => this.setState({ stkOpen: false }), 180); },
+      stkItems: mkGo([
+        { label: 'Danh mục theo dõi', d: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z' },
+        { label: 'Định giá cổ phiếu', d: 'M12 1v22 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' },
+        { label: 'Ý tưởng đầu tư', d: 'M9 18h6 M10 22h4 M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z' },
+        { label: 'Khuyến nghị nổi bật', d: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z' }
+      ]),
+      mktItems: mkGo([
+        { label: 'Bảng giá thông minh', d: 'M3 3v18h18 M7 14l4-4 3 3 5-6' },
+        { label: 'Chỉ số', d: 'M12 20V10 M18 20V4 M6 20v-4' },
+        { label: 'Giá Vàng', d: 'M12 2l3 6 6 .9-4.5 4.2 1.1 6.4L12 16.5 6.4 19.5l1.1-6.4L3 8.9 9 8z' },
+        { label: 'Tỷ Giá', d: 'M17 3l4 4-4 4 M21 7H7 M7 21l-4-4 4-4 M3 17h14' },
+        { label: 'Hàng Hóa', d: 'M21 8l-9-5-9 5v8l9 5 9-5z M12 13L3 8 M12 13l9-5 M12 13v9' }
+      ]),
+      ...this.chatVals(),
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('dtk-theme', nt);
+        this.setState({ theme: nt });
+      },
+      bigVal: this.fmt(idx.value, 2), bigDelta: `${this.sign(chg, 2)} (${this.sign(chgPct, 2)}%)`, bigColor: up ? G : R,
+      nowStr, yLabels, chartColor, idxCards, heat,
+      ctypeTabs, ctLine: ctype === 'line', ctBar: ctype === 'bar', ctCandle: ctype === 'candle', mainBars, mainCandles,
+      world: snap.world.map(mkRow), fx: snap.fx.map(mkRow),
+      senX, senY, senVal: String(sv), senLabel, senColor,
+      pfTotal: this.fmt(snap.portfolio.total, 0), pfPct: this.sign(snap.portfolio.pct, 2) + '%', pfColor: snap.portfolio.pct >= 0 ? G : R,
+      hmTabs, hmGrid: hmView === 'grid', hmBubble: hmView === 'bubble',
+      pgSuper: ptype === 'super', superTabs, candles, emaFPath, emaSPath, sigMarks, volCd, superYs, superXs,
+      sName: sOhlc ? sOhlc.name : '', sO: sOhlc ? sOhlc.o : '', sH: sOhlc ? sOhlc.h : '', sL: sOhlc ? sOhlc.l : '', sC: sOhlc ? sOhlc.c : '', sD: sOhlc ? sOhlc.d : '', sDc: sOhlc ? sOhlc.dc : G,
+      scSym: sCard ? sCard.sym : '', scPrice: sCard ? sCard.price : '', scProfit: sCard ? sCard.profit : '', scPc: sCard ? sCard.pc : G, scCost: sCard ? sCard.cost : '', scEma: sCard ? sCard.ema20 : '', scSell: sCard ? sCard.sell : '', scT1: sCard ? sCard.t1 : '', scT2: sCard ? sCard.t2 : '', scT3: sCard ? sCard.t3 : '', scState: sCard ? sCard.state : '', scRec: sCard ? sCard.rec : '',
+      onDash: !page, onPage: !!page, pageTitle: page && page.slice(0, 3) === 'CP:' ? page.slice(3) + ' — Chi tiết cổ phiếu' : (page || ''),
+      authed: !!this.state.auth, notAuthed: !this.state.auth,
+      authInitial: (this.state.auth || 'U').charAt(0).toUpperCase(),
+      loginOpen: this.state.loginOpen === true,
+      openLogin: () => this.setState({ loginOpen: true }),
+      closeLogin: () => this.setState({ loginOpen: false }),
+      stopProp: e => e.stopPropagation(),
+      loginEmail: this.state.loginEmail || '', loginPass: this.state.loginPass || '',
+      onLoginEmail: e => this.setState({ loginEmail: e.target.value }),
+      onLoginPass: e => this.setState({ loginPass: e.target.value }),
+      loginKey: e => { if (e.key === 'Enter') this._doLogin(); },
+      doLogin: () => this._doLogin(),
+      doGoogleLogin: () => {
+        const em = 'nhadautu@gmail.com'; // demo: giả lập OAuth Google thành công
+        localStorage.setItem('dtk-auth', em);
+        this.setState({ auth: em, loginOpen: false, loginPass: '' });
+      },
+      doLogout: () => { localStorage.removeItem('dtk-auth'); this.setState({ auth: null }); },
+      superGate: ptype === 'super' && !this.state.auth,
+      pgSuperShow: ptype === 'super' && !!this.state.auth,
+      goSuper: () => { const cur = page && page.slice(0, 3) === 'CP:' ? page.slice(3) : null; const known = ['FPT', 'HPG', 'VCB', 'MWG', 'SSI']; this.setState({ page: 'Siêu biểu đồ', superStock: cur && known.includes(cur) ? cur : (cur || 'FPT') }); if (typeof window !== 'undefined') window.scrollTo(0, 0); },
+      pgStock: ptype === 'stock', ...this.stockVals(snap, ptype === 'stock' ? page.slice(3) : null),
+      searchKey: e => { if (e.key === 'Enter') { const v = e.target.value.trim().toUpperCase(); if (/^[A-Z0-9]{3}$/.test(v)) { goStock(v); e.target.value = ''; } } }, railCol: page ? '' : '330px',
+      sideA, sideB, sideC,
+      tqBg: !page ? 'var(--active)' : 'transparent', tqColor: !page ? 'var(--text)' : 'var(--muted)', tqBorder: !page ? 'var(--activeb)' : 'transparent',
+      pgTools: ptype === 'tools', toolCards,
+      pgTop3: ptype === 'top3', topPanels,
+      pgDgia: ptype === 'dgia', ...this.dgiaVals(snap, ptype),
+      pgBoard: ptype === 'board', boardCols,
+      pgAbout: ptype === 'about',
+      goAbout: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ page: 'Về chúng tôi' }); if (typeof window !== 'undefined') window.scrollTo(0, 0); },
+      teamCards: [
+        { id: 'team-1', name: 'Hồ Khả Trung', role: 'CEO & Founder' },
+        { id: 'team-2', name: 'Lucas Nguyễn', role: 'Chuyên viên phân tích đầu tư' },
+        { id: 'team-3', name: 'Minh Anh Nguyễn', role: 'Chuyên viên tư vấn đầu tư' },
+        { id: 'team-4', name: 'Đỗ Thuý Vy', role: 'Chuyên viên tư vấn đầu tư' }
+      ],
+      pgSet: ptype === 'set', swBg: theme === 'dark' ? '#4c6ef5' : 'var(--dim)', swLeft: theme === 'dark' ? '23px' : '3px',
+      goHome: () => this.setState({ page: null }),
+      pgChiso: ptype === 'chiso', pgChartArea: ptype === 'chiso' || ptype === 'chart',
+      pgLoc: ptype === 'loc', showTable: ptype === 'table' || ptype === 'loc',
+      pgFx: ptype === 'fx' && page !== 'Giá Vàng', pgCalc: ptype === 'calc', pgCards: ptype === 'cards',
+      ...this.goldVals(snap, page, nowStr),
+      stockRows, fxPage, ideaCards,
+      calcP: this.state.calcP, calcR: this.state.calcR, calcY: this.state.calcY, calcYears: String(cY),
+      onCalcP: e => this.setState({ calcP: e.target.value }),
+      onCalcR: e => this.setState({ calcR: e.target.value }),
+      onCalcY: e => this.setState({ calcY: e.target.value }),
+      calcFV: fmtM(cFV), calcInt: fmtM(cFV - cP),
+      linePath, areaPath, volBars, chartTabs, ranges, moverTabs, flowPos, flowNeg, impactBars,
+      movers: moverData[mtab]
+    };
+  }
+}
+</script>
+</body>
+</html>
