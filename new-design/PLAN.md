@@ -67,6 +67,7 @@ Quy tắc chung (áp cho MỌI mục):
 | 14 | `/tin-tuc` (+`?tab=`) | Tin Tuc | 5 tab pill (Ý tưởng/BCTC/Tin tức/Lịch sự kiện/Báo cáo) từ `cardSets`; grid 2 cột thẻ (tag pill + date + title + sum + "Đọc chi tiết →"); title = tab |
 | 15 | `/cai-dat` | Cai Dat | Panel max-w 680: switch Giao diện tối (toggle thật, animation), badge "Đang bật" realtime, dropdown Ngôn ngữ, switch Thông báo |
 | 16 | `/ve-chung-toi` | Ve Chung Toi | Card giới thiệu (Intelligent Investing vàng); ĐỘI NGŨ: 4 card thành viên (placeholder ảnh 210px + tên + role) |
+| 17 | `/bai-viet` | Bai Viet (spec BAI-VIET-FULL) | ✅ 3 chế độ: `?set=&i=` bài biên tập (articles.ts — 20 bài từ gói design, layout spec §3: breadcrumb + grid 1fr/330px, pill+date, h1 27px, byline avatar gradient, hero 340px, sapo, paras, hộp "Điểm chính", disclaimer; aside Tin liên quan 3 thẻ + CTA bản tin); `?slug=` tin THẬT `GET /api/news/<slug>` (backend crawl HTML bài gốc → render `.article-html`, link "Đọc bài gốc"); `?rec=` khuyến nghị `GET /api/investment-recommendations/<id>` (facts thật + rich text; ẩn → nhắc đăng nhập). Link vào: thẻ Tin tức nổi bật (trang chủ) + tab Tin tức → `?slug=`; tab Ý tưởng → `?rec=`; 3 tab còn lại → `?set=&i=`. Sitemap +20 URL biên tập. |
 
 Sidebar `active` từng trang: 1=Tổng quan, 2=Chỉ số, 3=Bảng giá thông minh, 4=Cổ phiếu, 5=Danh mục theo dõi, 6=Top cổ phiếu, 7=Siêu biểu đồ, 8=Định giá cổ phiếu, 9=Giá Vàng, 10=Tỷ Giá, 11=Công cụ, 12=Bộ lọc cổ phiếu, 13=Công cụ, 14=Tin tức, 15=Cài đặt, 16=Về chúng tôi.
 
