@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-injected>html,body{background:transparent}</style><script data-omelette-injected>(()=>{{const n=new URLSearchParams(location.search).get("theme");if(n==="light"||n==="dark"){document.documentElement.dataset.theme=n}}{if(new URLSearchParams(location.search).get("_omthumb")==="1"){const n=(f)=>{const g=f.focus;if(!g)return;f.focus=function(h){g.call(this,{...h,preventScroll:true})}};n(HTMLElement.prototype);n(SVGElement.prototype);if(typeof MathMLElement!=="undefined"){n(MathMLElement.prototype)}const d=(f)=>{f.removeAttribute("autofocus");f.inert=true;if(!(f instanceof HTMLElement))f.removeAttribute("tabindex")};const p=(f)=>{if(f.hasAttribute("autofocus"))d(f);for(const g of f.querySelectorAll("[autofocus]")){d(g)}};p(document.documentElement);new MutationObserver((f)=>{for(const g of f){for(const h of g.addedNodes){if(h.nodeType===1)p(h)}}}).observe(document,{childList:true,subtree:true})}}{const n=()=>{try{if(document.querySelector('meta[name="color-scheme"]'))return;const d=getComputedStyle(document.documentElement).getPropertyValue("color-scheme").trim();if(d&&d!=="normal")return;const p=(y)=>{if(!y)return null;const m=getComputedStyle(y).backgroundColor.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?\s*\)$/);if(!m)return null;const w=m[4]==null?1:parseFloat(m[4])/(m[4].endsWith("%")?100:1);if(w<0.99)return null;return[+m[1],+m[2],+m[3]]};const f=p(document.body)||p(document.documentElement);if(!f)return;const g=(y)=>{const m=y/255;return m<=0.04045?m/12.92:((m+0.055)/1.055)**2.4};const h=0.2126*g(f[0])+0.7152*g(f[1])+0.0722*g(f[2]);document.documentElement.style.setProperty("color-scheme",h<0.4?"dark":"light")}catch{}};if(document.readyState==="complete")n();else window.addEventListener("load",n)}var I=["https://claude.ai","https://preview.claude.ai","https://fcff256c-c65a-423c-8f40-90b7b65dee12.claudeusercontent.com"];var B=true;var K=false;var C=()=>{};if(K===true){try{const n=setTimeout.bind(window);const d=1e4;const p=15;const f=1e4;const g=120000;const h=200;const y=(o)=>{try{let r;if(typeof o==="string")r=o;else if(o instanceof URL)r=o.href;else if(typeof Request!=="undefined"&&o instanceof Request)r=o.url;else return null;if(!r)return null;const l=document.baseURI;const i=new URL(r,l);if(i.protocol!=="http:"&&i.protocol!=="https:")return null;if(i.origin!==new URL(l).origin)return null;return i.origin+i.pathname}catch{return null}};const m=new Map;const w=(o)=>{let r=m.get(o);if(!r){if(m.size>=h){const l=m.keys().next().value;if(l!==undefined)m.delete(l)}r={fails:[],until:0,cooldown:f,hard:false};m.set(o,r)}return r};const R=(o)=>{const r=m.get(o);return r!==undefined&&r.until>Date.now()};const O=(o,r)=>{const l=Date.now();const i=w(o);if(r)i.hard=true;if(i.until>l)return;i.fails.push(l);while(i.fails.length>0&&i.fails[0]<=l-d)i.fails.shift();if(i.fails.length>=p){i.until=l+i.cooldown;if(i.hard)i.cooldown=Math.min(i.cooldown*2,g);i.fails.length=0;try{n(()=>{try{S(true)}catch{}},i.until-l+100)}catch{}console.warn("[omelette] asset circuit breaker: pausing requests to "+o+" for "+Math.round((i.until-l)/1000)+"s after "+p+" failures in "+d/1000+"s")}};const e=(o)=>{m.delete(o)};const t=100;const a=new WeakMap;const u=new Set;let s=null;const S=(o)=>{for(const r of Array.from(u)){try{const l=a.get(r);if(l===undefined){u.delete(r);continue}if(o){const i=y(l);if(i!==null&&R(i))continue}a.delete(r);u.delete(r);if(s!==null)s.call(r,l)}catch{}}};C=()=>{try{m.clear();S(false)}catch{}};document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")C()});const _=window.fetch;if(typeof _==="function"){const o=function(...r){let l=null;try{l=y(r[0])}catch{}if(l!==null&&R(l)){let c;try{if(r[1]&&r[1].signal!==undefined){c=r[1].signal||undefined}else if(typeof Request!=="undefined"&&r[0]instanceof Request){c=r[0].signal||undefined}}catch{c=undefined}return new Promise((k,b)=>{const E=()=>{try{return c.reason!==undefined?c.reason:new DOMException("The operation was aborted.","AbortError")}catch{return new DOMException("The operation was aborted.","AbortError")}};try{if(c&&c.aborted){b(E());return}}catch{}let T=false;const j=()=>{if(T)return;T=true;b(E())};try{if(c)c.addEventListener("abort",j,{once:true})}catch{}n(()=>{if(T)return;T=true;try{if(c)c.removeEventListener("abort",j)}catch{}let L;try{L=new Response(null,{status:429,statusText:"Too Many Requests",headers:{"Retry-After":"10"}})}catch{L={ok:false,status:429}}k(L)},250)})}const i=_.apply(window,r);if(l!==null){const c=l;i.then((k)=>{try{if(k.ok)e(c);else if(k.status===401||k.status===403||k.status===404||k.status===429){O(c,k.status!==404)}}catch{}},()=>{})}return i};window.fetch=o}const v=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");if(v!==undefined&&v.set!==undefined&&v.get!==undefined){const o=v.set;s=o;Object.defineProperty(HTMLImageElement.prototype,"src",{configurable:true,enumerable:v.enumerable,get:v.get,set(r){const l=`${r}`;try{const i=y(l);if(i!==null&&R(i)){a.set(this,l);if(u.size<t)u.add(this);return}}catch{}try{a.delete(this);u.delete(this)}catch{}o.call(this,l)}})}try{const o=HTMLImageElement.prototype.setAttribute;HTMLImageElement.prototype.setAttribute=function(r,l){if(arguments.length<2){o.apply(this,arguments);return}if(typeof r==="string"&&r.toLowerCase()==="src"){const i=`${l}`;try{const c=y(i);if(c!==null&&R(c)){a.set(this,i);if(u.size<t)u.add(this);return}a.delete(this);u.delete(this)}catch{}o.call(this,r,i);return}o.call(this,r,l)}}catch{}window.addEventListener("error",(o)=>{try{const r=o.target;if(r instanceof HTMLImageElement){const l=y(r.currentSrc||r.src||"");if(l!==null)O(l,true)}}catch{}},true);window.addEventListener("load",(o)=>{try{const r=o.target;if(r instanceof HTMLImageElement){const l=y(r.currentSrc||r.src||"");if(l!==null)e(l);const i=a.get(r);if(i!==undefined){let c=false;try{c=new URL(i,document.baseURI).href===new URL(r.currentSrc||r.src||"",document.baseURI).href}catch{c=false}if(c){a.delete(r);u.delete(r)}}}}catch{}},true)}catch{}}var J=30000;var G=3000;document.addEventListener("DOMContentLoaded",()=>{const n=window.Babel;const d="om-src-id";if(n&&n.registerPlugin&&!(n.availablePlugins&&n.availablePlugins[d])){n.registerPlugin(d,({types:h})=>({visitor:{JSXOpeningElement(y,m){const w=y.node;if(w.name&&w.name.type==="JSXMemberExpression")return;for(let t=0;t<w.attributes.length;t++){const a=w.attributes[t];if(a.type==="JSXAttribute"&&a.name&&a.name.name==="data-om-id")return}const R=m.file&&m.file.opts&&m.file.opts.filename||"?";const O=w.loc&&w.loc.start;const e=`jsx:${R}:${w.start??0}:${O?O.line:0}:${O?O.column+1:0}`;w.attributes.push(h.jsxAttribute(h.jsxIdentifier("data-om-id"),h.stringLiteral(e)))}}}))}const p="om-text-extract";let f=false;if(B&&n&&n.registerPlugin&&!(n.availablePlugins&&n.availablePlugins[p])){const h=window.React;if(h&&h.useSyncExternalStore&&h.createElement){f=true;const y={};const m=new Set;let w=0;window.__omTextO=y;window.__omTextSet=(e)=>{for(const t in e){const a=e[t];if(a==null)delete y[t];else y[t]=a}w++;m.forEach((t)=>t())};const R=(e)=>{m.add(e);return()=>m.delete(e)};const O=()=>w;window.__OmT=function e(t){h.useSyncExternalStore(R,O,O);return h.createElement("span",{"data-om-text":t.i,className:"__om-t"},t.i in y?y[t.i]:t.children)};n.registerPlugin(p,({types:e})=>{const t={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const a={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const u=(o,r)=>e.logicalExpression("??",e.memberExpression(e.logicalExpression("||",e.memberExpression(e.identifier("window"),e.identifier("__omTextO")),e.objectExpression([])),e.stringLiteral(o),true),r);const s=(o)=>o.file&&o.file.opts&&o.file.opts.filename||"?";const S=(o)=>o.file&&o.file.code||"";const _=(o,r)=>{const l=(c)=>c&&c.start!=null&&c.end!=null&&(c.type==="StringLiteral"||c.type==="TemplateLiteral"&&c.expressions.length===0)?[c.start,c.end]:null;const i=l(r);if(i)return i;if(r&&r.type==="Identifier"){const c=o.scope.getBinding(r.name);if(c&&c.constant&&c.path.node.type==="VariableDeclarator"){return l(c.path.node.init)}}return null};const v=(o,r,l)=>{const i=o.node;let c=false;const k=(E,T)=>{c=true;return e.jsxElement(e.jsxOpeningElement(e.jsxIdentifier("__OmT"),[e.jsxAttribute(e.jsxIdentifier("i"),e.stringLiteral(E))],false),e.jsxClosingElement(e.jsxIdentifier("__OmT")),[T],false)};const b=i.children.map((E)=>{if(E.type==="JSXText"){if(E.start==null||E.end==null)return E;const T=l.slice(E.start,E.end);const j=T.length-T.trimStart().length;const L=T.length-T.trimEnd().length;if(j+L>=T.length)return E;return k(`txt:${r}:${E.start+j}:${E.end-L}`,E)}if(E.type==="JSXExpressionContainer"){const T=_(o,E.expression);if(T)return k(`str:${r}:${T[0]}:${T[1]}`,E)}return E});if(c)i.children=b};return{visitor:{JSXOpeningElement(o,r){const l=o.node;const i=s(r);const c={};for(let k=0;k<l.attributes.length;k++){const b=l.attributes[k];if(b.type!=="JSXAttribute"||!b.name)continue;const E=b.name.name;if(!a[E])continue;if(!b.value||b.value.type!=="StringLiteral")continue;if(b.value.start==null||b.value.end==null)continue;const T=`txt:${i}:${b.value.start}:${b.value.end}`;c[E]=T;b.value=e.jsxExpressionContainer(u(T,e.stringLiteral(b.value.value)))}if(Object.keys(c).length){l.attributes.push(e.jsxAttribute(e.jsxIdentifier("data-om-text-attrs"),e.stringLiteral(JSON.stringify(c))))}},JSXElement(o,r){const l=o.node.openingElement;const i=l&&l.name&&l.name.name;if(i==="__OmT")return;if(typeof i==="string"&&t[i])return;v(o,s(r),S(r))},JSXFragment(o,r){v(o,s(r),S(r))}}}})}}const g=f?["transform-react-jsx-source",d,p]:["transform-react-jsx-source",d];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((h,y)=>{const m=h.getAttribute("data-plugins")||"";const w=g.filter((R)=>m.indexOf(R)<0);if(w.length){h.setAttribute("data-plugins",m?`${m},${w.join(",")}`:w.join(","))}if(!h.hasAttribute("data-filename")){h.setAttribute("data-filename",h.getAttribute("src")||`inline-${y}`)}})});var A=window.parent;var U="not editable here — open the project in the Claude Design editor to save";var W=()=>Promise.resolve({persisted:false,noHost:true,reason:U});var H=W;var M="data/storage.json";var z=()=>{try{const n=new URL(document.baseURI);const d=n.pathname.match(/\/projects\/([^/]+)\/serve\//);if(d)return d[1];return n.hostname.split(".")[0]||""}catch{return location.hostname.split(".")[0]||""}};var Z=()=>{try{const n=new URL(document.baseURI);const d=n.pathname.indexOf("/serve/");if(d>=0)return n.origin+n.pathname.slice(0,d+"/serve/".length)+M}catch{}return"./"+M};var x=null;var N=()=>{if(!x){x=fetch(Z(),{cache:"no-store"}).then((n)=>{if(n.ok)return n.text();return n.status===404?"":null}).catch(()=>null).then((n)=>{if(n===null){x=null;return null}const d=new Map;if(!n)return d;let p;try{p=JSON.parse(n)}catch{console.warn("[omelette.storage] "+M+" is not valid JSON; treating the store as unreadable so a save cannot overwrite the "+"hand-edited bytes. Fix the JSON (or delete the file) to re-enable persistence.");x=null;return null}if(p===null||typeof p!=="object"||Array.isArray(p)){console.warn("[omelette.storage] "+M+" doesn't hold a JSON object; treating the store as unreadable so a save cannot "+"overwrite the hand-edited bytes. Make the top level a JSON object to re-enable persistence.");x=null;return null}const f=p;if("data"in f){const g=f.data;if(g===null||typeof g!=="object"||Array.isArray(g)){console.warn("[omelette.storage] "+M+' has a "data" field that is not a JSON object; treating the store as unreadable so a '+'save cannot overwrite the hand-edited bytes. Make "data" a JSON object to re-enable persistence.');x=null;return null}const h=f._meta;const y=h!==null&&typeof h==="object"?h.project:undefined;if(typeof y==="string"&&y!==""&&y!==z())return d;for(const m of Object.keys(g))d.set(m,g[m]);return d}for(const g of Object.keys(f)){if(g!=="_meta")d.set(g,f[g])}return d})}return x};var F=(n)=>H(M,JSON.stringify({_meta:{project:z(),version:1},data:Object.fromEntries(n)},null,2));var D=Promise.resolve();var $=(n)=>{const d=D.then(n);D=d.then(()=>{return},()=>{return});return d};var V=/sk-(?:ant-)?[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|xox[a-z]-[A-Za-z0-9][A-Za-z0-9-]{9,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----/;var Y=/password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|credential/i;var Q=(n,d,p)=>{if(V.test(d)||Y.test(n)&&typeof p==="string"&&p.length>=8){console.warn('[omelette.storage] the value for "'+n+'" looks like a credential. The storage file is a plaintext project file — visible to '+"everyone with project access and copied when the project is duplicated. Do not store secrets here.")}};var q={persisted:false,reason:"could not load the existing store — not overwriting it"};var X={persisted:false,reason:"stored value changed since a failed read — re-read this key before saving"};var P=new Set;var ee={get:(n)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.get: key must be a string"))}return $(N).then((d)=>{if(d===null){P.add(n);return null}P.delete(n);if(!d.has(n))return null;const p=d.get(n);return p==null?null:JSON.parse(JSON.stringify(p))})},set:(n,d)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.set: key must be a string"))}let p;try{p=JSON.stringify(d)}catch(g){return Promise.reject(new TypeError("storage.set: value must be JSON-serializable ("+String(g)+")"))}if(p===undefined){return Promise.reject(new TypeError("storage.set: value must be JSON-serializable"))}Q(n,p,d);const f=JSON.parse(p);return $(()=>N().then((g)=>{if(g===null)return q;if(P.has(n)){if(g.has(n))return X;P.delete(n)}g.set(n,f);return F(g)}))},delete:(n)=>{if(typeof n!=="string"){return Promise.reject(new TypeError("storage.delete: key must be a string"))}return $(()=>N().then((d)=>{if(d===null)return q;if(P.has(n)){if(d.has(n))return X;P.delete(n)}d.delete(n);return F(d)}))},keys:()=>$(N).then((n)=>n===null?[]:Array.from(n.keys()))};window.omelette={writeFile:(n,d)=>H(n,d).then((p)=>{if(!p.persisted&&!p.noHost){throw new Error(p.reason||"write failed")}}),storage:ee};if(A&&A!==window){const n=(e,t)=>{try{A.postMessage({__omelette_log:true,type:e,data:t},"*")}catch{}};["log","warn","error"].forEach((e)=>{const t=console[e];console[e]=(...a)=>{const u=a.map((s)=>{try{return typeof s==="object"?JSON.stringify(s):String(s)}catch{try{return String(s)}catch{return"[unstringifiable]"}}}).join(" ");n(e,u);t.apply(console,a)}});window.addEventListener("error",(e)=>{const t=e.target;if(t&&t!==window&&t.tagName){const a=t.src||t.href||"";n("resource_error",`${t.tagName} failed to load: ${a}`)}else{n("error",`${e.message||"Unknown error"} at ${e.filename||"?"}:${e.lineno||0}:${e.colno||0}`)}},true);window.addEventListener("unhandledrejection",(e)=>{const t=e.reason;const a=t instanceof Error?`${t.message} ${t.stack}`:String(t);n("error",`Unhandled rejection: ${a}`)});window.addEventListener("click",(e)=>{if(e.defaultPrevented||e.button!==0)return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const t=e.composedPath?e.composedPath():[];const a=["button","input","select","textarea","summary","label"];let u=null;for(const v of t){if(!(v instanceof Element))continue;if(v.localName==="a"){if(!(v instanceof HTMLAnchorElement))return;u=v;break}if(a.indexOf(v.localName)!==-1)return}if(!u)return;if(u.isContentEditable)return;const s=u.closest("[contenteditable]");if(s&&s.getAttribute("contenteditable")!=="false")return;const S=(u.getAttribute("target")||"_self").toLowerCase();if(S!=="_self"&&S!=="_top"&&S!=="_parent")return;let _;try{_=new URL(u.href)}catch{return}if(_.protocol!=="http:"&&_.protocol!=="https:")return;if(location.origin==="null")return;if(_.origin===location.origin)return;e.preventDefault();window.open(_.href,"_blank","noopener,noreferrer")});const d=()=>{try{A.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(window.ResizeObserver)new ResizeObserver(d).observe(document.documentElement);const p=()=>{d();if(!document.querySelector('script[type="text/babel"],script[type="text/jsx"]'))return;const e=()=>document.getElementById("root")||document.querySelector("body > div[id]");const t=e()?.firstElementChild??null;let a=0;const u=()=>{const s=e();if(s&&s.firstElementChild!==t||++a>30){d();return}setTimeout(u,100)};setTimeout(u,100)};if(document.readyState==="complete")p();else window.addEventListener("load",p);const f={};let g=0;const h=(e)=>new Promise((t,a)=>{if(!I.length){a(new Error("claude.complete: no parent origin"));return}const u=`c${++g}`;const s=()=>setTimeout(()=>{delete f[u];a(new Error(`claude.complete: no data for ${J/1000}s`))},J);const S=s();f[u]={resolve:t,reject:a,text:"",t:S,arm:s};try{for(const _ of I){A.postMessage({__om_api:true,id:u,body:e},_)}}catch(_){clearTimeout(S);delete f[u];a(_)}});const y=8;const m=async(e,t)=>{if(!Array.isArray(e.messages)){throw new Error("claude.complete: tools require a messages array")}const a=e.messages.slice();const u={...e,tools:e.tools.map((_)=>{if(_===null||typeof _!=="object")return _;const v={};for(const o of Object.keys(_)){if(typeof _[o]!=="function")v[o]=_[o]}return v})};const s=u.tool_choice;const S=s!=null&&(s.type==="any"||s.type==="tool")?{...u,tool_choice:s.disable_parallel_tool_use!==undefined?{type:"auto",disable_parallel_tool_use:s.disable_parallel_tool_use}:{type:"auto"}}:u;for(let _=0;_<y;_++){const v=await h({..._===0?u:S,messages:a});const o=v.message;const r=o&&Array.isArray(o.content)?o.content:null;const l=r?r.filter((c)=>c?.type==="tool_use"):[];if(o?.stop_reason!=="tool_use"||l.length===0){return v.text}const i=[];for(const c of l){const k=t.get(c.name);if(!k){i.push({type:"tool_result",tool_use_id:c.id,content:`no handler for tool "${c.name}"`,is_error:true});continue}try{const b=await k(c.input);const E=typeof b==="string"?b:O(b)??"";i.push({type:"tool_result",tool_use_id:c.id,content:E})}catch(b){i.push({type:"tool_result",tool_use_id:c.id,content:String(b?.message??b??"tool handler failed"),is_error:true})}}a.push({role:"assistant",content:r},{role:"user",content:i})}throw new Error(`claude.complete: exceeded ${y} tool turns`)};window.claude={complete(e){const t=e;if(t!==null&&typeof t==="object"&&Array.isArray(t.tools)&&t.tools.some((a)=>a!==null&&typeof a==="object"&&typeof a.run==="function")){const a=new Map;for(const u of t.tools){if(u!==null&&typeof u==="object"&&typeof u.run==="function"){a.set(String(u.name),u.run)}}return m(t,a)}return h(e).then((a)=>a.text)}};const w={};let R=0;H=(e,t)=>new Promise((a)=>{if(!I.length){a({persisted:false,noHost:true,reason:U});return}const u=`f${++R}`;const s=setTimeout(()=>{delete w[u];a({persisted:false,noHost:true,reason:U})},G);w[u]={settle:a,t:s};try{for(const S of I){A.postMessage({__om_file:true,id:u,op:"write",path:e,content:t},S)}}catch{clearTimeout(s);delete w[u];a({persisted:false,noHost:true,reason:U})}});const O=(e)=>{try{return JSON.stringify(e)}catch{return JSON.stringify(String(e))}};window.addEventListener("message",(e)=>{if(I.indexOf(e.origin)<0)return;if(e.source!==A)return;const t=e.data;if(!t)return;if(t.type==="omelette-preview-refresh"){if(typeof t.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(t.token))return;const s=Math.max(1,Math.floor((t.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+t.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+s;C();return}if(t.__om_file_r){const s=w[t.id];if(!s)return;clearTimeout(s.t);delete w[t.id];s.settle(t.ok?{persisted:true}:{persisted:false,reason:t.error||"write failed"});return}if(t.__om_api_r){const s=f[t.id];if(!s)return;if(t.error!=null){clearTimeout(s.t);delete f[t.id];s.reject(new Error(t.error));return}if(t.chunk!=null){clearTimeout(s.t);s.t=s.arm();s.text+=t.chunk;return}if(t.done){clearTimeout(s.t);delete f[t.id];s.resolve({text:t.text!=null?t.text:s.text,message:t.message});return}return}if(!t.__om_eval)return;const a=t;const u=(s)=>{e.source.postMessage({...s,__om_eval_r:1,id:a.id},e.origin)};try{const s=(0,eval)(a.code);if(s&&typeof s.then==="function"){s.then((S)=>u({ok:1,v:O(S)}),(S)=>u({ok:0,e:String(S)}))}else{u({ok:1,v:O(s)})}}catch(s){u({ok:0,e:String(s)})}})}})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>(function w(){if(window.tailwind){window.tailwind.config={corePlugins:{preflight:false}}}else{setTimeout(w,30)}})()</script>
+<link rel="stylesheet" href="./dtk-capital.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="./fv-lib.js"></script>
+<script src="./image-slot.js"></script>
+</helmet>
+<div class="flex [min-height:100vh] [min-width:1440px] [background:var(--bg)] [color:var(--text)] [font-family:'Be_Vietnam_Pro',sans-serif]">
+  <dc-import name="Sidebar" active="Công cụ" style="flex-shrink:0" hint-size="212px,900px"></dc-import>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <dc-import name="Header" style="position:sticky;top:0;z-index:30" hint-size="100%,61px"></dc-import>
+    <main class="flex flex-col gap-[20px] [padding:20px_24px]">
+<div class="flex items-center gap-[14px]">
+  <a class="flex items-center gap-[7px] text-[13px] font-semibold [color:var(--muted)] [border:1px_solid_var(--border)] rounded-[9px] [padding:8px_13px] [background:var(--panel)] hover:[color:var(--text)]" href="Tong%20Quan.dc.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>Tổng quan</a>
+  <div class="text-[22px] font-extrabold">{{ pageTitle }}</div>
+  <div class="flex items-center gap-[7px] text-[11px] [color:var(--faint)] [margin-left:auto]"><div class="w-[7px] h-[7px] rounded-[50%] [background:#3ddc97] [animation:dtkpulse_1.6s_infinite]"></div>{{ nowStr }}</div>
+</div>
+
+            <div class="flex gap-[8px]">
+              <sc-for list="{{ toolTabs }}" as="tt" hint-placeholder-count="2">
+                <div class="text-[13px] font-bold [padding:9px_18px] rounded-[10px] cursor-pointer" onClick="{{ tt.click }}" style="background:{{ tt.bg }};color:{{ tt.color }};border:1px solid {{ tt.border }}">{{ tt.label }}</div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ isBvr }}" hint-placeholder-val="{{ false }}">
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:16px_20px] flex items-center gap-[14px] [flex-wrap:wrap]">
+                <div>
+                  <div class="text-[13.5px] font-bold">Gợi ý nhanh theo nhu cầu</div>
+                  <div class="text-[11.5px] [color:var(--faint)]">Chọn một hồ sơ mẫu rồi chỉnh lại theo tình huống của bạn</div>
+                </div>
+                <div class="flex gap-[8px] [margin-left:auto]">
+                  <sc-for list="{{ bvrPresets }}" as="pr" hint-placeholder-count="3">
+                    <div class="text-[12px] font-bold [padding:8px_16px] rounded-[999px] cursor-pointer" onClick="{{ pr.click }}" style="background:{{ pr.bg }};color:{{ pr.color }};border:1px solid {{ pr.border }}">{{ pr.label }}</div>
+                  </sc-for>
+                </div>
+                <div class="w-full grid [grid-template-columns:1fr_1fr_1fr] gap-[10px] text-[11.5px]">
+                  <div class="[background:var(--panel2)] rounded-[9px] [padding:9px_12px] [color:var(--muted)]"><b class="[color:var(--text)]">Starter:</b> căn hộ 2 tỷ, trả trước 15%, đang thuê 7 triệu/tháng</div>
+                  <div class="[background:var(--panel2)] rounded-[9px] [padding:9px_12px] [color:var(--muted)]"><b class="[color:var(--text)]">Cân bằng:</b> căn hộ 3 tỷ, trả trước 20%, đang thuê 10 triệu/tháng</div>
+                  <div class="[background:var(--panel2)] rounded-[9px] [padding:9px_12px] [color:var(--muted)]"><b class="[color:var(--text)]">Tăng trưởng:</b> nhà 5 tỷ, trả trước 30%, đang thuê 15 triệu/tháng</div>
+                </div>
+              </div>
+              <div class="grid [grid-template-columns:1fr_1fr_1.15fr] gap-[20px] [align-items:start]">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] overflow-hidden">
+                  <div class="[padding:13px_20px] [background:rgba(76,110,245,0.12)] [border-bottom:1px_solid_var(--border2)] flex items-center gap-[9px]">
+                    <div class="w-[26px] h-[26px] rounded-[8px] [background:#4c6ef5] flex items-center justify-center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"></path><path d="M5 10v10h14V10"></path></svg></div>
+                    <div class="text-[14px] font-extrabold">Kịch bản MUA NHÀ</div>
+                  </div>
+                  <div class="[padding:18px_20px] flex flex-col gap-[13px]">
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Giá nhà (triệu đồng)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ bGia }}" onChange="{{ onBGia }}"></input></label>
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Trả trước (%)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ bTT }}" onChange="{{ onBTT }}"></input></label>
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Lãi suất vay (%/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ bLai }}" onChange="{{ onBLai }}"></input></label>
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Thời hạn vay (năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ bHan }}" onChange="{{ onBHan }}"></input></label>
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Bảo trì + phí (triệu/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ bBT }}" onChange="{{ onBBT }}"></input></label>
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Tăng giá nhà (%/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ bTG }}" onChange="{{ onBTG }}"></input></label>
+                  </div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] overflow-hidden">
+                  <div class="[padding:13px_20px] [background:rgba(61,220,151,0.10)] [border-bottom:1px_solid_var(--border2)] flex items-center gap-[9px]">
+                    <div class="w-[26px] h-[26px] rounded-[8px] [background:#12b76a] flex items-center justify-center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"></path><path d="M1 3h22v5H1z"></path><path d="M10 12h4"></path></svg></div>
+                    <div class="text-[14px] font-extrabold">Kịch bản THUÊ NHÀ</div>
+                  </div>
+                  <div class="[padding:18px_20px] flex flex-col gap-[13px]">
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Tiền thuê (triệu/tháng)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ rThue }}" onChange="{{ onRThue }}"></input></label>
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Tăng tiền thuê (%/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ rTang }}" onChange="{{ onRTang }}"></input></label>
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Lợi nhuận đầu tư (%/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ rLdt }}" onChange="{{ onRLdt }}"></input></label>
+                    <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Thời gian phân tích (năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ rNam }}" onChange="{{ onRNam }}"></input></label>
+                    <div class="text-[11px] [color:var(--faint)] [line-height:1.6] [background:var(--panel2)] rounded-[9px] [padding:10px_12px]">Người thuê đem <b>tiền trả trước</b> + <b>phần chênh lệch hàng tháng</b> (trả góp − tiền thuê) đi đầu tư với lợi nhuận kỳ vọng ở trên.</div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-[14px]">
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:18px_20px] flex flex-col gap-[12px]">
+                    <div class="text-[13.5px] font-bold">Tóm tắt khoản vay</div>
+                    <div class="grid [grid-template-columns:1fr_1fr] gap-[10px]">
+                      <div class="[background:var(--panel2)] rounded-[10px] [padding:11px_13px]"><div class="text-[11px] [color:var(--muted)]">Trả trước</div><div class="text-[16px] font-extrabold">{{ sumTT }}</div></div>
+                      <div class="[background:var(--panel2)] rounded-[10px] [padding:11px_13px]"><div class="text-[11px] [color:var(--muted)]">Khoản vay</div><div class="text-[16px] font-extrabold">{{ sumVay }}</div></div>
+                      <div class="[background:var(--panel2)] rounded-[10px] [padding:11px_13px]"><div class="text-[11px] [color:var(--muted)]">Trả góp / tháng</div><div class="text-[16px] font-extrabold [color:#4c6ef5]">{{ sumPmt }}</div></div>
+                      <div class="[background:var(--panel2)] rounded-[10px] [padding:11px_13px]"><div class="text-[11px] [color:var(--muted)]">Tổng lãi vay</div><div class="text-[16px] font-extrabold [color:var(--red)]">{{ sumLai }}</div></div>
+                    </div>
+                    <div class="text-[11.5px] font-semibold rounded-[9px] [padding:9px_12px]" style="color:{{ cfColor }};background:{{ cfBg }}">{{ cfNote }}</div>
+                    <div class="text-[11px] [color:var(--faint)] [line-height:1.7] [border-top:1px_dashed_var(--border2)] [padding-top:9px]"><b class="[color:var(--muted)]">Cách tính nhanh:</b> Trả trước = Giá nhà × Trả trước%. Khoản vay = Giá nhà − Trả trước. Trả góp/tháng = công thức PMT theo lãi vay và thời hạn. Cảnh báo dòng tiền = so sánh trả góp + bảo trì với tiền thuê hiện tại.</div>
+                  </div>
+                  <div class="rounded-[14px] [padding:16px_20px] [border:1px_solid_var(--activeb)] [background:var(--upg)]">
+                    <div class="text-[11px] font-bold [letter-spacing:0.8px] [color:var(--muted)] [margin-bottom:4px]">KẾT LUẬN</div>
+                    <div class="text-[15px] font-extrabold [line-height:1.45]" style="color:{{ verdictColor }}">{{ verdict }}</div>
+                    <div class="text-[11.5px] [color:var(--muted)] [margin-top:5px] [line-height:1.55]">{{ verdictSub }}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                <div class="flex justify-between items-center [flex-wrap:wrap] gap-[8px] [margin-bottom:4px]">
+                  <div class="text-[15px] font-bold">Chi phí ròng tích luỹ: Mua vs Thuê</div>
+                  <div class="flex gap-[16px] text-[11.5px] font-semibold">
+                    <div class="flex items-center gap-[6px]"><div class="w-[10px] h-[3px] rounded-[2px] [background:#4c6ef5]"></div>Mua nhà (chi phí − giá trị tài sản)</div>
+                    <div class="flex items-center gap-[6px]"><div class="w-[10px] h-[3px] rounded-[2px] [background:#12b76a]"></div>Thuê + đầu tư (tiền thuê − lãi đầu tư)</div>
+                  </div>
+                </div>
+                <div class="text-[11.5px] [color:var(--faint)] [margin-bottom:8px]">Đường nào thấp hơn thì phương án đó lợi hơn tại thời điểm đó. Điểm cắt nhau là điểm hoà vốn (break-even).</div>
+                <div id="ec-bvr" style="width:100%;height:330px"></div>
+                <div class="grid [grid-template-columns:1fr_1fr_1fr] gap-[12px] [margin-top:14px]">
+                  <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[10px] [padding:12px_14px]"><div class="text-[11px] [color:var(--muted)]">Chi phí ròng MUA sau {{ bvrNam }} năm</div><div class="text-[17px] font-extrabold [color:#4c6ef5]">{{ buyNetEnd }}</div></div>
+                  <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[10px] [padding:12px_14px]"><div class="text-[11px] [color:var(--muted)]">Chi phí ròng THUÊ sau {{ bvrNam }} năm</div><div class="text-[17px] font-extrabold [color:#12b76a]">{{ rentNetEnd }}</div></div>
+                  <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[10px] [padding:12px_14px]"><div class="text-[11px] [color:var(--muted)]">Điểm hoà vốn</div><div class="text-[17px] font-extrabold" style="color:{{ verdictColor }}">{{ beText }}</div></div>
+                </div>
+                <div class="text-[10.5px] [color:var(--faint)] [margin-top:12px] [line-height:1.6]">Mô phỏng theo tháng. Chi phí ròng MUA = trả trước + trả góp + bảo trì − (giá trị nhà − dư nợ). Chi phí ròng THUÊ = tổng tiền thuê − lãi từ danh mục đầu tư. Kết quả tham khảo, chưa tính thuế/phí giao dịch.</div>
+              </div>
+              <div class="grid [grid-template-columns:1fr_1fr] gap-[20px] [align-items:start]">
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="flex items-center gap-[8px] [margin-bottom:12px]"><div class="w-[22px] h-[22px] rounded-[6px] [background:#4c6ef5] flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"></path><path d="M5 10v10h14V10"></path></svg></div><div class="text-[14px] font-bold">Chi tiết phương án MUA sau {{ bvrNam }} năm</div></div>
+                  <div class="flex flex-col">
+                    <sc-for list="{{ buyRows }}" as="br" hint-placeholder-count="6">
+                      <div class="flex justify-between items-baseline [padding:9px_0] [border-bottom:1px_solid_var(--hair)]">
+                        <div class="text-[12.5px] [color:var(--muted)]">{{ br.k }}</div>
+                        <div class="text-[13.5px] font-extrabold" style="color:{{ br.c }}">{{ br.v }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div class="text-[11px] [color:var(--faint)] [margin-top:10px] [line-height:1.6]">Chi phí ròng = tổng tiền bỏ ra − vốn tích luỹ trong nhà (giá trị nhà − dư nợ). Con số càng thấp càng lợi.</div>
+                </div>
+                <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                  <div class="flex items-center gap-[8px] [margin-bottom:12px]"><div class="w-[22px] h-[22px] rounded-[6px] [background:#12b76a] flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"></path><path d="M1 3h22v5H1z"></path><path d="M10 12h4"></path></svg></div><div class="text-[14px] font-bold">Chi tiết phương án THUÊ sau {{ bvrNam }} năm</div></div>
+                  <div class="flex flex-col">
+                    <sc-for list="{{ rentRows }}" as="rr" hint-placeholder-count="6">
+                      <div class="flex justify-between items-baseline [padding:9px_0] [border-bottom:1px_solid_var(--hair)]">
+                        <div class="text-[12.5px] [color:var(--muted)]">{{ rr.k }}</div>
+                        <div class="text-[13.5px] font-extrabold" style="color:{{ rr.c }}">{{ rr.v }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <div class="text-[11px] [color:var(--faint)] [margin-top:10px] [line-height:1.6]">Chi phí ròng = tổng tiền thuê đã trả − lãi sinh ra từ danh mục đầu tư (trả trước + chênh lệch hàng tháng đem đi đầu tư).</div>
+                </div>
+              </div>
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                <div class="text-[14px] font-bold [margin-bottom:4px]">Diễn biến theo năm</div>
+                <div class="text-[11.5px] [color:var(--faint)] [margin-bottom:12px]">So sánh chi phí ròng tích luỹ của hai phương án tại các mốc thời gian quan trọng</div>
+                <div class="grid [grid-template-columns:0.7fr_1fr_1fr_1fr_0.9fr] gap-[0] text-[11px] font-bold [color:var(--faint)] [letter-spacing:0.5px] [padding:0_12px_8px] [border-bottom:1px_solid_var(--border2)]">
+                  <div>NĂM</div><div class="text-right">CHI PHÍ RÒNG MUA</div><div class="text-right">CHI PHÍ RÒNG THUÊ</div><div class="text-right">CHÊNH LỆCH</div><div class="text-right">PHƯƠNG ÁN LỢI HƠN</div>
+                </div>
+                <sc-for list="{{ yearRows }}" as="yr" hint-placeholder-count="6">
+                  <div class="grid [grid-template-columns:0.7fr_1fr_1fr_1fr_0.9fr] gap-[0] items-center text-[12.5px] [padding:10px_12px] [border-bottom:1px_solid_var(--hair)]" style="background:{{ yr.bg }}">
+                    <div class="font-bold">{{ yr.y }}</div>
+                    <div class="text-right font-semibold [color:#4c6ef5]">{{ yr.b }}</div>
+                    <div class="text-right font-semibold [color:#12b76a]">{{ yr.r }}</div>
+                    <div class="text-right font-semibold">{{ yr.d }}</div>
+                    <div class="text-right font-extrabold" style="color:{{ yr.wc }}">{{ yr.w }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                <div class="text-[14px] font-bold [margin-bottom:12px]">💡 Mẹo đọc kết quả</div>
+                <div class="grid [grid-template-columns:1fr_1fr] gap-[10px_22px]">
+                  <div class="flex gap-[9px] text-[12.5px] [color:var(--muted)] [line-height:1.6]"><div class="[color:#f2c14e] font-extrabold">•</div><div>Điểm hoà vốn thường rơi vào năm 7–12. Nếu bạn dự định ở <b class="[color:var(--text)]">dưới 5 năm</b>, thuê gần như luôn lợi hơn.</div></div>
+                  <div class="flex gap-[9px] text-[12.5px] [color:var(--muted)] [line-height:1.6]"><div class="[color:#f2c14e] font-extrabold">•</div><div>Tổng lãi vay 20 năm có thể <b class="[color:var(--text)]">gần bằng giá nhà</b> — giảm lãi vay 1% tiết kiệm hàng trăm triệu.</div></div>
+                  <div class="flex gap-[9px] text-[12.5px] [color:var(--muted)] [line-height:1.6]"><div class="[color:#f2c14e] font-extrabold">•</div><div>Chi phí cơ hội: 1 tỷ trả trước nếu đầu tư 10%/năm sẽ thành <b class="[color:var(--text)]">~2.6 tỷ sau 10 năm</b>.</div></div>
+                  <div class="flex gap-[9px] text-[12.5px] [color:var(--muted)] [line-height:1.6]"><div class="[color:#f2c14e] font-extrabold">•</div><div>Đừng quên yếu tố phi tài chính: ổn định cho gia đình, tự do sửa chữa, không lo bị đòi nhà.</div></div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isDca }}" hint-placeholder-val="{{ false }}">
+              <div class="grid [grid-template-columns:0.9fr_1.4fr] gap-[20px] [align-items:start]">
+                <div class="flex flex-col gap-[14px]">
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] overflow-hidden">
+                    <div class="[padding:13px_20px] [background:rgba(242,193,78,0.10)] [border-bottom:1px_solid_var(--border2)] flex items-center gap-[9px]">
+                      <div class="w-[26px] h-[26px] rounded-[8px] [background:#d4a017] flex items-center justify-center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6"></path></svg></div>
+                      <div class="text-[14px] font-extrabold">Kế hoạch tích sản {{ dcaTitleCode }}</div>
+                    </div>
+                    <div class="[padding:18px_20px] flex flex-col gap-[13px]">
+                      <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Vốn ban đầu (triệu đồng)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ dInit }}" onChange="{{ onDInit }}"></input></label>
+                      <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Góp thêm hàng tháng (triệu đồng)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ dMon }}" onChange="{{ onDMon }}"></input></label>
+                      <sc-if value="{{ hasMa }}" hint-placeholder-val="{{ false }}">
+                        <div class="flex items-center gap-[11px] [background:rgba(76,110,245,0.08)] [border:1px_solid_var(--activeb)] rounded-[10px] [padding:11px_13px]">
+                          <div class="w-[34px] h-[34px] rounded-[8px] flex items-center justify-center text-[11px] font-extrabold [color:#fff] shrink-0" style="background:{{ selLg }}">{{ selCode }}</div>
+                          <div class="min-w-0">
+                            <div class="text-[14px] font-extrabold">Đang mô phỏng theo {{ selCode }}</div>
+                            <div class="text-[10.5px] [color:var(--faint)]">Đã tự điền giá {{ selPrice }} nghìn · mô phỏng theo lịch sử giá và cổ tức {{ selCode }} đã chia từng năm.</div>
+                          </div>
+                        </div>
+                      </sc-if>
+                      <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Giá cổ phiếu hiện tại (nghìn đồng)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ dGia }}" onChange="{{ onDGia }}"></input></label>
+                      <sc-if value="{{ hasMa }}" hint-placeholder-val="{{ false }}">
+                      <div class="grid [grid-template-columns:1fr_1fr] gap-[10px] [border-top:1px_dashed_var(--border2)] [padding-top:12px]">
+                        <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Từ năm<select class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none] cursor-pointer" value="{{ dFrom }}" onChange="{{ onDFrom }}"><sc-for list="{{ fromOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+                        <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Đến năm<select class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none] cursor-pointer" value="{{ dTo }}" onChange="{{ onDTo }}"><sc-for list="{{ toOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+                      </div>
+                      <div class="text-[11px] [color:var(--faint)] [line-height:1.6] [background:var(--panel2)] rounded-[9px] [padding:10px_12px]">Mô phỏng theo <b>dữ liệu lịch sử từng năm</b> trong giai đoạn đã chọn: diễn biến giá, cổ tức tiền mặt đã chia (tự động tái đầu tư), lãi suất tiết kiệm và giá vàng.</div>
+                      </sc-if>
+                      <sc-if value="{{ noMa }}" hint-placeholder-val="{{ true }}">
+                      <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Tăng giá kỳ vọng (%/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ dTang }}" onChange="{{ onDTang }}"></input></label>
+                      <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Cổ tức tiền mặt (%/năm trên thị giá)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ dDiv }}" onChange="{{ onDDiv }}"></input></label>
+                      <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Thời gian tích sản (năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ dNam }}" onChange="{{ onDNam }}"></input></label>
+                      <div class="grid [grid-template-columns:1fr_1fr] gap-[10px] [border-top:1px_dashed_var(--border2)] [padding-top:12px]">
+                        <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold">Lãi tiết kiệm (%/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ dSav }}" onChange="{{ onDSav }}"></input></label>
+                        <label class="flex flex-col gap-[6px] text-[12px] [color:var(--muted)] font-semibold"><span class="flex items-center justify-between">Tăng giá vàng (%/năm)<span class="text-[10px] font-extrabold [padding:2px_8px] rounded-[999px] cursor-pointer whitespace-nowrap" onClick="{{ toggleGoldAuto }}" style="color:{{ goldAutoC }};background:{{ goldAutoBg }};border:1px solid {{ goldAutoBr }}">{{ goldAutoLb }}</span></span><input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:10px_13px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ dGold }}" onChange="{{ onDGold }}" disabled="{{ goldAutoOn }}" style="opacity:{{ goldInpOp }}"></input><span class="text-[10px] [color:var(--faint)] [line-height:1.5]">{{ goldAutoNote }}</span></label>
+                      </div>
+                      <div class="text-[11px] [color:var(--faint)] [line-height:1.6] [background:var(--panel2)] rounded-[9px] [padding:10px_12px]">Cổ tức tiền mặt nhận được sẽ <b>tự động tái đầu tư</b> mua thêm cổ phiếu ngay trong tháng đó.</div>
+                      </sc-if>
+                    </div>
+                  </div>
+                  <div class="rounded-[14px] [padding:16px_20px] [border:1px_solid_var(--activeb)] [background:var(--upg)]">
+                    <div class="text-[11px] font-bold [letter-spacing:0.8px] [color:var(--muted)] [margin-bottom:4px]">{{ dcaResultLb }}</div>
+                    <div class="text-[24px] font-extrabold [color:var(--green)]">{{ dcaValue }}</div>
+                    <div class="text-[12px] [color:var(--muted)] [margin-top:3px]">trong đó vốn gốc {{ dcaContrib }} · lãi {{ dcaProfit }} <b style="color:{{ dcaRoiColor }}">({{ dcaRoi }})</b></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-[14px]">
+                  <div class="grid [grid-template-columns:1fr_1fr_1fr_1fr] gap-[12px]">
+                    <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:13px_15px]"><div class="text-[11px] [color:var(--muted)]">Tổng vốn đã góp</div><div class="text-[16.5px] font-extrabold">{{ dcaContrib }}</div></div>
+                    <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:13px_15px]"><div class="text-[11px] [color:var(--muted)]">Cổ tức đã tái đầu tư</div><div class="text-[16.5px] font-extrabold [color:#d4a017]">{{ dcaDiv }}</div></div>
+                    <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:13px_15px]"><div class="text-[11px] [color:var(--muted)]">Số cổ phiếu tích luỹ</div><div class="text-[16.5px] font-extrabold">{{ dcaShares }}</div></div>
+                    <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[12px] [padding:13px_15px]"><div class="text-[11px] [color:var(--muted)]">Giá cổ phiếu cuối kỳ</div><div class="text-[16.5px] font-extrabold">{{ dcaPriceEnd }}</div></div>
+                  </div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                    <div class="flex justify-between items-center [flex-wrap:wrap] gap-[8px] [margin-bottom:4px]">
+                      <div class="text-[15px] font-bold">Tăng trưởng tài sản theo năm</div>
+                      <div class="flex gap-[14px] text-[11.5px] font-semibold [flex-wrap:wrap]">
+                        <div class="flex items-center gap-[6px]"><div class="w-[10px] h-[3px] rounded-[2px] [background:#4c6ef5]"></div>Vốn gốc đã góp</div>
+                        <div class="flex items-center gap-[6px]"><div class="w-[10px] h-[3px] rounded-[2px] [background:#3ddc97]"></div>Tích sản cổ phiếu</div>
+                        <div class="flex items-center gap-[6px]"><div class="w-[10px] h-[3px] rounded-[2px] [background:#8b93ad]"></div>Gửi tiết kiệm</div>
+                        <div class="flex items-center gap-[6px]"><div class="w-[10px] h-[3px] rounded-[2px] [background:#d4a017]"></div>Nắm giữ vàng</div>
+                      </div>
+                    </div>
+                    <div class="text-[11.5px] [color:var(--faint)] [margin-bottom:8px]">Cùng một dòng tiền góp — so sánh tích sản cổ phiếu với gửi tiết kiệm lãi kép và mua vàng nắm giữ.</div>
+                    <div id="ec-dca" style="width:100%;height:300px"></div>
+                    <div class="grid [grid-template-columns:1fr_1fr_1fr] gap-[12px] [margin-top:14px]">
+                      <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[10px] [padding:12px_14px]"><div class="text-[11px] [color:var(--muted)]">Tích sản cổ phiếu</div><div class="text-[17px] font-extrabold [color:#3ddc97]">{{ dcaValue }}</div><div class="text-[10.5px] [color:var(--faint)] [margin-top:2px]">chuẩn so sánh</div></div>
+                      <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[10px] [padding:12px_14px]"><div class="text-[11px] [color:var(--muted)]">Gửi tiết kiệm {{ dSavCardLb }}</div><div class="text-[17px] font-extrabold [color:#8b93ad]">{{ dcaSavEnd }}</div><div class="text-[10.5px] font-bold [margin-top:2px]" style="color:{{ dcaSavDC }}">{{ dcaSavDiff }} so với cổ phiếu</div></div>
+                      <div class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[10px] [padding:12px_14px]"><div class="text-[11px] [color:var(--muted)]">Nắm giữ vàng {{ dGoldCardLb }}</div><div class="text-[17px] font-extrabold [color:#d4a017]">{{ dcaGoldEnd }}</div><div class="text-[10.5px] font-bold [margin-top:2px]" style="color:{{ dcaGoldDC }}">{{ dcaGoldDiff }} so với cổ phiếu</div></div>
+                    </div>
+                  </div>
+                  <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                    <div class="text-[14px] font-bold [margin-bottom:12px]">Chi tiết theo mốc năm</div>
+                    <div class="grid [grid-template-columns:0.6fr_1fr_1fr_1fr_1fr] gap-[0] text-[11px] font-bold [color:var(--faint)] [letter-spacing:0.5px] [padding:0_12px_8px] [border-bottom:1px_solid_var(--border2)]">
+                      <div>NĂM</div><div class="text-right">VỐN GỐC</div><div class="text-right">CỔ TỨC TÁI ĐT</div><div class="text-right">GIÁ TRỊ DANH MỤC</div><div class="text-right">LÃI</div>
+                    </div>
+                    <sc-for list="{{ dcaRows }}" as="dr" hint-placeholder-count="5">
+                      <div class="grid [grid-template-columns:0.6fr_1fr_1fr_1fr_1fr] gap-[0] items-center text-[12.5px] [padding:10px_12px] [border-bottom:1px_solid_var(--hair)]">
+                        <div class="font-bold">{{ dr.y }}</div>
+                        <div class="text-right font-semibold [color:#4c6ef5]">{{ dr.c }}</div>
+                        <div class="text-right font-semibold [color:#d4a017]">{{ dr.dv }}</div>
+                        <div class="text-right font-semibold [color:#3ddc97]">{{ dr.v }}</div>
+                        <div class="text-right font-extrabold" style="color:{{ dr.pc }}">{{ dr.p }}</div>
+                      </div>
+                    </sc-for>
+                    <div class="text-[10.5px] [color:var(--faint)] [margin-top:12px] [line-height:1.6]">Mô phỏng theo tháng: mỗi tháng mua thêm bằng tiền góp + cổ tức nhận được tại thị giá lúc đó (trung bình giá DCA). Kết quả tham khảo, chưa tính thuế cổ tức 5% và phí giao dịch.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:20px]">
+                <div class="flex items-center [flex-wrap:wrap] gap-[14px] [margin-bottom:4px]">
+                  <div>
+                    <div class="text-[15px] font-bold">Nếu bạn đã tích sản trong quá khứ?</div>
+                    <div class="text-[11.5px] [color:var(--faint)]">Tổng hợp kết quả tích sản từng mã đến hôm nay — cùng vốn ban đầu {{ hInitLb }} + góp {{ hMonLb }}/tháng, cổ tức tái đầu tư</div>
+                  </div>
+                  <div class="flex items-center gap-[8px] [margin-left:auto] [flex-wrap:wrap]">
+                    <div class="relative flex items-center">
+                      <svg class="absolute left-[10px] [color:var(--faint)]" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                      <input class="w-[150px] [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:7px_10px_7px_30px] [color:var(--text)] [font-family:inherit] text-[13px] font-bold [text-transform:uppercase] [outline:none]" placeholder="Tìm mã (VD: FPT)" value="{{ hCode }}" onChange="{{ onHCode }}"></input>
+                    </div>
+                    <label class="flex items-center gap-[7px] text-[11.5px] [color:var(--muted)] font-semibold">Vốn đầu<input class="w-[70px] [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:7px_10px] [color:var(--text)] [font-family:inherit] text-[13px] [outline:none]" type="number" value="{{ hInit }}" onChange="{{ onHInit }}"></input></label>
+                    <label class="flex items-center gap-[7px] text-[11.5px] [color:var(--muted)] font-semibold">Góp/tháng<input class="w-[60px] [background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[8px] [padding:7px_10px] [color:var(--text)] [font-family:inherit] text-[13px] [outline:none]" type="number" value="{{ hMon }}" onChange="{{ onHMon }}"></input></label>
+                    <div class="flex gap-[6px]">
+                      <sc-for list="{{ hChips }}" as="hc" hint-placeholder-count="5">
+                        <div class="text-[11.5px] font-bold [padding:7px_13px] rounded-[999px] cursor-pointer whitespace-nowrap" onClick="{{ hc.click }}" style="background:{{ hc.bg }};color:{{ hc.color }};border:1px solid {{ hc.border }}">{{ hc.label }}</div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid [grid-template-columns:0.7fr_0.8fr_0.8fr_0.9fr_1fr_1fr_1fr_0.8fr] gap-[0] text-[11px] font-bold [color:var(--faint)] [letter-spacing:0.5px] [padding:10px_12px_8px] [border-bottom:1px_solid_var(--border2)]">
+                  <div>MÃ</div><div>LÊN SÀN</div><div class="text-right">GIÁ HIỆN TẠI</div><div class="text-right">TÍCH SẢN TỪ</div><div class="text-right">TỔNG VỐN GÓP</div><div class="text-right">GIÁ TRỊ HÔM NAY</div><div class="text-right">LÃI</div><div class="text-right">HIỆU SUẤT</div>
+                </div>
+                <sc-for list="{{ histRows }}" as="hr" hint-placeholder-count="8">
+                  <div class="grid [grid-template-columns:0.7fr_0.8fr_0.8fr_0.9fr_1fr_1fr_1fr_0.8fr] gap-[0] items-center text-[12.5px] [padding:10px_12px] [border-bottom:1px_solid_var(--hair)] cursor-pointer" onClick="{{ hr.sel }}" style="background:{{ hr.bg }}">
+                    <div class="flex items-center gap-[7px]"><div class="w-[26px] h-[26px] rounded-[7px] flex items-center justify-center text-[9.5px] font-extrabold [color:#fff]" style="background:{{ hr.lg }}">{{ hr.code }}</div><div class="font-extrabold">{{ hr.code }}</div></div>
+                    <div class="[color:var(--muted)]">{{ hr.listed }}</div>
+                    <div class="text-right font-semibold">{{ hr.price }}</div>
+                    <div class="text-right [color:var(--muted)]">{{ hr.from }}</div>
+                    <div class="text-right font-semibold [color:#4c6ef5]">{{ hr.contrib }}</div>
+                    <div class="text-right font-extrabold [color:#3ddc97]">{{ hr.value }}</div>
+                    <div class="text-right font-semibold" style="color:{{ hr.pc }}">{{ hr.profit }}</div>
+                    <div class="text-right"><span class="inline-block rounded-[999px] [padding:3px_10px] text-[11.5px] font-extrabold" style="color:{{ hr.pc }};background:{{ hr.pillBg }}">{{ hr.roi }}</span></div>
+                  </div>
+                </sc-for>
+                <div class="text-[10.5px] [color:var(--faint)] [margin-top:12px] [line-height:1.6]">Backtest dựa trên tăng trưởng giá bình quân năm (CAGR) và tỷ suất cổ tức tiền mặt lịch sử của từng mã — dữ liệu minh hoạ, cần nối dữ liệu giá thật khi triển khai. "Từ khi lên sàn" dùng năm niêm yết của mã; các mốc năm bị giới hạn bởi năm lên sàn. Hiệu suất = lãi / tổng vốn góp.</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isCalc }}" hint-placeholder-val="{{ true }}">
+            <div class="grid [grid-template-columns:1fr_1fr] gap-[20px] [align-items:start]">
+              <div class="[background:var(--panel)] [border:1px_solid_var(--border)] rounded-[14px] [padding:22px] flex flex-col gap-[16px]">
+                <div class="text-[15px] font-bold">Thông số đầu tư</div>
+                <label class="flex flex-col gap-[7px] text-[12.5px] [color:var(--muted)] font-semibold">Số tiền đầu tư (triệu đồng)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_14px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ calcP }}" onChange="{{ onCalcP }}"></input></label>
+                <label class="flex flex-col gap-[7px] text-[12.5px] [color:var(--muted)] font-semibold">Lãi suất (%/năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_14px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ calcR }}" onChange="{{ onCalcR }}"></input></label>
+                <label class="flex flex-col gap-[7px] text-[12.5px] [color:var(--muted)] font-semibold">Kỳ hạn (năm)<input class="[background:var(--panel2)] [border:1px_solid_var(--border2)] rounded-[9px] [padding:11px_14px] [color:var(--text)] [font-family:inherit] text-[14px] [outline:none]" type="number" value="{{ calcY }}" onChange="{{ onCalcY }}"></input></label>
+              </div>
+              <div class="[background:var(--upg)] [border:1px_solid_var(--activeb)] rounded-[14px] [padding:22px] flex flex-col gap-[16px]">
+                <div class="text-[15px] font-bold">Kết quả (lãi kép hàng năm)</div>
+                <div><div class="text-[12px] [color:var(--muted)] [margin-bottom:4px]">Tổng nhận được sau {{ calcYears }} năm</div><div class="text-[28px] font-extrabold [color:var(--green)]">{{ calcFV }}</div></div>
+                <div><div class="text-[12px] [color:var(--muted)] [margin-bottom:4px]">Tiền lãi</div><div class="text-[19px] font-extrabold">{{ calcInt }}</div></div>
+                <div class="text-[11.5px] [color:var(--faint)] [line-height:1.6]">Công thức lãi kép: FV = P × (1 + r)ⁿ. Kết quả mang tính tham khảo, chưa tính thuế và phí.</div>
+              </div>
+            </div>
+            </sc-if>
+          
+    </main>
+    <dc-import name="Footer" hint-size="100%,320px"></dc-import>
+  </div>
+  <dc-import name="ChatWidget" hint-size="1px,1px"></dc-import>
+  <dc-import name="LoginModal" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { calcP: 100, calcR: 8, calcY: 10,
+    tool: (new URLSearchParams(location.search).get('tool')) || 'calc',
+    bGia: 3000, bTT: 20, bLai: 9, bHan: 20, bBT: 12, bTG: 5,
+    rThue: 10, rTang: 6, rLdt: 9, rNam: 20,
+    dInit: 100, dMon: 1, dGia: 50, dTang: 10, dDiv: 4, dNam: 10, dSav: 5.5, dGold: 8, dGoldAuto: true, dFrom: 2016, dTo: 2026,
+    hInit: 100, hMon: 1, hYears: 0, hCode: '' };
+  componentDidMount() {
+    const w = () => { if (window.FV) FV.boot(this); else setTimeout(w, 60); }; w();
+    const ma = new URLSearchParams(location.search).get('ma');
+    if (ma) {
+      const rec = this._db().find(r => r[0] === ma.toUpperCase());
+      if (rec) this.setState({ dSel: rec[0], dGia: rec[2], dFrom: Math.max(rec[1], 2016) });
+    }
+  }
+  componentWillUnmount() { if (window.FV) FV.unboot(this); }
+  _bvrSim() {
+    const s = this.state, num = (v, d) => { const x = Number(v); return isFinite(x) && x > 0 ? x : d; };
+    const gia = num(s.bGia, 3000), ttPct = Math.min(95, num(s.bTT, 20)), lai = num(s.bLai, 9), han = num(s.bHan, 20),
+      bt = Number(s.bBT) || 0, tg = Number(s.bTG) || 0, thue = num(s.rThue, 10), tang = Number(s.rTang) || 0,
+      ldt = Number(s.rLdt) || 0, nam = Math.min(40, Math.round(num(s.rNam, 20)));
+    const down = gia * ttPct / 100, loan = gia - down, r = lai / 100 / 12, n = han * 12;
+    const pmt = r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : loan / n;
+    let bal = loan, buyOut = 0, rentOut = 0, port = down, contrib = 0;
+    const iM = Math.pow(1 + ldt / 100, 1 / 12);
+    const buyNet = [0], rentNet = [0];
+    for (let m = 1; m <= nam * 12; m++) {
+      const y = (m - 1) / 12;
+      if (m <= n) { const it = bal * r; bal = Math.max(0, bal - (pmt - it)); buyOut += pmt; }
+      buyOut += bt / 12 * Math.pow(1 + tg / 100, y);
+      const rentM = thue * Math.pow(1 + tang / 100, Math.floor(y));
+      rentOut += rentM;
+      port *= iM;
+      const extra = Math.max(0, (m <= n ? pmt : 0) + bt / 12 - rentM);
+      port += extra; contrib += extra;
+      if (m % 12 === 0) {
+        const homeVal = gia * Math.pow(1 + tg / 100, m / 12);
+        buyNet.push(down + buyOut - (homeVal - bal));
+        rentNet.push(rentOut - (port - down - contrib));
+      }
+    }
+    let be = -1;
+    for (let y = 1; y < buyNet.length; y++) if (buyNet[y] <= rentNet[y]) { be = y; break; }
+    const paidM = Math.min(nam * 12, n);
+    const totBT = buyOut - pmt * paidM;
+    const homeValEnd = gia * Math.pow(1 + tg / 100, nam);
+    return { gia, down, loan, pmt, han, n, thue, nam, buyNet, rentNet, be, totInt: pmt * n - loan,
+      totPmt: pmt * paidM, totBT, homeValEnd, balEnd: bal, equityEnd: homeValEnd - bal,
+      rentTotal: rentOut, portEnd: port, investProfit: port - down - contrib };
+  }
+  _accSim(init, mon, gia, tang, div, nam) {
+    const gM = Math.pow(1 + tang / 100, 1 / 12), dM = div / 100 / 12;
+    let shares = init * 1000 / gia, contrib = init, divTot = 0, price = gia;
+    const cArr = [init], vArr = [init], dArr = [0];
+    for (let m = 1; m <= nam * 12; m++) {
+      price = gia * Math.pow(gM, m);
+      const cash = shares * price * dM / 1000;      // cổ tức tháng (triệu)
+      divTot += cash;
+      shares += (mon + cash) * 1000 / price;        // góp + cổ tức mua thêm
+      contrib += mon;
+      if (m % 12 === 0) { cArr.push(contrib); vArr.push(shares * price / 1000); dArr.push(divTot); }
+    }
+    const value = shares * price / 1000;
+    return { nam, contrib, divTot, shares, priceEnd: price, value, profit: value - contrib, cArr, vArr, dArr };
+  }
+  _histTables() {
+    // Lãi suất tiết kiệm 12T và biến động giá vàng SJC theo từng năm (%/năm) — dữ liệu minh hoạ theo lịch sử
+    return {
+      sav: { 2006: 8.4, 2007: 8.6, 2008: 14.0, 2009: 8.5, 2010: 11.5, 2011: 14.0, 2012: 11.0, 2013: 7.5, 2014: 6.5, 2015: 6.0, 2016: 6.5, 2017: 6.8, 2018: 7.0, 2019: 7.0, 2020: 5.8, 2021: 5.5, 2022: 7.4, 2023: 5.0, 2024: 4.7, 2025: 4.8, 2026: 5.5 },
+      gold: { 2006: 27, 2007: 27, 2008: 6, 2009: 64, 2010: 30, 2011: 24, 2012: 0.4, 2013: -25, 2014: -1.7, 2015: -4, 2016: 11, 2017: 5, 2018: 3, 2019: 16, 2020: 30, 2021: -0.4, 2022: 14, 2023: 11, 2024: 44, 2025: 38, 2026: 15 },
+      dev: { 2006: 40, 2007: 8, 2008: -58, 2009: 38, 2010: -14, 2011: -30, 2012: 6, 2013: 10, 2014: -4, 2015: -2, 2016: 4, 2017: 28, 2018: -22, 2019: -6, 2020: 4, 2021: 24, 2022: -40, 2023: 2, 2024: 4, 2025: 8, 2026: 2 }
+    };
+  }
+  _hash(code) { let h = 0; for (const c of (code || 'XX')) h = (h * 31 + c.charCodeAt(0)) % 97; return h; }
+  _stockRet(code, y, cagr) { return cagr + (this._histTables().dev[y] || 0) + (((this._hash(code) + y * 7) % 11) - 5); }
+  _divYield(code, y, base) { return base * (0.6 + ((this._hash(code) + y) % 5) * 0.2); }
+  _accSimHist(init, mon, code, cagr, divBase, priceNow, fromY, toY) {
+    // Giá neo tại 2026 = giá hiện tại, suy ngược về quá khứ theo biến động từng năm
+    const price = { 2026: priceNow };
+    for (let y = 2026; y > fromY; y--) price[y - 1] = price[y] / (1 + this._stockRet(code, y, cagr) / 100);
+    let shares = init * 1000 / price[fromY], contrib = init, divTot = 0, p = price[fromY];
+    const cArr = [init], vArr = [init], dArr = [0], years = [fromY];
+    for (let y = fromY + 1; y <= toY; y++) {
+      const gM = Math.pow(price[y] / price[y - 1], 1 / 12), dyM = this._divYield(code, y, divBase) / 100 / 12;
+      for (let m = 1; m <= 12; m++) {
+        p = price[y - 1] * Math.pow(gM, m);
+        const cash = shares * p * dyM / 1000;
+        divTot += cash; shares += (mon + cash) * 1000 / p; contrib += mon;
+      }
+      years.push(y); cArr.push(contrib); vArr.push(shares * p / 1000); dArr.push(divTot);
+    }
+    const value = shares * p / 1000;
+    return { fromY, toY, nam: toY - fromY, years, contrib, divTot, shares, priceEnd: p, value, profit: value - contrib, cArr, vArr, dArr };
+  }
+  _rateSim(init, mon, table, fromY, toY) {
+    let val = init, sum = 0; const arr = [init];
+    for (let y = fromY + 1; y <= toY; y++) {
+      const r = table[y] != null ? table[y] : 6; sum += r;
+      const rM = Math.pow(1 + r / 100, 1 / 12);
+      for (let m = 0; m < 12; m++) val = val * rM + mon;
+      arr.push(val);
+    }
+    return { arr, avg: toY > fromY ? sum / (toY - fromY) : 0 };
+  }
+  _db() {
+    // [mã, năm lên sàn, giá hiện tại (nghìn), CAGR giá %/năm, cổ tức tiền mặt %/năm, màu logo] — dữ liệu minh hoạ
+    return [
+      ['FPT', 2006, 132.5, 18, 2.0, '#1f6fd4'], ['VNM', 2006, 65.4, 12, 5.0, '#3aa9e0'],
+      ['HPG', 2007, 28.9, 15, 1.0, '#2565c7'], ['VCB', 2009, 92.1, 16, 1.0, '#0e9f6e'],
+      ['MWG', 2014, 61.3, 20, 1.5, '#e8b931'], ['MBB', 2011, 24.6, 14, 3.0, '#3450a3'],
+      ['SSI', 2006, 36.8, 11, 3.0, '#d4a017'], ['GAS', 2012, 78.2, 9, 6.0, '#1e9edb'],
+      ['REE', 2000, 68.5, 12, 4.0, '#c0392b'], ['VIC', 2007, 44.2, 13, 0.0, '#b03052']
+    ];
+  }
+  _selRec() {
+    const db = this._db();
+    return db.find(r => r[0] === this.state.dSel) || null;
+  }
+  _dcaSim() {
+    const s = this.state, num = (v, d) => { const x = Number(v); return isFinite(x) && x > 0 ? x : d; };
+    const rec = this._selRec();
+    if (!rec) return this._accSim(Number(s.dInit) || 0, Number(s.dMon) || 0, num(s.dGia, 50),
+      Number(s.dTang) || 0, Number(s.dDiv) || 0, Math.min(40, Math.round(num(s.dNam, 10))));
+    const listed = Math.max(rec[1], 2006);
+    let toY = Math.round(num(s.dTo, 2026)); toY = Math.min(2026, Math.max(listed + 1, toY));
+    let fromY = Math.round(num(s.dFrom, 2016)); fromY = Math.min(Math.max(fromY, listed), toY - 1);
+    return this._accSimHist(Number(s.dInit) || 0, Number(s.dMon) || 0, rec[0], rec[3], rec[4], num(s.dGia, rec[2]), fromY, toY);
+  }
+  _sync() {
+    if (this.state.tool === 'dca' && this._dca) {
+      const d = this._dca, P = FV.pal();
+      FV.ecFor(this, 'ec-dca', () => ({
+        textStyle: { fontFamily: "'Be Vietnam Pro',sans-serif" },
+        tooltip: Object.assign(FV.tip(P), { trigger: 'axis', valueFormatter: v => v >= 1000 ? FV.fmt(v / 1000, 2) + ' tỷ' : FV.fmt(v, 0) + ' tr' }),
+        grid: { left: 10, right: 16, top: 14, bottom: 24 },
+        xAxis: { type: 'category', data: d.years ? d.years.map(String) : d.cArr.map((_, i) => 'Năm ' + i), axisTick: { show: false }, axisLine: { lineStyle: { color: P.grid } }, axisLabel: { color: P.faint, fontSize: 10, interval: d.nam > 12 ? 1 : (d.years ? 0 : Math.ceil(d.nam / 10)) } },
+        yAxis: { type: 'value', splitLine: { lineStyle: { color: P.grid } }, axisLabel: { color: P.faint, fontSize: 10, formatter: v => v >= 1000 ? FV.fmt(v / 1000, 1) + ' tỷ' : v + ' tr' } },
+        series: [
+          { name: 'Vốn gốc', type: 'line', data: d.cArr.map(v => +v.toFixed(1)), showSymbol: false, color: '#4c6ef5', lineStyle: { width: 2.2 } },
+          { name: 'Tích sản cổ phiếu', type: 'line', data: d.vArr.map(v => +v.toFixed(1)), showSymbol: false, color: '#3ddc97', lineStyle: { width: 2.6 }, areaStyle: { opacity: 0.10 } },
+          { name: 'Gửi tiết kiệm', type: 'line', data: (d.sArr || []).map(v => +v.toFixed(1)), showSymbol: false, color: '#8b93ad', lineStyle: { width: 2, type: 'dashed' } },
+          { name: 'Nắm giữ vàng', type: 'line', data: (d.gArr || []).map(v => +v.toFixed(1)), showSymbol: false, color: '#d4a017', lineStyle: { width: 2, type: 'dashed' } }
+        ]
+      }));
+      return;
+    }
+    if (this.state.tool !== 'bvr' || !this._bvr) return;
+    const d = this._bvr, P = FV.pal();
+    FV.ecFor(this, 'ec-bvr', () => ({
+      textStyle: { fontFamily: "'Be Vietnam Pro',sans-serif" },
+      tooltip: Object.assign(FV.tip(P), { trigger: 'axis', valueFormatter: v => (v >= 1000 || v <= -1000) ? FV.fmt(v / 1000, 2) + ' tỷ' : FV.fmt(v, 0) + ' tr' }),
+      grid: { left: 10, right: 16, top: 14, bottom: 24 },
+      xAxis: { type: 'category', data: d.buyNet.map((_, i) => 'Năm ' + i), axisTick: { show: false }, axisLine: { lineStyle: { color: P.grid } }, axisLabel: { color: P.faint, fontSize: 10, interval: Math.ceil(d.nam / 10) } },
+      yAxis: { type: 'value', splitLine: { lineStyle: { color: P.grid } }, axisLabel: { color: P.faint, fontSize: 10, formatter: v => FV.fmt(v / 1000, 1) + ' tỷ' } },
+      series: [
+        { name: 'Mua nhà', type: 'line', data: d.buyNet.map(v => +v.toFixed(1)), showSymbol: false, color: '#4c6ef5', lineStyle: { width: 2.4 }, areaStyle: { opacity: 0.07 },
+          markPoint: d.be > 0 ? { data: [{ coord: [d.be, +d.buyNet[d.be].toFixed(1)], value: 'Hoà vốn' }], symbol: 'pin', symbolSize: 54, itemStyle: { color: '#f2c14e' }, label: { fontSize: 9.5, fontWeight: 700, color: '#1a2440' } } : undefined },
+        { name: 'Thuê + đầu tư', type: 'line', data: d.rentNet.map(v => +v.toFixed(1)), showSymbol: false, color: '#12b76a', lineStyle: { width: 2.4 }, areaStyle: { opacity: 0.07 } }
+      ]
+    }));
+  }
+  renderVals() {
+    if (!window.FV) return {};
+    const snap = FV.snap(this);
+    const cP = Number(this.state.calcP) || 0, cR = Number(this.state.calcR) || 0, cY = Number(this.state.calcY) || 0;
+    const cFV = cP * Math.pow(1 + cR / 100, cY);
+    const fmtM = v => Math.abs(v) >= 1000 ? FV.fmt(v / 1000, 2) + ' tỷ đồng' : FV.fmt(v, 0) + ' triệu đồng';
+    return Object.assign({
+      snap, nowStr: FV.nowStr(snap.time),
+      pageTitle: { calc: 'Tính lãi suất', bvr: 'Mua nhà vs Thuê nhà', dca: 'Tích sản cổ phiếu' }[this.state.tool] || 'Tính lãi suất',
+      calcP: this.state.calcP, calcR: this.state.calcR, calcY: this.state.calcY, calcYears: String(cY),
+      onCalcP: e => this.setState({ calcP: e.target.value }),
+      onCalcR: e => this.setState({ calcR: e.target.value }),
+      onCalcY: e => this.setState({ calcY: e.target.value }),
+      calcFV: fmtM(cFV), calcInt: fmtM(cFV - cP)
+    }, this._bvrVals(fmtM), this._dcaVals(fmtM), this._histVals(fmtM));
+  }
+  _histVals(fmtM) {
+    const DB = this._db();
+    const NOW = 2026, hY = this.state.hYears || 0, selCode = (this.state.dSel || 'FPT');
+    const init = Number(this.state.hInit) || 0, mon = Number(this.state.hMon) || 0;
+    const on = k => e => this.setState({ [k]: e.target.value });
+    const rows = DB.map(([code, listed, price, cagr, div, lg]) => {
+      const maxY = NOW - listed, nam = hY === 0 ? maxY : Math.min(hY, maxY);
+      const p0 = price / Math.pow(1 + cagr / 100, nam);
+      const r = this._accSim(init, mon, p0, cagr, div, nam);
+      const roi = r.contrib > 0 ? r.profit / r.contrib * 100 : 0;
+      return { code, listed: String(listed), price: FV.fmt(price, 1), from: 'Năm ' + (NOW - nam) + ' (' + nam + 'n)',
+        contrib: fmtM(r.contrib), value: fmtM(r.value), profit: (r.profit >= 0 ? '+' : '') + fmtM(r.profit),
+        roi: (roi >= 0 ? '+' : '') + FV.fmt(roi, 0) + '%', _roi: roi, lg,
+        sel: () => { location.href = 'Tinh%20Lai%20Suat.dc.html?tool=dca&ma=' + code; },
+        pc: r.profit >= 0 ? 'var(--green)' : 'var(--red)',
+        pillBg: r.profit >= 0 ? 'rgba(61,220,151,0.12)' : 'rgba(224,69,90,0.12)',
+        bg: code === selCode ? 'rgba(76,110,245,0.08)' : 'transparent' };
+    }).sort((a, b) => b._roi - a._roi);
+    const q = (this.state.hCode || '').trim().toUpperCase();
+    const shown = q ? rows.filter(r => r.code.indexOf(q) === 0) : rows;
+    return {
+      hCode: this.state.hCode, onHCode: e => this.setState({ hCode: e.target.value }),
+      hInit: this.state.hInit, hMon: this.state.hMon, onHInit: on('hInit'), onHMon: on('hMon'),
+      hInitLb: FV.fmt(init, 0) + ' tr', hMonLb: FV.fmt(mon, 1) + ' tr',
+      hChips: [['Từ khi lên sàn', 0], ['3 năm', 3], ['5 năm', 5], ['10 năm', 10], ['15 năm', 15]].map(([lb, v]) => ({
+        label: lb, click: () => this.setState({ hYears: v }),
+        bg: hY === v ? 'var(--active)' : 'var(--panel2)', color: hY === v ? 'var(--text)' : 'var(--muted)',
+        border: hY === v ? 'var(--activeb)' : 'var(--border2)' })),
+      histRows: shown
+    };
+  }
+  _dcaVals(fmtM) {
+    const d = this._dca = this._dcaSim();
+    const inp = k => this.state[k], on = k => e => this.setState({ [k]: e.target.value });
+    const roi = d.contrib > 0 ? d.profit / d.contrib * 100 : 0;
+    const rec = this._selRec(), hasMa = !!rec;
+    const init = Number(this.state.dInit) || 0, mon = Number(this.state.dMon) || 0;
+    const dSign = v => (v >= 0 ? '+' : '') + fmtM(v);
+    let mode;
+    if (hasMa) {
+      const T = this._histTables();
+      const sSim = this._rateSim(init, mon, T.sav, d.fromY, d.toY), gSim = this._rateSim(init, mon, T.gold, d.fromY, d.toY);
+      d.sArr = sSim.arr; d.gArr = gSim.arr;
+      const savEnd = sSim.arr[sSim.arr.length - 1], goldEnd = gSim.arr[gSim.arr.length - 1];
+      const listed = Math.max(rec[1], 2006), fromOpts = [], toOpts = [];
+      for (let y = listed; y <= 2025; y++) fromOpts.push(y);
+      for (let y = d.fromY + 1; y <= 2026; y++) toOpts.push(y);
+      const step = Math.max(1, Math.ceil(d.nam / 10));
+      mode = {
+        dFrom: d.fromY, dTo: d.toY, fromOpts, toOpts,
+        onDFrom: e => this.setState({ dFrom: Number(e.target.value) }),
+        onDTo: e => this.setState({ dTo: Number(e.target.value) }),
+        dcaResultLb: 'KẾT QUẢ ' + d.fromY + ' → ' + d.toY + ' (' + d.nam + ' NĂM)',
+        dcaTitleCode: rec[0],
+        dSavCardLb: '· lịch sử (TB ' + FV.fmt(sSim.avg, 1) + '%/năm)',
+        dGoldCardLb: '· lịch sử (TB ' + FV.fmt(gSim.avg, 1) + '%/năm)',
+        dcaSavEnd: fmtM(savEnd), dcaGoldEnd: fmtM(goldEnd),
+        dcaSavDiff: dSign(savEnd - d.value), dcaSavDC: savEnd - d.value >= 0 ? 'var(--green)' : 'var(--red)',
+        dcaGoldDiff: dSign(goldEnd - d.value), dcaGoldDC: goldEnd - d.value >= 0 ? 'var(--green)' : 'var(--red)',
+        dcaRows: d.years.map((yr, i) => ({ yr, i })).filter(x => x.i > 0 && (x.i % step === 0 || x.i === d.nam)).map(x => {
+          const p = d.vArr[x.i] - d.cArr[x.i];
+          return { y: 'Năm ' + x.yr, c: fmtM(d.cArr[x.i]), dv: fmtM(d.dArr[x.i]), v: fmtM(d.vArr[x.i]),
+            p: (p >= 0 ? '+' : '') + fmtM(p), pc: p >= 0 ? 'var(--green)' : 'var(--red)' };
+        })
+      };
+    } else {
+      const sav = Number(this.state.dSav) || 0;
+      const goldHist = [[10, 244.8], [5, 152.5], [3, 68.2], [1, 15.4]];
+      const gh = goldHist.find(([y]) => y <= d.nam) || goldHist[goldHist.length - 1];
+      const goldCagr = (Math.pow(1 + gh[1] / 100, 1 / gh[0]) - 1) * 100;
+      const auto = this.state.dGoldAuto !== false;
+      const gold = auto ? +goldCagr.toFixed(1) : (Number(this.state.dGold) || 0);
+      const sSim = this._accSim(init, mon, 100, sav, 0, d.nam), gSim = this._accSim(init, mon, 100, gold, 0, d.nam);
+      d.sArr = sSim.vArr; d.gArr = gSim.vArr;
+      mode = {
+        dTang: inp('dTang'), dDiv: inp('dDiv'), dNam: inp('dNam'),
+        onDTang: on('dTang'), onDDiv: on('dDiv'), onDNam: on('dNam'),
+        dSav: inp('dSav'), dGold: auto ? String(gold) : inp('dGold'), onDSav: on('dSav'), onDGold: on('dGold'),
+        toggleGoldAuto: () => this.setState({ dGoldAuto: !auto, dGold: gold }),
+        goldAutoOn: auto, goldInpOp: auto ? '0.6' : '1',
+        goldAutoLb: auto ? '● REALTIME' : 'TỰ NHẬP',
+        goldAutoC: auto ? '#3ddc97' : 'var(--muted)',
+        goldAutoBg: auto ? 'rgba(61,220,151,0.12)' : 'var(--panel2)',
+        goldAutoBr: auto ? 'rgba(61,220,151,0.35)' : 'var(--border2)',
+        goldAutoNote: auto
+          ? 'Theo hiệu suất vàng SJC ' + gh[0] + ' năm gần nhất (+' + FV.fmt(gh[1], 1) + '%) ≈ ' + FV.fmt(goldCagr, 1) + '%/năm — đồng bộ trang Giá Vàng. Bấm nút để tự nhập.'
+          : 'Đang tự nhập. Bấm REALTIME để dùng dữ liệu vàng SJC thực tế.',
+        dcaResultLb: 'KẾT QUẢ SAU ' + d.nam + ' NĂM',
+        dcaTitleCode: '',
+        dSavCardLb: sav + '%/năm', dGoldCardLb: gold + '%/năm',
+        dcaSavEnd: fmtM(sSim.value), dcaGoldEnd: fmtM(gSim.value),
+        dcaSavDiff: dSign(sSim.value - d.value), dcaSavDC: sSim.value - d.value >= 0 ? 'var(--green)' : 'var(--red)',
+        dcaGoldDiff: dSign(gSim.value - d.value), dcaGoldDC: gSim.value - d.value >= 0 ? 'var(--green)' : 'var(--red)',
+        dcaRows: [1, 3, 5, 7, 10, 15, 20, 25, 30].filter(y => y <= d.nam).map(y => {
+          const p = d.vArr[y] - d.cArr[y];
+          return { y: 'Năm ' + y, c: fmtM(d.cArr[y]), dv: fmtM(d.dArr[y]), v: fmtM(d.vArr[y]),
+            p: (p >= 0 ? '+' : '') + fmtM(p), pc: p >= 0 ? 'var(--green)' : 'var(--red)' };
+        })
+      };
+    }
+    return Object.assign({
+      isDca: (this.state.tool || 'calc') === 'dca',
+      hasMa, noMa: !hasMa, selCode: rec ? rec[0] : '', selPrice: rec ? FV.fmt(rec[2], 1) : '', selLg: rec ? rec[5] : '#4c6ef5',
+      dInit: inp('dInit'), dMon: inp('dMon'), dGia: inp('dGia'),
+      onDInit: on('dInit'), onDMon: on('dMon'), onDGia: on('dGia'),
+      dcaNam: String(d.nam), dcaValue: fmtM(d.value), dcaContrib: fmtM(d.contrib), dcaProfit: fmtM(d.profit),
+      dcaRoi: (roi >= 0 ? '+' : '') + FV.fmt(roi, 0) + '%', dcaRoiColor: roi >= 0 ? 'var(--green)' : 'var(--red)',
+      dcaDiv: fmtM(d.divTot), dcaShares: FV.fmt(d.shares, 0) + ' cp', dcaPriceEnd: FV.fmt(d.priceEnd, 1) + ' nghìn'
+    }, mode);
+  }
+  _bvrVals(fmtM) {
+    const tool = this.state.tool || 'calc';
+    const d = this._bvr = this._bvrSim();
+    FV.sched(this);
+    const inp = k => this.state[k], on = k => e => this.setState({ [k]: e.target.value });
+    const diff = d.pmt + (Number(this.state.bBT) || 0) / 12 - d.thue;
+    const winBuy = d.be > 0 && d.be <= d.nam;
+    return {
+      toolTabs: [['Lãi kép', 'calc'], ['Mua nhà vs Thuê nhà', 'bvr'], ['Tích sản cổ phiếu', 'dca']].map(([lb, vv]) => ({ label: lb, click: () => { if (tool !== vv) location.href = 'Tinh%20Lai%20Suat.dc.html' + (vv === 'calc' ? '' : '?tool=' + vv); }, bg: tool === vv ? 'var(--active)' : 'var(--panel)', color: tool === vv ? 'var(--text)' : 'var(--muted)', border: tool === vv ? 'var(--activeb)' : 'var(--border)' })),
+      isCalc: tool === 'calc', isBvr: tool === 'bvr',
+      bGia: inp('bGia'), bTT: inp('bTT'), bLai: inp('bLai'), bHan: inp('bHan'), bBT: inp('bBT'), bTG: inp('bTG'),
+      rThue: inp('rThue'), rTang: inp('rTang'), rLdt: inp('rLdt'), rNam: inp('rNam'),
+      onBGia: on('bGia'), onBTT: on('bTT'), onBLai: on('bLai'), onBHan: on('bHan'), onBBT: on('bBT'), onBTG: on('bTG'),
+      onRThue: on('rThue'), onRTang: on('rTang'), onRLdt: on('rLdt'), onRNam: on('rNam'),
+      sumTT: fmtM(d.down), sumVay: fmtM(d.loan), sumPmt: FV.fmt(d.pmt, 1) + ' tr', sumLai: fmtM(d.totInt),
+      cfNote: diff > 0
+        ? 'Áp lực dòng tiền: trả góp + bảo trì cao hơn tiền thuê khoảng ' + FV.fmt(diff, 1) + ' triệu/tháng.'
+        : 'Dòng tiền thoải mái: trả góp + bảo trì thấp hơn hoặc tương đương tiền thuê hiện tại.',
+      cfColor: diff > 0 ? 'var(--red)' : 'var(--green)',
+      cfBg: diff > 0 ? 'rgba(224,69,90,0.10)' : 'rgba(61,220,151,0.10)',
+      verdict: winBuy ? 'MUA NHÀ lợi hơn từ năm thứ ' + d.be : 'THUÊ + ĐẦU TƯ lợi hơn trong ' + d.nam + ' năm phân tích',
+      verdictColor: winBuy ? '#4c6ef5' : '#12b76a',
+      verdictSub: winBuy
+        ? 'Nếu bạn dự định ở lâu hơn ' + d.be + ' năm, mua nhà là lựa chọn tài chính tốt hơn. Ở ngắn hơn — cân nhắc thuê.'
+        : 'Trong khung thời gian này, đem trả trước + phần chênh lệch đi đầu tư sinh lời tốt hơn sở hữu nhà. Kéo dài thời gian phân tích hoặc giảm lãi vay để xem điểm hoà vốn.',
+      bvrNam: String(d.nam),
+      buyNetEnd: fmtM(d.buyNet[d.buyNet.length - 1]),
+      rentNetEnd: fmtM(d.rentNet[d.rentNet.length - 1]),
+      beText: winBuy ? 'Năm thứ ' + d.be : 'Ngoài ' + d.nam + ' năm',
+      bvrPresets: [
+        ['Starter', { bGia: 2000, bTT: 15, bLai: 9, bHan: 20, bBT: 8, bTG: 5, rThue: 7, rTang: 6, rLdt: 9, rNam: 20 }],
+        ['Cân bằng', { bGia: 3000, bTT: 20, bLai: 9, bHan: 20, bBT: 12, bTG: 5, rThue: 10, rTang: 6, rLdt: 9, rNam: 20 }],
+        ['Tăng trưởng', { bGia: 5000, bTT: 30, bLai: 8.5, bHan: 25, bBT: 20, bTG: 6, rThue: 15, rTang: 6, rLdt: 11, rNam: 25 }]
+      ].map(([lb, cfg]) => {
+        const active = this.state.bvrPreset === lb;
+        return { label: lb, click: () => this.setState(Object.assign({ bvrPreset: lb }, cfg)), bg: active ? 'var(--active)' : 'var(--panel2)', color: active ? 'var(--text)' : 'var(--muted)', border: active ? 'var(--activeb)' : 'var(--border2)' };
+      }),
+      buyRows: [
+        ['Trả trước ban đầu', d.down, 'var(--text)'],
+        ['Tổng tiền trả góp đã đóng', d.totPmt, 'var(--text)'],
+        ['Tổng bảo trì + phí', d.totBT, 'var(--text)'],
+        ['Giá trị nhà cuối kỳ (tăng giá)', d.homeValEnd, 'var(--green)'],
+        ['Dư nợ còn lại', d.balEnd, 'var(--red)'],
+        ['Vốn tích luỹ trong nhà (equity)', d.equityEnd, 'var(--green)'],
+        ['→ Chi phí ròng MUA', d.buyNet[d.buyNet.length - 1], '#4c6ef5']
+      ].map(([k, v, c]) => ({ k, v: fmtM(v), c })),
+      rentRows: [
+        ['Tổng tiền thuê đã trả', d.rentTotal, 'var(--red)'],
+        ['Vốn đem đầu tư ban đầu (= trả trước)', d.down, 'var(--text)'],
+        ['Giá trị danh mục đầu tư cuối kỳ', d.portEnd, 'var(--green)'],
+        ['Lãi sinh ra từ đầu tư', d.investProfit, 'var(--green)'],
+        ['→ Chi phí ròng THUÊ', d.rentNet[d.rentNet.length - 1], '#12b76a']
+      ].map(([k, v, c]) => ({ k, v: fmtM(v), c })),
+      yearRows: [1, 3, 5, 7, 10, 15, 20, 25, 30].filter(y => y <= d.nam).map(y => {
+        const b = d.buyNet[y], r = d.rentNet[y], buyWin = b <= r;
+        return { y: 'Năm ' + y, b: fmtM(b), r: fmtM(r), d: fmtM(Math.abs(b - r)),
+          w: buyWin ? 'MUA' : 'THUÊ', wc: buyWin ? '#4c6ef5' : '#12b76a',
+          bg: d.be > 0 && y >= d.be ? 'rgba(76,110,245,0.05)' : 'transparent' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
