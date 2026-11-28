@@ -13,7 +13,7 @@ This root repo (`dtkcapitals-agent-room`) is the **workspace** that ties the pro
 - the **AI agent team** (`.claude/agents/`, `.claude/commands/opsx/`, `.claude/skills/`)
 - **OpenSpec** change proposals (`openspec/changes/`) and **Beads** task tracking (`.beads/`)
 - the **Agent Room** web app (`agent-room/`) for watching the agent team work
-- setup scripts (`setup-dtkcapitals.sh`, `setup-agents*.sh`)
+- setup scripts (`setup-dtkcapitals.sh`, `setup-agents*.sh`, Windows: `setup-agents.cmd` / `setup-agents-windows.ps1`, `agent-room/start.cmd`)
 
 Each product repo has its own detailed `CLAUDE.md` — read it before changing code there:
 - `tdk-capital-be/CLAUDE.md` — Django apps, models, endpoints, conventions

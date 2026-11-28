@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import shutil
 
 from app.config import settings
 
@@ -15,7 +16,7 @@ class BeadsClient:
         """Run a bd command in the specs directory and return stdout as a string."""
         try:
             proc = await asyncio.create_subprocess_exec(
-                "bd",
+                shutil.which("bd") or "bd",  # resolves bd.cmd on Windows
                 *args,
                 cwd=self._specs_dir,
                 stdout=asyncio.subprocess.PIPE,

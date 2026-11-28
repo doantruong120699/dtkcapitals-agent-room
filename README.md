@@ -18,7 +18,7 @@ dtkcapitals/
 ├── .claude/                 # Agents, /opsx commands, skills
 ├── .beads/                  # Beads task tracker data
 ├── setup-dtkcapitals.sh     # Clone + run the whole stack locally
-└── setup-agents*.sh         # Install agent tooling (Node, Claude CLI, bd, …)
+└── setup-agents*            # Install agent tooling (Node, Dolt, bd, gh) — .sh mac/linux, .cmd/.ps1 Windows
 ```
 
 ## Stack
@@ -36,7 +36,7 @@ Prerequisites: Docker, Git with SSH access to the GitHub repos, Node.js (for run
 
 ```bash
 # 1. (optional) install agent tooling
-./setup-agents.sh
+./setup-agents.sh            # macOS / Linux  (Windows: setup-agents.cmd)
 
 # 2. Clone repos, start PostgreSQL + Redis, backend + worker, frontend
 ./setup-dtkcapitals.sh
@@ -82,7 +82,7 @@ Tasks are tracked with [Beads](https://github.com/steveyegge/beads) (`bd ready`,
 ### Agent Room
 
 ```bash
-cd agent-room && ./start.sh   # backend http://localhost:5177, frontend http://localhost:5173
+cd agent-room && ./start.sh   # Windows: agent-room\start.cmd — backend http://localhost:5177, frontend http://localhost:5173
 ```
 
 ## More documentation

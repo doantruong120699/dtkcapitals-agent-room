@@ -1,6 +1,6 @@
 import asyncio
 import os
-import signal
+import shutil
 from dataclasses import dataclass, field
 from typing import AsyncIterator
 
@@ -23,7 +23,7 @@ class ProcessHandle:
             line = await self.process.stdout.readline()
             if not line:
                 break
-            yield line.decode().rstrip("\n")
+            yield line.decode().rstrip("\r\n")
 
     def is_alive(self) -> bool:
         return self.process.returncode is None
@@ -34,8 +34,11 @@ class ProcessPool:
         self._handles: list[ProcessHandle] = []
 
     async def spawn(self, cmd: list[str], env: dict | None = None, cwd: str | None = None) -> ProcessHandle:
+        # Resolve the executable so npm shims (claude.cmd, bd.cmd) work on Windows.
+        resolved = shutil.which(cmd[0]) or cmd[0]
         process = await asyncio.create_subprocess_exec(
-            *cmd,
+            resolved,
+            *cmd[1:],
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
@@ -49,7 +52,7 @@ class ProcessPool:
     async def terminate(self, handle: ProcessHandle) -> None:
         if handle.is_alive():
             try:
-                handle.process.send_signal(signal.SIGTERM)
+                handle.process.terminate()  # SIGTERM on POSIX, TerminateProcess on Windows
             except ProcessLookupError:
                 pass
             try:
@@ -57,7 +60,7 @@ class ProcessPool:
             except asyncio.TimeoutError:
                 if handle.is_alive():
                     try:
-                        handle.process.send_signal(signal.SIGKILL)
+                        handle.process.kill()
                     except ProcessLookupError:
                         pass
                     await handle.process.wait()
