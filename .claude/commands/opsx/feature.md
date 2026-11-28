@@ -7,18 +7,18 @@ tags: [workflow, orchestrator, multi-agent, pipeline]
 
 Run the full feature pipeline with specialized subagents. Loops until TESTER passes everything.
 
-All branches are created from `dev` and PRs target `dev`.
+All branches are created from `master` and PRs target `master`.
 
 **Input**: A feature description or request from the user.
 
-**IMPORTANT**: Every agent MUST `git checkout dev && git pull origin dev` before starting any work.
+**IMPORTANT**: Every agent MUST `git checkout master && git pull origin master` before starting any work.
 
 **Pipeline**
 
 ```
 User Request
      ↓
-  git pull origin dev (ALWAYS FIRST)
+  git pull origin master (ALWAYS FIRST)
      ↓
   @ba-lead (ask questions, dispatch @ba-be + @ba-fe, write specs)
      ↓
@@ -26,7 +26,7 @@ User Request
      ↓
   @dev-lead (create Beads tasks + deps, dispatch devs)
      ↓
-  @dev-be / @dev-fe x N (implement, branch from dev)  ←───┐
+  @dev-be / @dev-fe x N (implement, branch from master)  ←───┐
      ↓                                                    │
   @ui-ux-designer [Phase B] (review implemented UI)       │
      ↓                                                    │
@@ -42,7 +42,7 @@ User Request
      ↓
   Update docs/ + CLAUDE.md + agent definitions
      ↓
-  @devops (create PR targeting dev)
+  @devops (create PR targeting master)
      ↓
   Report to User
 ```
@@ -90,7 +90,7 @@ Delegate to the `ui-ux-designer` subagent in **Phase A** mode.
 
 Pass the change name and spec location. It will:
 - Read the BA specs (`proposal.md`, `design.md`, `tasks.md`)
-- Analyze existing frontend patterns in `moso-re-fe/src/`
+- Analyze existing frontend patterns in `tdk-capital-fe/src/`
 - Run ui-ux-pro-max design system analysis
 - Add detailed `## UI/UX Specifications` section to `design.md`:
   - Component layout specs (spacing, sizing, alignment)
@@ -148,8 +148,8 @@ bd ready
 3. **Launch ALL ready agents simultaneously** in a single message with multiple Agent tool calls. Each agent gets `isolation: "worktree"` for safe parallel execution.
 
 4. Each DEV agent will:
-   - Pull latest from `dev`
-   - Create branch with agent name: `git checkout -b agent/dev-be/<id>-<desc> dev` or `agent/dev-fe/<id>-<desc> dev`
+   - Pull latest from `master`
+   - Create branch with agent name: `git checkout -b agent/dev-be/<id>-<desc> master` or `agent/dev-fe/<id>-<desc> master`
    - Implement the task
    - Write unit tests
    - Run unit tests in Docker
@@ -202,7 +202,7 @@ Pass the change name and list of implemented branches. It will:
 Delegate to the `tester` subagent with the change name.
 
 It will:
-- Create test branch from `dev`, merge all `agent/dev-be/*` and `agent/dev-fe/*` branches
+- Create test branch from `master`, merge all `agent/dev-be/*` and `agent/dev-fe/*` branches
 - Run 3-phase test pipeline:
   - Phase 1: Unit tests in Docker (no external services)
   - Phase 2: Docker build & service startup + health checks
@@ -279,8 +279,8 @@ Delegate to the `devops` subagent in FINALIZE mode.
 
 It will:
 - Ask user if they want to create a PR
-- Create a feature branch from `dev`
-- Create PR targeting `dev` (`gh pr create --base dev`)
+- Create a feature branch from `master`
+- Create PR targeting `master` (`gh pr create --base master`)
 - Push Beads state
 
 ### Phase 8: Final Report
@@ -292,11 +292,11 @@ It will:
 - BA-Lead: Requirements gathered, ba-be + ba-fe investigated codebase, specs created
 - UI/UX Designer: UI/UX specs refined with accessibility, states, responsive specs
 - DEV Lead: N epics, M tasks created (X backend, Y frontend)
-- DEV Agents: M tasks implemented (all branched from dev)
+- DEV Agents: M tasks implemented (all branched from master)
 - UI/UX Review: UI reviewed and approved (after J rounds)
 - TESTER: All passed (after K rounds)
 - Docs: Updated docs/, CLAUDE.md, agent definitions
-- DEVOPS: PR created targeting dev
+- DEVOPS: PR created targeting master
 
 ### Lint & Test Results
 | Repo | Lint | Tests | Docker Build |
@@ -305,14 +305,14 @@ It will:
 
 ### PR
 - URL: <pr-url>
-- Branch: feature/<change-name> → dev
+- Branch: feature/<change-name> → master
 
 ### Branches (deleted after merge by tester)
 - agent/dev-be/<id>-... → <task title> (deleted ✓)
 - agent/dev-fe/<id>-... → <task title> (deleted ✓)
 
 ### Next Steps
-- Review and merge PR to dev
+- Review and merge PR to master
 - /opsx:archive <feature-name> when satisfied
 ```
 
@@ -324,7 +324,7 @@ It will:
 - **MAXIMIZE parallelism** — launch ALL independent tasks simultaneously (max 5 per round)
 - Use `isolation: "worktree"` for ALL parallel DEV agents
 - Tasks on same repo/files = sequential; different repos = parallel
-- All branches MUST be created from `dev`
-- All PRs MUST target `dev` (`--base dev`)
+- All branches MUST be created from `master`
+- All PRs MUST target `master` (`--base master`)
 - All services MUST be tested via Docker
 - Phases are sequential (BA → DEV Lead → DEV → TESTER), but within DEV phase maximize parallelism

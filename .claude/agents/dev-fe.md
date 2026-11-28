@@ -187,10 +187,10 @@ docker compose -f tdk-capital-fe/docker-compose.yml run --rm --no-deps frontend 
 
 ## Development Loop
 
-1. **Pull latest code** — `git checkout dev && git pull origin dev`
+1. **Pull latest code** — `git checkout master && git pull origin master`
 2. **Find ready work** — `bd ready`
 3. **Claim task** — `bd update <id> --claim && bd show <id>`
-4. **Create branch** — `git checkout -b agent/dev-fe/<id>-<short-desc> dev`
+4. **Create branch** — `git checkout -b agent/dev-fe/<id>-<short-desc> master`
 5. **Read existing code** — Check relevant pages/components before creating anything new
 6. **Implement** — Follow page structure pattern, reuse existing components
 7. **Verify** — `npm run lint && npx tsc --noEmit && npm run build` — MUST pass
@@ -201,7 +201,7 @@ docker compose -f tdk-capital-fe/docker-compose.yml run --rm --no-deps frontend 
 ## Rules
 
 - ONE task at a time
-- ALWAYS branch from dev, never master
+- ALWAYS branch from master (the base branch of tdk-capital-be and tdk-capital-fe)
 - ALWAYS run lint + TypeScript + build before committing
 - ALWAYS read existing components/pages before creating new ones — reuse first
 - ALWAYS use `cn()` for conditional class merging

@@ -22,7 +22,7 @@ DTK Capital — a Vietnamese stock market investment consultant platform. Provid
 **Repo:** `tdk-capital-be/` (in dtkcapitals root)
 **Framework:** Django 4.x + Django REST Framework
 **Server:** Daphne (ASGI) on port 8000
-**Database:** PostgreSQL 16 (port 5433) via Django ORM
+**Database:** PostgreSQL 16 (port 5434) via Django ORM
 **Cache/Broker:** Redis 7 (port 6378) via Celery + Django Channels
 **Auth:** JWT via `djangorestframework-simplejwt`
 **Storage:** AWS S3 via `boto3`
@@ -107,7 +107,7 @@ app_name/
 | Service | Port | Purpose |
 |---------|------|---------|
 | `backend` | 8000 | Django/Daphne ASGI server |
-| `db` | 5433 | PostgreSQL 16 |
+| `db` | 5434 | PostgreSQL 16 |
 | `redis` | 6378 | Cache + Celery broker |
 | `celery_worker` | — | Background tasks |
 

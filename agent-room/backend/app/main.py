@@ -59,17 +59,17 @@ async def lifespan(app: FastAPI):
     app.state.beads_client = beads_client
 
     logger.info(
-        "Starting moso real estate agent room backend. ALLY_SPECS_DIR=%s", settings.ALLY_SPECS_DIR
+        "Starting DTK Capital agent room backend. ALLY_SPECS_DIR=%s", settings.ALLY_SPECS_DIR
     )
 
     yield
 
     # --- SHUTDOWN ---
     await process_pool.terminate_all()
-    logger.info("Moso real estate agent room backend shutdown complete")
+    logger.info("DTK Capital agent room backend shutdown complete")
 
 
-app = FastAPI(title="Moso Real Estate Agent Room Backend", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="DTK Capital Agent Room Backend", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

@@ -249,8 +249,8 @@ node e2e/run-all.mjs --module 1
 1. **Read the specs** — Understand acceptance criteria and user flows
 2. **Create test branch & merge all task branches**
    ```bash
-   git checkout dev && git pull origin dev
-   git checkout -b test/<change-name> dev
+   git checkout master && git pull origin master
+   git checkout -b test/<change-name> master
 
    # Merge all agent branches
    for branch in $(git branch -r | grep 'origin/agent/dev-be\|origin/agent/dev-fe'); do

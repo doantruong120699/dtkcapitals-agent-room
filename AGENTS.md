@@ -1,4 +1,16 @@
-# Agent Instructions
+# Agent Instructions — DTK Capital
+
+**DTK Capital** (`dtkcapitals.com`) is a Vietnamese stock market platform (price board, indices, stock analysis, gold/FX, tools, news, recommendations, AI chatbot). This root repo is the workspace: it holds the agent team, specs, designs and setup scripts, with the product repos cloned beside them:
+
+| Path | What | Stack | Base branch |
+| --- | --- | --- | --- |
+| `tdk-capital-be/` | Backend API (own git repo) | Django + DRF, Daphne, Celery, PostgreSQL, Redis, LangChain | `master` |
+| `tdk-capital-fe/` | Frontend (own git repo) | Next.js 16, React 19, TS, Tailwind 4, ECharts, TradingView | `master` |
+| `new-design/DTK Capital/` | UI design source (HTML) — implement 1:1 | — | — |
+| `openspec/changes/` | Feature specs (proposal, design, tasks) | OpenSpec | — |
+| `agent-room/` | Web UI to watch the agent team | FastAPI :5177 + React/Vite :5173 | — |
+
+Before changing code, read `CLAUDE.md` here and the `CLAUDE.md` of the repo you work in. Run the app with `./setup-dtkcapitals.sh` (FE :3000, BE :8000).
 
 This project uses **bd** (beads) for issue tracking. Run `bd onboard` to get started.
 
@@ -129,7 +141,7 @@ bd automatically syncs via Dolt:
 - ❌ Do NOT use external issue trackers
 - ❌ Do NOT duplicate tracking systems
 
-For more details, see README.md and docs/QUICKSTART.md.
+For more details, see README.md and `bd prime`.
 
 ## Session Completion
 

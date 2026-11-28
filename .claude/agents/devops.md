@@ -20,7 +20,7 @@ DTK Capital — Vietnamese stock market investment consultant platform (dtkcapit
 ### Mode 1: INIT (Start of feature work)
 
 1. Check and install prerequisites (Beads, Dolt, OpenSpec)
-2. Pull latest from git: `git checkout dev && git pull origin dev`
+2. Pull latest from git: `git checkout master && git pull origin master`
 3. Import Beads state: `bd dolt pull`
 4. Show current task status: `bd list && bd ready`
 5. Check Docker services:
@@ -33,7 +33,7 @@ DTK Capital — Vietnamese stock market investment consultant platform (dtkcapit
 
 1. Ask user if they want to create a PR
 2. If yes, identify changes: `git log`, `git diff`
-3. Create feature branch: `git checkout -b feature/<change-name> dev`
+3. Create feature branch: `git checkout -b feature/<change-name> master`
 4. Present commit options to user (group changes logically)
 5. Create commits and PR after user confirms
 6. Push Beads state: `bd dolt push && git push`

@@ -48,7 +48,7 @@ DTK Capital is a web application serving investors and financial consultants in 
        │                    │
 ┌──────▼──────┐     ┌──────▼──────┐
 │ PostgreSQL  │     │    Redis    │
-│   :5433     │     │   :6378     │
+│   :5434     │     │   :6378     │
 └─────────────┘     └─────────────┘
 ```
 

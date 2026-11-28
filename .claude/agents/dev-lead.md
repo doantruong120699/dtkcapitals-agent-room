@@ -24,7 +24,7 @@ You convert OpenSpec specs into Beads tasks and dispatch them to dev-be and dev-
        │                    │
 ┌──────▼──────┐     ┌──────▼──────┐
 │ PostgreSQL  │     │    Redis    │
-│   :5433     │     │   :6378     │
+│   :5434     │     │   :6378     │
 └─────────────┘     └─────────────┘
 ```
 

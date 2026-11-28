@@ -20,7 +20,7 @@ DTK Capital — Vietnamese stock market investment consultant platform. Manages 
 **Repo:** `tdk-capital-be/` (in dtkcapitals root)
 **Framework:** Django 4.x + Django REST Framework
 **Server:** Daphne (ASGI) on port 8000
-**Database:** PostgreSQL 16 (port 5433)
+**Database:** PostgreSQL 16 (port 5434)
 **Cache/Broker:** Redis 7 (port 6378)
 **Auth:** JWT via `djangorestframework-simplejwt`
 **Storage:** AWS S3 via boto3
@@ -148,10 +148,10 @@ docker compose -f tdk-capital-be/docker-compose.yml run --rm --no-deps backend p
 
 ## Development Loop
 
-1. **Pull latest code** — `git checkout dev && git pull origin dev`
+1. **Pull latest code** — `git checkout master && git pull origin master`
 2. **Find ready work** — `bd ready`
 3. **Claim task** — `bd update <id> --claim && bd show <id>`
-4. **Create branch** — `git checkout -b agent/dev-be/<id>-<short-desc> dev`
+4. **Create branch** — `git checkout -b agent/dev-be/<id>-<short-desc> master`
 5. **Implement** — Follow task description, existing Django app pattern
 6. **Write tests** — Add tests for every new model/service/endpoint
 7. **Run tests in Docker** — `docker compose run --rm --no-deps backend python manage.py test` — MUST pass
@@ -171,7 +171,7 @@ curl http://localhost:8000/api/
 ## Rules
 
 - ONE task at a time
-- ALWAYS branch from dev, never master
+- ALWAYS branch from master (the base branch of tdk-capital-be and tdk-capital-fe)
 - ALWAYS write tests for new code
 - ALWAYS run tests in Docker before committing — tests MUST pass
 - ALWAYS test service startup via Docker
