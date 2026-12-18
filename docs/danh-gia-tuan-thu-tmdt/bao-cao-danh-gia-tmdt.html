@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo đánh giá tuân thủ TMĐT — dtkcapitals.com</title>
+<style>
+  @page { size: A4; margin: 20mm 15mm 20mm 25mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 12.5pt; line-height: 1.45; color: #111; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 4pt; }
+  h2 { font-size: 15pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid #1f3a8a; color: #1f3a8a; page-break-after: avoid; }
+  h3 { font-size: 13pt; margin: 12pt 0 4pt; page-break-after: avoid; }
+  p { margin: 4pt 0; text-align: justify; }
+  ul, ol { margin: 4pt 0 4pt 18pt; padding: 0; }
+  li { margin: 2pt 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 10.5pt; background: #f1f3f7; padding: 0 3px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 11pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #9aa3b2; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  th { background: #e8ecf5; }
+  .cover { border: 2px solid #1f3a8a; padding: 18pt 20pt; margin-bottom: 14pt; }
+  .meta { color: #444; font-size: 11pt; }
+  .tag { display: inline-block; font-weight: bold; font-size: 10pt; padding: 1pt 6pt; border-radius: 3px; white-space: nowrap; }
+  .ok { background: #d9f2e3; color: #11643a; }
+  .part { background: #fff1cc; color: #7a5300; }
+  .fail { background: #fbd9d9; color: #8a1414; }
+  .p0 { background: #8a1414; color: #fff; }
+  .p1 { background: #b45309; color: #fff; }
+  .p2 { background: #475569; color: #fff; }
+  .box { border-left: 4px solid #1f3a8a; background: #f4f6fb; padding: 6pt 10pt; margin: 8pt 0; page-break-inside: avoid; }
+  .warn { border-left-color: #b91c1c; background: #fdf2f2; }
+  .score { font-size: 26pt; font-weight: bold; color: #8a1414; }
+  .small { font-size: 10.5pt; color: #444; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>BÁO CÁO ĐÁNH GIÁ TUÂN THỦ PHÁP LÝ THƯƠNG MẠI ĐIỆN TỬ</h1>
+  <div style="font-size:14pt;font-weight:bold;margin-bottom:8pt">Website dtkcapitals.com — Công ty TNHH Công nghệ và Giải pháp Dữ liệu DTK Capital</div>
+  <div class="meta">
+    Căn cứ đánh giá: skill <b>vn-tmdt-compliance v1.0.0</b> (Luật Thương mại điện tử 2025, Nghị định 248/2026/NĐ-CP, thể thức NĐ 30/2020/NĐ-CP)<br>
+    Phạm vi: mã nguồn <code>tdk-capital-fe</code> (Next.js), <code>tdk-capital-be</code> (Django) và kiểm tra HTTP trực tiếp trên <code>https://dtkcapitals.com</code><br>
+    Ngày đánh giá: 18/12/2026
+  </div>
+</div>
+
+<h2>1. Tóm tắt</h2>
+<table>
+  <tr><th style="width:38%">Hạng mục</th><th>Kết luận</th></tr>
+  <tr><td>Phân loại thủ tục (Giai đoạn 1)</td><td>Nhiều khả năng thuộc nhóm <b>kinh doanh trực tiếp có đặt hàng trực tuyến</b> → <b>Thông báo, Mẫu số 01 (Tích xanh)</b> gửi Sở Công Thương. Cần chủ web xác nhận (xem mục 2).</td></tr>
+  <tr><td>Chân trang (Điều 4 NĐ 248)</td><td><span class="tag fail">KHÔNG ĐẠT</span> — có tên công ty, MST, email; thiếu ngày cấp, nơi cấp, địa chỉ, người đại diện, hotline; chỉ 1/9 đường dẫn chính sách hoạt động.</td></tr>
+  <tr><td>09 trang chính sách (Điều 5–16 NĐ 248)</td><td><span class="tag fail">KHÔNG ĐẠT</span> — <b>0/9</b> đường dẫn chuẩn trả HTTP 200 trên web thật; nội dung gộp chung một trang <code>/chinh-sach</code>, thiếu hẳn 5/9 văn bản.</td></tr>
+  <tr><td>Checkbox rà soát đơn hàng (Điều 12 Luật TMĐT)</td><td><span class="tag fail">KHÔNG ĐẠT</span> — luồng “Nâng cấp” không có ô đồng ý, không hiển thị gói/giá để rà soát.</td></tr>
+  <tr><td>Đồng ý khi đăng ký tài khoản</td><td><span class="tag part">MỘT PHẦN</span> — có checkbox mặc định chưa tích; nhưng không có link điều khoản, không lưu ở backend, đăng nhập Google bỏ qua.</td></tr>
+  <tr><td>Bảo vệ dữ liệu cá nhân / ATTT</td><td><span class="tag part">MỘT PHẦN</span> — mật khẩu băm bcrypt (tốt); chưa có quy trình xóa dữ liệu, <code>DEBUG = True</code> cứng trong cấu hình.</td></tr>
+</table>
+
+<div class="box">
+  <div>Điểm tuân thủ theo checklist (24 tiêu chí ở mục 3–6, Đạt = 1, Một phần = 0,5):</div>
+  <div><span class="score">6,5 / 24</span> &nbsp;(~27%) — <b>chưa đủ điều kiện nộp hồ sơ Thông báo</b> trên <code>online.gov.vn</code>.</div>
+</div>
+
+<p>Điểm tích cực: đã có tuyên bố miễn trừ trách nhiệm dạng popup bắt buộc bấm đồng ý, có thông tin pháp nhân cơ bản (tên, MST) ở chân trang, checkbox đăng ký mặc định chưa tích, mật khẩu băm bằng <code>BCryptSHA256PasswordHasher</code>, không gắn logo “Đã thông báo Bộ Công Thương” khi chưa được duyệt.</p>
+
+<h2>2. Phân loại mô hình TMĐT (Giai đoạn 1)</h2>
+<p>Dấu hiệu tìm thấy trong mã nguồn:</p>
+<ul>
+  <li>Trang <code>/chinh-sach</code> (mục 4) mô tả “thanh toán mua <b>gói VIP/Nâng cao</b>”, “phí bản quyền”, chính sách hoàn tiền; mục 3 nói thu thập “dữ liệu thanh toán” → có bán dịch vụ số có thu phí.</li>
+  <li><code>UpgradeModal.tsx</code> / <code>lib/fv/upgrade.ts</code>: người dùng gửi <b>yêu cầu nâng cấp trực tuyến</b> kèm số điện thoại; nhân viên liên hệ rồi admin chuyển <code>PENDING → ACTIVE</code>. Không có cổng thanh toán online, không có giỏ hàng.</li>
+  <li>Không có chức năng cho bên thứ ba mở gian hàng, đăng bán hay giữ tiền hộ.</li>
+</ul>
+<table>
+  <tr><th>Kịch bản</th><th>Thủ tục theo skill</th></tr>
+  <tr><td>Gói VIP có thu phí, khách gửi yêu cầu mua trên web (hiện trạng)</td><td><b>Thông báo — Mẫu số 01 (Tích xanh)</b>, Sở Công Thương TP.HCM/tỉnh nơi đặt trụ sở. Khuyến nghị đi theo hướng này.</td></tr>
+  <tr><td>Nâng cấp hoàn toàn miễn phí, không bán gì qua web</td><td>Có thể thuộc diện miễn trừ, nhưng khi đó phải gỡ toàn bộ nội dung về “gói VIP”, “thanh toán”, “hoàn tiền” khỏi chính sách.</td></tr>
+  <tr><td>Sau này cho chuyên gia/bên thứ ba bán gói tín hiệu, khóa học</td><td>Chuyển sang <b>Đăng ký — Mẫu số 02 + Đề án Mẫu số 05 (Tích đỏ)</b>, Cục TMĐT &amp; KTS.</td></tr>
+</table>
+<div class="box warn"><b>Cần chủ web xác nhận:</b> gói nâng cấp có thu phí không, giá bao nhiêu, thời hạn gói, giá đã gồm VAT chưa, phương thức thu tiền (chuyển khoản tài khoản nào).</div>
+
+<h2>3. Chân trang — Điều 4 NĐ 248/2026 (<code>components/layout/Footer.tsx</code>)</h2>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:38%">Tiêu chí</th><th style="width:12%">Kết quả</th><th>Hiện trạng</th></tr>
+  <tr><td>1</td><td>Tên doanh nghiệp khớp Giấy CN ĐKDN</td><td><span class="tag ok">ĐẠT*</span></td><td>“Công ty TNHH Công nghệ và Giải pháp Dữ liệu DTK Capital” (*cần đối chiếu từng chữ với ĐKDN).</td></tr>
+  <tr><td>2</td><td>MSDN/MST</td><td><span class="tag ok">ĐẠT</span></td><td><code>0319759031</code> (hard-code).</td></tr>
+  <tr><td>3</td><td>Ngày cấp lần đầu + nơi cấp</td><td><span class="tag fail">KHÔNG</span></td><td>Không hiển thị.</td></tr>
+  <tr><td>4</td><td>Địa chỉ trụ sở đầy đủ (số nhà, đường, phường/xã, tỉnh/TP)</td><td><span class="tag fail">KHÔNG</span></td><td>Không hiển thị ở chân trang, <code>/chinh-sach</code> lẫn <code>/ve-chung-toi</code>.</td></tr>
+  <tr><td>5</td><td>Người đại diện theo pháp luật + chức danh</td><td><span class="tag fail">KHÔNG</span></td><td>Không hiển thị.</td></tr>
+  <tr><td>6</td><td>Hotline + Email</td><td><span class="tag part">MỘT PHẦN</span></td><td>Email cứng <code>info@dtkcapitals.com</code>; số điện thoại chỉ hiện khi admin nhập trong CMS (<code>system_settings</code>) — không bảo đảm luôn có.</td></tr>
+  <tr><td>7</td><td>Đủ 09 đường dẫn chính sách, có <code>/quyen-va-nghia-vu-cua-cac-ben</code></td><td><span class="tag fail">KHÔNG</span></td><td>Chỉ “Chính sách bảo mật” và “Điều khoản sử dụng” trỏ cùng <code>/chinh-sach</code>. Các mục “Chính sách giá”, “Chính sách nội dung”, “Chính sách Cookies”, “Email”, “Live chat”, “Liên hệ” là <code>href="#"</code> + <code>preventDefault()</code> (link chết).</td></tr>
+</table>
+
+<h2>4. Nội dung 09 văn bản quy định (Giai đoạn 3)</h2>
+<p>Kiểm tra trực tiếp trên <code>https://dtkcapitals.com</code> ngày 18/12/2026: <code>/chinh-sach</code> trả 200; cả 9 đường dẫn chuẩn của skill đều trả <b>404</b>. Nội dung hiện có nằm trong <code>app/chinh-sach/view.tsx</code> (6 mục).</p>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:28%">Văn bản / đường dẫn chuẩn</th><th style="width:12%">Kết quả</th><th>Nhận xét</th></tr>
+  <tr><td>8</td><td>Chính sách bảo mật<br><code>/chinh-sach-bao-mat</code> (Điều 5)</td><td><span class="tag part">MỘT PHẦN</span></td><td>Có liệt kê dữ liệu thu thập và mục đích (mục 3). <b>Thiếu quy trình 04 bước</b> yêu cầu hạn chế xử lý / xóa / hủy dữ liệu; thiếu thời hạn lưu trữ, quyền của chủ thể dữ liệu, bên nhận dữ liệu (Google OAuth, OpenAI cho chatbot, AWS S3), đơn vị lưu trữ. Ghi “dữ liệu thanh toán” trong khi hệ thống không thu.</td></tr>
+  <tr><td>9</td><td>Cơ chế giải quyết khiếu nại<br><code>/co-che-giai-quyet-khieu-nai</code> (Điều 7)</td><td><span class="tag fail">KHÔNG</span></td><td>Chỉ có câu “thương lượng hòa giải… Tòa án” (mục 6). Không có kênh tiếp nhận, không có <b>bảng SLA</b> phản hồi ban đầu / giải quyết theo loại sự cố.</td></tr>
+  <tr><td>10</td><td>Chính sách giá<br><code>/chinh-sach-gia</code> (Điều 8)</td><td><span class="tag fail">KHÔNG</span></td><td>Không có trang; không công bố giá gói VIP, không nêu đã/chưa gồm VAT 10%. Link chân trang chết.</td></tr>
+  <tr><td>11</td><td>Chính sách thanh toán<br><code>/chinh-sach-thanh-toan</code> (Điều 10)</td><td><span class="tag part">MỘT PHẦN</span></td><td>Có “nguyên tắc chung” (mục 4) nhưng không nêu phương thức thanh toán, tài khoản nhận, thời điểm kích hoạt sau khi nhận tiền, hóa đơn.</td></tr>
+  <tr><td>12</td><td>Điều kiện cung cấp dịch vụ<br><code>/dieu-kien-cung-cap-dich-vu</code> (Điều 9, 15)</td><td><span class="tag part">MỘT PHẦN</span></td><td>Mục 1 mô tả bản chất dịch vụ, độ trễ dữ liệu. Thiếu phạm vi tính năng từng gói, thời hạn sử dụng, điều kiện gia hạn, giới hạn kỹ thuật (số mã theo dõi, giới hạn chatbot…).</td></tr>
+  <tr><td>13</td><td>Chấm dứt dịch vụ &amp; hoàn tiền<br><code>/chinh-sach-hoan-tien-cham-dut-dich-vu</code> (Điều 13, 14, 16)</td><td><span class="tag part">MỘT PHẦN</span></td><td>Có mục 4 (có bồi hoàn khi sập &gt; 15 ngày). Nhưng câu “<b>KHÔNG HOÀN TRẢ TIỀN dưới mọi tình huống</b>” và “khóa vĩnh viễn <b>không cần thông báo trước</b> và không hoàn tiền” dễ bị coi là điều khoản bất lợi cho người tiêu dùng; thiếu quy trình chấm dứt, đổi gói.</td></tr>
+  <tr><td>14</td><td>Hỗ trợ trực tuyến<br><code>/ho-tro-truc-tuyen</code></td><td><span class="tag fail">KHÔNG</span></td><td>Không có trang, không có giờ làm việc. “Live chat” là link chết; email hỗ trợ ở <code>/chinh-sach</code> hiển thị “Đang cập nhật” nếu CMS trống.</td></tr>
+  <tr><td>15</td><td>Điều khoản sử dụng<br><code>/dieu-khoan</code> (Điều 12 Luật TMĐT)</td><td><span class="tag part">MỘT PHẦN</span></td><td>Gộp chung với bảo mật. Dùng câu “Bằng việc truy cập… <b>tự động xác nhận</b>… đồng ý” — hình thức đồng ý ngầm định mà skill khuyến cáo bỏ. Thiếu trình tự rà soát đơn hàng 04 bước.</td></tr>
+  <tr><td>16</td><td>Quyền và nghĩa vụ của các bên<br><code>/quyen-va-nghia-vu-cua-cac-ben</code> (Điều 6)</td><td><span class="tag fail">KHÔNG</span></td><td>Không có. Đây là văn bản <b>bắt buộc công khai riêng</b>.</td></tr>
+</table>
+
+<h2>5. Luồng đặt mua &amp; đồng ý điều khoản (Giai đoạn 4)</h2>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:34%">Tiêu chí</th><th style="width:12%">Kết quả</th><th>Hiện trạng / vị trí</th></tr>
+  <tr><td>17</td><td>Cho rà soát gói, thời hạn, chi phí trước khi xác nhận</td><td><span class="tag fail">KHÔNG</span></td><td><code>UpgradeModal.tsx</code> chỉ xin số điện thoại rồi “Gửi yêu cầu nâng cấp”; không hiển thị gói, giá, VAT, thời hạn.</td></tr>
+  <tr><td>18</td><td>Checkbox đồng ý mặc định chưa tích, khóa nút đặt mua, link mở tab mới</td><td><span class="tag fail">KHÔNG</span></td><td>Luồng nâng cấp không có checkbox.</td></tr>
+  <tr><td>19</td><td>Checkbox đồng ý khi đăng ký tài khoản</td><td><span class="tag part">MỘT PHẦN</span></td><td><code>LoginModal.tsx:224-236</code>: mặc định <code>false</code>, chặn bằng zod (<code>auth.schema.ts:19</code>) — tốt. Nhưng nhãn không có link tới điều khoản; nút “Đăng ký” không bị khóa mà chỉ báo lỗi sau khi bấm (chấp nhận được).</td></tr>
+  <tr><td>20</td><td>Lưu bằng chứng đồng ý (thời điểm, phiên bản điều khoản)</td><td><span class="tag fail">KHÔNG</span></td><td><code>SignUpSerializer</code> chỉ nhận <code>email, password, full_name, phone_number</code>; <code>terms_accepted</code> không được gửi/lưu. Đăng nhập Google (<code>auth/google/callback</code>) tạo tài khoản mà không qua bước đồng ý.</td></tr>
+</table>
+
+<h2>6. Dữ liệu cá nhân &amp; an toàn thông tin</h2>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:34%">Tiêu chí</th><th style="width:12%">Kết quả</th><th>Hiện trạng</th></tr>
+  <tr><td>21</td><td>Kênh yêu cầu xóa / hạn chế xử lý dữ liệu</td><td><span class="tag fail">KHÔNG</span></td><td><code>accounts/urls.py</code> không có API xóa tài khoản/yêu cầu xóa dữ liệu; trang <code>/cai-dat</code> không có chức năng này.</td></tr>
+  <tr><td>22</td><td>Mã hóa mật khẩu</td><td><span class="tag ok">ĐẠT</span></td><td><code>PASSWORD_HASHERS</code> ưu tiên <code>BCryptSHA256PasswordHasher</code>.</td></tr>
+  <tr><td>23</td><td>Cấu hình an toàn môi trường production</td><td><span class="tag fail">KHÔNG</span></td><td><code>tdk_capital/settings.py:41</code> <code>DEBUG = True</code> cứng (không đọc từ env); <code>ALLOWED_HOSTS = ["*"]</code>. Lỗi có thể lộ stack trace, cấu hình.</td></tr>
+  <tr><td>24</td><td>Chính sách cookie / lưu trữ dữ liệu chat</td><td><span class="tag fail">KHÔNG</span></td><td>Link “Chính sách Cookies” chết. Lịch sử chatbot (<code>chat_history</code>) chỉ xóa mềm, không có thời hạn lưu trữ, không công bố việc gửi nội dung chat tới OpenAI.</td></tr>
+</table>
+
+<h2>7. Lưu ý ngoài phạm vi skill (cần tư vấn pháp lý)</h2>
+<div class="box warn">
+  <p><b>Mâu thuẫn giữa “khuyến nghị đầu tư” và tuyên bố miễn trừ.</b> Tuyên bố miễn trừ (<code>lib/fv/disclaimer.ts</code>) khẳng định DTK Capital “không phải tổ chức được cấp phép tư vấn đầu tư chứng khoán” và thông tin “không cấu thành… khuyến nghị mua, bán”. Trong khi đó trang <code>/bai-viet</code> dùng nhãn “<b>Khuyến nghị đầu tư</b>” với mô tả “Chi tiết khuyến nghị đầu tư từ đội ngũ phân tích DTK Capital: <b>điểm mua</b>, lợi nhuận, tỷ trọng danh mục”; backend có app <code>stock_trading</code> (investment recommendations). Tư vấn đầu tư chứng khoán là ngành nghề kinh doanh có điều kiện theo Luật Chứng khoán — rủi ro này lớn hơn các lỗi TMĐT ở trên, nhất là khi bán gói VIP để xem khuyến nghị. Nên đổi cách gọi/định vị sản phẩm hoặc xin ý kiến luật sư trước khi nộp hồ sơ.</p>
+</div>
+
+<h2>8. Lộ trình khắc phục đề xuất</h2>
+<table>
+  <tr><th style="width:9%">Ưu tiên</th><th>Việc cần làm</th><th style="width:22%">Nơi sửa</th></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Thu thập hồ sơ pháp nhân từ Giấy CN ĐKDN (ngày cấp, nơi cấp, địa chỉ, người đại diện, hotline) và điền <code>tmdt-profile.json</code> theo mẫu của skill. Không commit file này lên repo công khai.</td><td>Chủ web</td></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Tạo 9 route chính sách riêng theo đường dẫn chuẩn (dùng 9 mẫu HTML trong <code>templates/</code>), tách nội dung <code>/chinh-sach</code> hiện tại; giữ <code>/chinh-sach</code> làm trang mục lục hoặc redirect.</td><td>FE <code>src/app/*</code>, <code>sitemap.ts</code></td></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Viết lại chân trang theo <code>TmdtLegalFooter</code>: đủ thông tin Điều 4 + 9 link; bỏ toàn bộ link <code>href="#"</code>.</td><td>FE <code>Footer.tsx</code></td></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Luồng nâng cấp: hiển thị bảng gói (tên, tính năng, thời hạn, giá, VAT) + <code>OrderConsentCheckbox</code> mặc định chưa tích, khóa nút “Gửi yêu cầu” đến khi tích; link điều khoản mở tab mới.</td><td>FE <code>UpgradeModal.tsx</code></td></tr>
+  <tr><td><span class="tag p0">P0</span></td><td>Bổ sung trang “Quyền và nghĩa vụ của các bên”, “Cơ chế giải quyết khiếu nại” (bảng SLA), “Chính sách giá”, “Hỗ trợ trực tuyến”.</td><td>FE + nội dung</td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Sửa chính sách hoàn tiền: bỏ “không hoàn tiền dưới mọi tình huống”, “khóa không cần thông báo”; thêm quy trình chấm dứt, đổi gói, bồi hoàn SLA. Bỏ câu “truy cập là tự động đồng ý”.</td><td>Nội dung chính sách</td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Lưu bằng chứng đồng ý: thêm trường <code>terms_accepted_at</code>, <code>terms_version</code> (và IP) vào User; gửi từ form đăng ký; thêm bước đồng ý cho tài khoản tạo qua Google; gắn link điều khoản vào nhãn checkbox.</td><td>BE <code>accounts</code>, FE <code>LoginModal.tsx</code></td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Quy trình 04 bước yêu cầu xóa/hạn chế dữ liệu: nút “Yêu cầu xóa tài khoản” ở <code>/cai-dat</code> → xác thực trong 24h → xử lý ≤ 03 ngày làm việc → email kết quả.</td><td>BE <code>accounts</code>, FE <code>/cai-dat</code></td></tr>
+  <tr><td><span class="tag p1">P1</span></td><td>Xử lý mâu thuẫn “Khuyến nghị đầu tư” (mục 7).</td><td>Pháp chế + FE/BE</td></tr>
+  <tr><td><span class="tag p2">P2</span></td><td><code>DEBUG</code> đọc từ biến môi trường (mặc định <code>False</code>), giới hạn <code>ALLOWED_HOSTS</code>; chính sách cookie; thời hạn lưu trữ lịch sử chat và công bố bên xử lý dữ liệu (OpenAI, Google, AWS).</td><td>BE <code>settings.py</code>, <code>chatbot</code></td></tr>
+  <tr><td><span class="tag p2">P2</span></td><td>Sau khi xong P0–P1: chạy <code>audit-live-site.cjs --base https://dtkcapitals.com</code>, xuất bộ PDF bằng <code>build-dossier-pdfs.cjs</code>, ký số và nộp Mẫu 01 trên <code>online.gov.vn</code>. Chỉ gắn logo “Đã thông báo” khi có kết quả duyệt.</td><td>Giai đoạn 5–6 của skill</td></tr>
+</table>
+
+<h2>9. Phương pháp &amp; giới hạn</h2>
+<ul>
+  <li>Đọc mã nguồn FE/BE tại nhánh hiện có trên máy (ngày 18/12/2026); kiểm tra HTTP status 11 đường dẫn trên <code>https://dtkcapitals.com</code> bằng <code>curl</code>. Chưa chạy <code>audit-live-site.cjs</code> (Playwright) vì 9 trang chính sách chưa tồn tại.</li>
+  <li>Không có Giấy CN ĐKDN nên chưa đối chiếu được tên, địa chỉ, ngày cấp từng chữ.</li>
+  <li>Số hiệu điều luật lấy theo nội dung skill <code>vn-tmdt-compliance</code>. Báo cáo này hỗ trợ kỹ thuật, <b>không thay thế tư vấn pháp lý</b>; doanh nghiệp cần rà soát nội dung trước khi ký số và nộp hồ sơ.</li>
+</ul>
+<p class="small">Cách tính điểm: Đạt (1 điểm) — #1, #2, #22; Một phần (0,5 điểm) — #6, #8, #11, #12, #13, #15, #19; còn lại 14 tiêu chí Không đạt. Tổng 3 + 3,5 = 6,5/24.</p>
+
+</body>
+</html>
