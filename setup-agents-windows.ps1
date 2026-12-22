@@ -127,8 +127,10 @@ if (Has 'claude') {
 # ------------------------------------------------------------------
 Set-Location $PSScriptRoot
 
-if (Test-Path '.beads') {
-    Info 'Beads already initialized in this repo'
+if ((Test-Path '.beads') -and (Has 'bd')) {
+    # Fresh clone: downloads the task database from the git remote. Never deletes existing issues.
+    bd bootstrap --yes
+    if ($LASTEXITCODE -ne 0) { Warn 'Beads database not ready - check git access to origin, then run: bd bootstrap' }
 } elseif (Has 'bd') {
     Warn 'Initializing Beads...'
     bd init

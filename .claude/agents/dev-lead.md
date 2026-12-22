@@ -124,7 +124,7 @@ Mobile (parallel to 5–6, after 4): API types & hooks → screens & components
    - `frontend` → @dev-fe
    - `mobile` → @dev-mobile
    - `fullstack` → @dev-be first, then @dev-fe
-3. Launch ALL ready tasks in parallel using worktree isolation
+3. Launch ALL ready tasks in parallel. Each DEV agent creates its own worktree with `./agent-worktree.sh`; do NOT pass `isolation: "worktree"`: a worktree of this workspace repo has no product code
 4. Max 5 parallel agents per round
 5. Backend, frontend and mobile tasks on different repos can run in parallel
 6. Wait for completion, then run `bd ready` for next round

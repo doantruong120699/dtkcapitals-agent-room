@@ -5,6 +5,8 @@ metadata:
   type: feedback
 ---
 
+**First:** if the error is `database not found: tdk`, the clone has no local database yet: run `bd bootstrap` and use `bd` normally. The SQL workaround below is only for when that does not help.
+
 The `bd` CLI command fails with "no beads database found" whenever run from the agent environment, even after `bd init` succeeds and confirms the database exists at `.beads/embeddeddolt/tdk/`. All `bd list`, `bd create`, `bd ready`, `bd update`, `bd close` commands fail. Only `bd dolt status/start/test` give a different error (embedded mode unsupported).
 
 **Why:** The embedded dolt mode requires spawning an internal dolt process, which appears to be blocked or fails silently in the Claude Code sandbox environment. The `dolt` binary works fine, and `dolt --data-dir ... sql` can fully access the database.

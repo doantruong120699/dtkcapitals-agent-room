@@ -2,6 +2,9 @@ tdk-capital-be/
 tdk-capital-fe/
 tdk-capital-mobile/
 
+# Agent task worktrees (agent-worktree.sh)
+.worktrees/
+
 # Beads / Dolt files (added by bd init)
 .dolt/
 *.db

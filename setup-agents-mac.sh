@@ -84,7 +84,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 if [ -d ".beads" ]; then
-    info "Beads already initialized in this repo"
+    # Fresh clone: downloads the task database from the git remote. Never deletes existing issues.
+    bd bootstrap --yes || warn "Beads database not ready — check git access to origin, then run: bd bootstrap"
 else
     warn "Initializing Beads..."
     bd init

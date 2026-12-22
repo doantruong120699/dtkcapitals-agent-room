@@ -186,6 +186,7 @@ Four repos, four histories:
 - Branch from the base: `feat/<short-desc>` or `fix/<short-desc>`; agent tasks may use `agent/<agent-name>/<bead-id>-<short-desc>`.
 - Commit message: `feat: <title> [<bead-id>]` when tied to a Bead.
 - Open a PR into the base branch. Work is finished only when the PR is mergeable (CI green, no conflicts).
+- Parallel agent tasks: `./agent-worktree.sh add <be|fe|mobile> <bead-id> <short-desc>` creates an isolated worktree of that product repo in `.worktrees/`. A worktree of the root repo has no product code.
 - Never push directly to `master` / `main` without the user confirming.
 - Run lint / tests before pushing; never use `--no-verify`.
 
@@ -201,6 +202,7 @@ Four repos, four histories:
 This project uses **bd (beads)** for issue tracking. Run `bd prime` for full workflow context.
 
 ```bash
+bd bootstrap             # Fresh clone: download the task database (needs git access to origin)
 bd ready                 # Unblocked tasks
 bd show <id>             # Task details
 bd update <id> --claim   # Claim a task

@@ -185,18 +185,29 @@ docker compose -f tdk-capital-fe/docker-compose.yml run --rm --no-deps frontend 
 docker compose -f tdk-capital-fe/docker-compose.yml run --rm --no-deps frontend npm run build
 ```
 
+## Isolated Worktree (REQUIRED)
+
+Work in a worktree of the product repo, never in the shared `tdk-capital-fe/` checkout: other agents may be using it.
+
+```bash
+# from the workspace root (the folder that contains tdk-capital-fe/)
+./agent-worktree.sh add fe <bead-id> <short-desc>   # new branch agent/dev-fe/<bead-id>-<short-desc> from latest master; prints the path
+./agent-worktree.sh remove fe <bead-id>             # after the branch is pushed
+```
+
+Run every edit, test and git command of the task in the printed path; where this file says `tdk-capital-fe`, use that path. Run `bd` from the workspace root.
+
 ## Development Loop
 
-1. **Pull latest code** — `git checkout master && git pull origin master`
-2. **Find ready work** — `bd ready`
-3. **Claim task** — `bd update <id> --claim && bd show <id>`
-4. **Create branch** — `git checkout -b agent/dev-fe/<id>-<short-desc> master`
-5. **Read existing code** — Check relevant pages/components before creating anything new
-6. **Implement** — Follow page structure pattern, reuse existing components
-7. **Verify** — `npm run lint && npx tsc --noEmit && npm run build` — MUST pass
-8. **Commit and push** — `git add <files> && git commit -m "feat: ..." && git push -u origin`
-9. **Close task** — `bd close <id> --reason="..."`
-10. **Repeat** — `bd ready`
+1. **Find ready work** — `bd ready`
+2. **Claim task** — `bd update <id> --claim && bd show <id>`
+3. **Create worktree + branch** — `./agent-worktree.sh add fe <id> <short-desc>`, then work in the printed path
+4. **Read existing code** — Check relevant pages/components before creating anything new
+5. **Implement** — Follow page structure pattern, reuse existing components
+6. **Verify** — `npm run lint && npx tsc --noEmit && npm run build` — MUST pass
+7. **Commit and push** — `git add <files> && git commit -m "feat: ..." && git push -u origin HEAD`
+8. **Close task** — `bd close <id> --reason="..."`, then `./agent-worktree.sh remove fe <id>`
+9. **Repeat** — `bd ready`
 
 ## Rules
 
