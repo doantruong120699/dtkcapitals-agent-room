@@ -59,15 +59,26 @@ npm run typecheck && npm run lint && npm test && npx expo-doctor
 Add Jest tests for logic (API layer, stores, formatting). There is no Docker setup for this repo.
 Do not run `eas build`, `eas submit` or `eas update` unless the user explicitly asks: they publish outside this machine.
 
+## Isolated Worktree (REQUIRED)
+
+Work in a worktree of the product repo, never in the shared `tdk-capital-mobile/` checkout: other agents may be using it.
+
+```bash
+# from the workspace root (the folder that contains tdk-capital-mobile/)
+./agent-worktree.sh add mobile <bead-id> <short-desc>   # new branch agent/dev-mobile/<bead-id>-<short-desc> from latest master; prints the path
+./agent-worktree.sh remove mobile <bead-id>             # after the branch is pushed
+```
+
+Run every edit, test and git command of the task in the printed path; where this file says `tdk-capital-mobile`, use that path. Run `bd` from the workspace root.
+
 ## Development Loop
 
-1. `git -C tdk-capital-mobile checkout master && git -C tdk-capital-mobile pull origin master`
-2. `bd ready`, then `bd update <id> --claim && bd show <id>`
-3. In `tdk-capital-mobile`: `git checkout -b agent/dev-mobile/<id>-<short-desc> master`
-4. Read existing screens, components and hooks; read the web version of the feature in `tdk-capital-fe`
-5. Implement, then run the verification commands
-6. Commit (`feat: <title> [<bead-id>]`) and push the branch
-7. `bd close <id> --reason="..."`
+1. `bd ready`, then `bd update <id> --claim && bd show <id>`
+2. `./agent-worktree.sh add mobile <id> <short-desc>`, then work in the printed path
+3. Read existing screens, components and hooks; read the web version of the feature in `tdk-capital-fe`
+4. Implement, then run the verification commands
+5. Commit (`feat: <title> [<bead-id>]`) and `git push -u origin HEAD`
+6. `bd close <id> --reason="..."`, then `./agent-worktree.sh remove mobile <id>`
 
 ## Rules
 

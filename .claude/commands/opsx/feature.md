@@ -126,7 +126,7 @@ bd ready
 
 ### Phase 3: DEV Agents — Implement (MAXIMUM PARALLELISM)
 
-**Run as many agents in parallel as possible.** Use worktree isolation to avoid git conflicts.
+**Run as many agents in parallel as possible.** Each agent works in its own worktree of the product repo (`./agent-worktree.sh`) to avoid git conflicts.
 
 ```
 Round 1: bd ready → N tasks ready → launch N agents in parallel (max 5)
@@ -144,20 +144,19 @@ bd ready
 ```
 
 2. Group tasks by type:
-   - Backend tasks → `@dev-be` (with `isolation: "worktree"`)
-   - Frontend tasks → `@dev-fe` (with `isolation: "worktree"`)
-   - Mobile tasks → `@dev-mobile` (with `isolation: "worktree"`)
+   - Backend tasks → `@dev-be`
+   - Frontend tasks → `@dev-fe`
+   - Mobile tasks → `@dev-mobile`
 
-3. **Launch ALL ready agents simultaneously** in a single message with multiple Agent tool calls. Each agent gets `isolation: "worktree"` for safe parallel execution.
+3. **Launch ALL ready agents simultaneously** in a single message with multiple Agent tool calls. Do NOT pass `isolation: "worktree"`: a worktree of this workspace repo has no product code.
 
 4. Each DEV agent will:
-   - Pull latest from `master`
-   - Create branch with agent name: `git checkout -b agent/dev-be/<id>-<desc> master`, `agent/dev-fe/<id>-<desc> master` or `agent/dev-mobile/<id>-<desc> master`
+   - Create a worktree and branch from the latest `master`: `./agent-worktree.sh add <be|fe|mobile> <id> <desc>`
    - Implement the task
    - Write unit tests
    - Run unit tests in Docker (mobile: `npm test` on the host)
    - Push the branch
-   - Close the Beads task
+   - Close the Beads task and remove the worktree
 
 5. Wait for ALL agents in the round to complete.
 
@@ -246,7 +245,7 @@ Delegate to `dev-lead` subagent:
 
 **5a.3 — DEV Agents implement fixes (parallel)**
 
-Same as Phase 3 — launch ALL ready fix tasks in parallel with worktree isolation.
+Same as Phase 3 — launch ALL ready fix tasks in parallel, each in its own `./agent-worktree.sh` worktree.
 
 **5a.4 — TESTER re-validates (foreground)**
 
@@ -327,7 +326,7 @@ It will:
 - BA-Lead phase (fix tasks) does NOT need user confirmation — create directly from TESTER report
 - Max 3 fix rounds — after that, escalate to user
 - **MAXIMIZE parallelism** — launch ALL independent tasks simultaneously (max 5 per round)
-- Use `isolation: "worktree"` for ALL parallel DEV agents
+- ALL parallel DEV agents use `./agent-worktree.sh`; do NOT pass `isolation: "worktree"`: a worktree of this workspace repo has no product code
 - Tasks on same repo/files = sequential; different repos = parallel
 - All branches MUST be created from `master`
 - All PRs MUST target `master` (`--base master`)

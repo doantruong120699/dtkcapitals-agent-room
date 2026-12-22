@@ -146,19 +146,30 @@ docker compose -f tdk-capital-be/docker-compose.yml run --rm --no-deps backend p
 - Test HTTP status codes, response shapes, error handling
 - Test permission levels (anonymous, USER, ADMIN)
 
+## Isolated Worktree (REQUIRED)
+
+Work in a worktree of the product repo, never in the shared `tdk-capital-be/` checkout: other agents may be using it.
+
+```bash
+# from the workspace root (the folder that contains tdk-capital-be/)
+./agent-worktree.sh add be <bead-id> <short-desc>   # new branch agent/dev-be/<bead-id>-<short-desc> from latest master; prints the path
+./agent-worktree.sh remove be <bead-id>             # after the branch is pushed
+```
+
+Run every edit, test and git command of the task in the printed path; where this file says `tdk-capital-be`, use that path. Run `bd` from the workspace root.
+
 ## Development Loop
 
-1. **Pull latest code** — `git checkout master && git pull origin master`
-2. **Find ready work** — `bd ready`
-3. **Claim task** — `bd update <id> --claim && bd show <id>`
-4. **Create branch** — `git checkout -b agent/dev-be/<id>-<short-desc> master`
-5. **Implement** — Follow task description, existing Django app pattern
-6. **Write tests** — Add tests for every new model/service/endpoint
-7. **Run tests in Docker** — `docker compose run --rm --no-deps backend python manage.py test` — MUST pass
-8. **Test service startup** — Build and verify health endpoint
-9. **Commit and push** — `git add <specific-files> && git commit -m "feat: ..." && git push -u origin`
-10. **Close task** — `bd close <id> --reason="..."`
-11. **Repeat** — `bd ready`
+1. **Find ready work** — `bd ready`
+2. **Claim task** — `bd update <id> --claim && bd show <id>`
+3. **Create worktree + branch** — `./agent-worktree.sh add be <id> <short-desc>`, then work in the printed path
+4. **Implement** — Follow task description, existing Django app pattern
+5. **Write tests** — Add tests for every new model/service/endpoint
+6. **Run tests in Docker** — `docker compose run --rm --no-deps backend python manage.py test` — MUST pass
+7. **Test service startup** — Build and verify health endpoint
+8. **Commit and push** — `git add <specific-files> && git commit -m "feat: ..." && git push -u origin HEAD`
+9. **Close task** — `bd close <id> --reason="..."`, then `./agent-worktree.sh remove be <id>`
+10. **Repeat** — `bd ready`
 
 ### Docker Service Testing
 ```bash
