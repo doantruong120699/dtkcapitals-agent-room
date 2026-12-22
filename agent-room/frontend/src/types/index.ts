@@ -2,7 +2,7 @@
 // These types match the backend's event model exactly
 
 // Agent identity
-export type AgentId = 'ba-lead' | 'ba-be' | 'ba-fe' | 'dev-lead' | 'dev-be' | 'dev-fe' | 'tester' | 'devops' | 'ui-ux-designer';
+export type AgentId = 'ba-lead' | 'ba-be' | 'ba-fe' | 'ba-mobile' | 'dev-lead' | 'dev-be' | 'dev-fe' | 'dev-mobile' | 'tester' | 'devops' | 'ui-ux-designer';
 
 // Agent visual/activity state
 export type AgentState = 'idle' | 'working' | 'wandering' | 'delivering' | 'waiting' | 'error';

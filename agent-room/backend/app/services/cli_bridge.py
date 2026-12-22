@@ -206,7 +206,7 @@ class CLIBridge:
             await self._set_all_agents_idle(session_id)
             self._processes.pop(session_id, None)
 
-    _VALID_AGENTS = {"ba-lead", "ba-be", "ba-fe", "dev-lead", "dev-be", "dev-fe", "tester", "devops"}
+    _VALID_AGENTS = {"ba-lead", "ba-be", "ba-fe", "ba-mobile", "dev-lead", "dev-be", "dev-fe", "dev-mobile", "tester", "devops"}
 
     def _detect_agents(self, event: dict) -> list[str]:
         """Detect which agent(s) are active from event content.

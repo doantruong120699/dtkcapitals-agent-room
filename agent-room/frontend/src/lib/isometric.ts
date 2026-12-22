@@ -34,8 +34,8 @@ export function getRoomOffset(canvasWidth: number, canvasHeight: number): { x: n
 // Desk positions grouped by team role
 // Room layout (16x10):
 //   BA Team (top-left)     Conference (center)     Dev Team (top-right)
-//   ba-lead  ba-be                                 dev-lead  dev-be
-//   ba-fe                ui-ux-designer             dev-fe
+//   ba-lead  ba-be                     dev-mobile  dev-lead  dev-be
+//   ba-fe    ba-mobile   ui-ux-designer             dev-fe
 //
 //                    tester          devops
 //                         Ops Team (bottom)
@@ -45,10 +45,12 @@ export const DESK_POSITIONS: Record<AgentId, { x: number; y: number }> = {
   'ba-lead': { x: 3, y: 2 },
   'ba-be':   { x: 5, y: 2 },
   'ba-fe':   { x: 3, y: 4 },
+  'ba-mobile': { x: 5, y: 4 },
   // Dev Team — top-right cluster
   'dev-lead': { x: 11, y: 2 },
   'dev-be':   { x: 13, y: 2 },
   'dev-fe':   { x: 11, y: 4 },
+  'dev-mobile': { x: 9, y: 2 }, // (13, 4) is blocked by the arcade machine
   // Ops Team — bottom center
   'tester':   { x: 5, y: 7 },
   'devops':   { x: 10, y: 7 },

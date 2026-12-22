@@ -22,7 +22,7 @@ export interface IdleActivity {
   zone: string
 }
 
-const ALL_AGENT_IDS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'dev-lead', 'dev-be', 'dev-fe', 'tester', 'devops', 'ui-ux-designer']
+const ALL_AGENT_IDS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'ba-mobile', 'dev-lead', 'dev-be', 'dev-fe', 'dev-mobile', 'tester', 'devops', 'ui-ux-designer']
 
 // Office zones — named locations agents can visit when idle
 const OFFICE_ZONES: Record<string, { x: number; y: number }> = {
@@ -331,9 +331,11 @@ export function useAgentState() {
     'ba-lead': ['@ba-be check backend APIs', '@ba-fe check the UI flow', 'Reviewing requirements...', 'Writing specs...'],
     'ba-be': ['Found the endpoint', 'Checking models...', 'API looks good 👍', '@ba-lead here\'s the report'],
     'ba-fe': ['UI components look clean', 'Checking styles...', '@ba-lead frontend ready', 'Running audit...'],
+    'ba-mobile': ['Checking app screens 📱', 'Comparing with web...', '@ba-lead mobile report ready', 'Reading Expo docs...'],
     'dev-lead': ['@dev-be take this task', '@dev-fe fix the layout', 'Reviewing PRs...', 'Updating Beads...'],
     'dev-be': ['Writing tests...', 'API endpoint done ✅', 'Fixing migration...', '@dev-lead PR ready'],
     'dev-fe': ['Component built 🎨', 'Fixing responsive...', '@dev-lead pushed code', 'npm run build ✓'],
+    'dev-mobile': ['Screen built 📱', 'Testing on Android...', '@dev-lead pushed code', 'expo-doctor ✓'],
     'tester': ['Running test suite...', 'All tests passing ✅', 'Found a bug 🐛', 'E2E looks good'],
     'devops': ['Pipeline green ✅', 'Deploying to dev...', 'PR merged 🎉', 'Checking CI...'],
     'ui-ux-designer': ['Designing UI...', 'Checking responsive...', 'Updating Beads...', 'Running audit...'],

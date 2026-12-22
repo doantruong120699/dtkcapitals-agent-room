@@ -11,7 +11,7 @@ import { useCostTracker } from '../../hooks/useCostTracker';
 import { AGENT_COLORS, AGENT_NAMES } from '../../lib/constants';
 import type { AgentId } from '../../types';
 
-const ALL_AGENTS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'dev-lead', 'dev-be', 'dev-fe', 'tester', 'devops', 'ui-ux-designer'];
+const ALL_AGENTS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'ba-mobile', 'dev-lead', 'dev-be', 'dev-fe', 'dev-mobile', 'tester', 'devops', 'ui-ux-designer'];
 
 function formatCost(cost: number): string {
   return `$${cost.toFixed(4)}`;

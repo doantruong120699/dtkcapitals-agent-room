@@ -4,7 +4,7 @@ import { getSessions, createSession, deleteSession, renameSession, startAgents, 
 import type { AgentId } from '../../types'
 import { SessionCard } from './SessionCard'
 
-const ALL_AGENTS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'dev-lead', 'dev-be', 'dev-fe', 'tester', 'devops', 'ui-ux-designer']
+const ALL_AGENTS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'ba-mobile', 'dev-lead', 'dev-be', 'dev-fe', 'dev-mobile', 'tester', 'devops', 'ui-ux-designer']
 
 export function SessionList() {
   const { sessions, activeSessionId, setSessions, addSession, setActive, removeSession, renameSession: renameInStore } =
