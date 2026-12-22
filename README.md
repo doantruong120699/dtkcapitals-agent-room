@@ -10,6 +10,7 @@ Features: live price board, market indices, stock overview and valuation, foreig
 dtkcapitals/
 ├── tdk-capital-be/          # Backend — Django + DRF (separate git repo, git-ignored here)
 ├── tdk-capital-fe/          # Frontend — Next.js 16 (separate git repo, git-ignored here)
+├── tdk-capital-mobile/      # Mobile app — Expo / React Native (separate git repo, git-ignored here)
 ├── new-design/DTK Capital/  # HTML design source the UI is built from (1:1)
 ├── design_handoff_tich_san/ # Design handoff: Tích sản dual-mode
 ├── openspec/changes/        # Feature specs (proposal / design / tasks)
@@ -69,7 +70,7 @@ docker compose -f tdk-capital-fe/docker-compose.yml down
 
 Feature work can run through a pipeline of Claude Code subagents defined in `.claude/agents/`:
 
-BA-Lead → BA-BE / BA-FE (investigate) → spec in `openspec/changes/` → UI/UX Designer → DEV Lead (Beads tasks) → DEV-BE / DEV-FE → UI review → Tester → PR.
+BA-Lead → BA-BE / BA-FE / BA-Mobile (investigate) → spec in `openspec/changes/` → UI/UX Designer → DEV Lead (Beads tasks) → DEV-BE / DEV-FE / DEV-Mobile → UI review → Tester → PR.
 
 ```
 /opsx:feature   # full pipeline
@@ -91,4 +92,5 @@ cd agent-room && ./start.sh   # Windows: agent-room\start.cmd — backend http:/
 - `AGENTS.md` — agent rules and Beads workflow
 - `tdk-capital-be/CLAUDE.md` — backend architecture
 - `tdk-capital-fe/CLAUDE.md` — frontend architecture
+- `tdk-capital-mobile/CLAUDE.md` — mobile app conventions
 - `new-design/DTK Capital/IMPLEMENTATION.md` — design implementation guide

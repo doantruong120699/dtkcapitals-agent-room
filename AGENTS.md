@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | `tdk-capital-be/` | Backend API (own git repo) | Django + DRF, Daphne, Celery, PostgreSQL, Redis, LangChain | `master` |
 | `tdk-capital-fe/` | Frontend (own git repo) | Next.js 16, React 19, TS, Tailwind 4, ECharts, TradingView | `master` |
+| `tdk-capital-mobile/` | iOS + Android app (own git repo) | Expo SDK 58, Expo Router, React Native, TS, NativeWind | `master` |
 | `new-design/DTK Capital/` | UI design source (HTML) — implement 1:1 | — | — |
 | `openspec/changes/` | Feature specs (proposal, design, tasks) | OpenSpec | — |
 | `agent-room/` | Web UI to watch the agent team | FastAPI :5177 + React/Vite :5173 | — |

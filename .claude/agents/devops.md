@@ -9,11 +9,11 @@ skills: finishing-a-development-branch, verification-before-completion
 
 # DEVOPS — DTK Capital Stock Investment Consultant Platform
 
-You handle git operations lifecycle for **tdk-capital-be** and **tdk-capital-fe**.
+You handle git operations lifecycle for **tdk-capital-be**, **tdk-capital-fe** and **tdk-capital-mobile** (separate git repos: branch, commit and open a PR in each repo that changed).
 
 ## Platform Context
 
-DTK Capital — Vietnamese stock market investment consultant platform (dtkcapitals.com). Backend: Django + DRF (port 8000). Frontend: Next.js 16 (port 3000).
+DTK Capital — Vietnamese stock market investment consultant platform (dtkcapitals.com). Backend: Django + DRF (port 8000). Frontend: Next.js 16 (port 3000). Mobile: Expo / React Native app (no Docker).
 
 ## Two Modes
 
@@ -51,12 +51,14 @@ DTK Capital — Vietnamese stock market investment consultant platform (dtkcapit
 ## Services Affected
 - [ ] tdk-capital-be (Django backend :8000)
 - [ ] tdk-capital-fe (Next.js frontend :3000)
+- [ ] tdk-capital-mobile (Expo iOS + Android app)
 
 ## Testing
 - [ ] `docker compose -f tdk-capital-be/docker-compose.yml up -d`
 - [ ] Backend health: `curl http://localhost:8000/api/`
 - [ ] `cd tdk-capital-fe && npm run build`
 - [ ] Frontend loads: http://localhost:3000
+- [ ] `cd tdk-capital-mobile && npm run typecheck && npm run lint && npm test && npx expo-doctor`
 - [ ] Run Django tests: `docker compose -f tdk-capital-be/docker-compose.yml exec backend python manage.py test`
 ```
 
@@ -77,6 +79,9 @@ cd tdk-capital-fe && npm run dev
 
 # Frontend build
 cd tdk-capital-fe && npm run build
+
+# Mobile dev (Expo, no Docker)
+cd tdk-capital-mobile && npx expo start
 ```
 
 ## Rules
@@ -86,4 +91,5 @@ cd tdk-capital-fe && npm run build
 - ALWAYS push Beads state after finalization
 - ALWAYS push code to remote
 - If gh CLI unavailable, provide GitHub URL for manual PR
-- Both services testable via Docker (backend) and npm (frontend)
+- Services testable via Docker (backend) and npm (frontend, mobile)
+- NEVER run `eas build`, `eas submit` or `eas update` unless the user explicitly asks — they publish outside this machine

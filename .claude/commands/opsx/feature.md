@@ -20,13 +20,13 @@ User Request
      ↓
   git pull origin master (ALWAYS FIRST)
      ↓
-  @ba-lead (ask questions, dispatch @ba-be + @ba-fe, write specs)
+  @ba-lead (ask questions, dispatch @ba-be + @ba-fe + @ba-mobile, write specs)
      ↓
   @ui-ux-designer [Phase A] (refine UI/UX design in specs)
      ↓
   @dev-lead (create Beads tasks + deps, dispatch devs)
      ↓
-  @dev-be / @dev-fe x N (implement, branch from master)  ←───┐
+  @dev-be / @dev-fe / @dev-mobile x N (from master)  ←────┐
      ↓                                                    │
   @ui-ux-designer [Phase B] (review implemented UI)       │
      ↓                                                    │
@@ -51,21 +51,22 @@ User Request
 
 ### Phase 1: BA Investigation — ALL IN PARALLEL
 
-Launch **all 3 BA agents simultaneously** in a single message:
+Launch **all BA agents simultaneously** in a single message (skip `ba-fe` or `ba-mobile` only if the user already ruled that platform out):
 
 1. **@ba-lead** (foreground) — asks user targeted questions (1-3 rounds)
 2. **@ba-be** (background) — immediately starts investigating backend codebase
 3. **@ba-fe** (background) — immediately starts investigating frontend codebase
+4. **@ba-mobile** (background) — immediately starts investigating mobile codebase (`tdk-capital-mobile`)
 
 ```
-┌──────────┐  ┌──────────┐  ┌──────────┐
-│ BA-Lead  │  │  BA-BE   │  │  BA-FE   │   ← all start at the same time
-│(questions)│  │(backend) │  │(frontend)│
-└────┬─────┘  └────┬─────┘  └────┬─────┘
-     │              │              │
-     │    user answers questions   │
-     │              │              │
-     └──────────────┼──────────────┘
+┌───────────┐  ┌──────────┐  ┌──────────┐  ┌───────────┐
+│  BA-Lead  │  │  BA-BE   │  │  BA-FE   │  │ BA-Mobile │   ← all start at the same time
+│(questions)│  │(backend) │  │(frontend)│  │   (app)   │
+└─────┬─────┘  └────┬─────┘  └────┬─────┘  └─────┬─────┘
+      │             │             │              │
+      │         user answers questions           │
+      │             │             │              │
+      └─────────────┴───────┬─────┴──────────────┘
                     ↓
         BA-Lead combines all findings
                     ↓
@@ -75,8 +76,9 @@ Launch **all 3 BA agents simultaneously** in a single message:
 ```
 
 **How it works:**
-- ba-be and ba-fe don't need to wait for user questions — they investigate the current codebase immediately
-- ba-lead asks questions AND reads ba-be/ba-fe reports when they complete
+- ba-be, ba-fe and ba-mobile don't need to wait for user questions — they investigate the current codebase immediately
+- ba-lead asks questions AND reads ba-be/ba-fe/ba-mobile reports when they complete
+- ba-lead settles the platform scope (web, mobile or both) before writing specs
 - ba-lead writes the final specs combining user answers + investigation reports
 
 Wait for all BA agents to complete. Verify artifacts exist:
@@ -90,7 +92,7 @@ Delegate to the `ui-ux-designer` subagent in **Phase A** mode.
 
 Pass the change name and spec location. It will:
 - Read the BA specs (`proposal.md`, `design.md`, `tasks.md`)
-- Analyze existing frontend patterns in `tdk-capital-fe/src/`
+- Analyze existing patterns in `tdk-capital-fe/src/` (web) and `tdk-capital-mobile/src/` (mobile, if in scope)
 - Run ui-ux-pro-max design system analysis
 - Add detailed `## UI/UX Specifications` section to `design.md`:
   - Component layout specs (spacing, sizing, alignment)
@@ -113,7 +115,7 @@ Delegate to the `dev-lead` subagent with the change name.
 It will:
 - Read the specs BA-Lead created
 - Create Beads epics + tasks with self-contained descriptions
-- Label each task: `backend`, `frontend`, `infra`
+- Label each task: `backend`, `frontend`, `mobile`, `infra`
 - Analyze and create cross-task dependencies (ai-data-models first, then router, etc.)
 - Task descriptions include target repo, Docker test steps, cross-service impacts
 
@@ -144,15 +146,16 @@ bd ready
 2. Group tasks by type:
    - Backend tasks → `@dev-be` (with `isolation: "worktree"`)
    - Frontend tasks → `@dev-fe` (with `isolation: "worktree"`)
+   - Mobile tasks → `@dev-mobile` (with `isolation: "worktree"`)
 
 3. **Launch ALL ready agents simultaneously** in a single message with multiple Agent tool calls. Each agent gets `isolation: "worktree"` for safe parallel execution.
 
 4. Each DEV agent will:
    - Pull latest from `master`
-   - Create branch with agent name: `git checkout -b agent/dev-be/<id>-<desc> master` or `agent/dev-fe/<id>-<desc> master`
+   - Create branch with agent name: `git checkout -b agent/dev-be/<id>-<desc> master`, `agent/dev-fe/<id>-<desc> master` or `agent/dev-mobile/<id>-<desc> master`
    - Implement the task
    - Write unit tests
-   - Run unit tests in Docker
+   - Run unit tests in Docker (mobile: `npm test` on the host)
    - Push the branch
    - Close the Beads task
 
@@ -165,11 +168,12 @@ bd ready
 **Branch naming:**
 - Backend tasks: `agent/dev-be/<id>-<short-desc>`
 - Frontend tasks: `agent/dev-fe/<id>-<short-desc>`
+- Mobile tasks: `agent/dev-mobile/<id>-<short-desc>`
 
 **Parallel safety:**
 - Tasks on **different repos** → always parallel
 - Tasks on the **same repo/files** → sequential (same round only if different files)
-- Backend API tasks complete before frontend tasks consuming those APIs
+- Backend API tasks complete before frontend/mobile tasks consuming those APIs
 - Max **5 parallel agents** per round
 
 ### Phase 3b: UI/UX Designer — Review Implemented UI (foreground)
@@ -178,7 +182,7 @@ Delegate to the `ui-ux-designer` subagent in **Phase B** mode.
 
 Pass the change name and list of implemented branches. It will:
 - Read the specs to understand expected UI behavior
-- Read the implemented frontend code from DEV agents
+- Read the implemented frontend/mobile code from DEV agents
 - Run full UX review checklist:
   - Visual quality (icons, colors, spacing, typography)
   - Interaction (loading states, disabled states, form validation, toasts)
@@ -192,8 +196,8 @@ Pass the change name and list of implemented branches. It will:
 
 **If `UX_NEEDS_FIXES`:**
 - Extract critical issues from the report
-- Create fix tasks for DEV agents (frontend fixes only)
-- DEV-FE implements fixes
+- Create fix tasks for DEV agents (frontend/mobile fixes only)
+- DEV-FE / DEV-Mobile implements fixes
 - UI/UX Designer reviews again
 - Max 2 UX review rounds — after that, proceed to TESTER with remaining issues noted
 
@@ -202,9 +206,9 @@ Pass the change name and list of implemented branches. It will:
 Delegate to the `tester` subagent with the change name.
 
 It will:
-- Create test branch from `master`, merge all `agent/dev-be/*` and `agent/dev-fe/*` branches
+- Create test branch from `master`, merge all `agent/dev-be/*`, `agent/dev-fe/*` and `agent/dev-mobile/*` branches (in each changed repo)
 - Run 3-phase test pipeline:
-  - Phase 1: Unit tests in Docker (no external services)
+  - Phase 1: Unit tests in Docker (no external services); mobile checks on the host
   - Phase 2: Docker build & service startup + health checks
   - Phase 3: Playwright E2E tests against running services
 - Stop at first failing phase
@@ -269,7 +273,7 @@ After all tests pass, update project documentation to reflect the new feature:
    - Update Docker Compose Files table if compose files changed
 
 3. **Update agent definitions** — If the change added new repos or services:
-   - Update service lists in `ba-be.md`, `ba-fe.md`, `dev-be.md`, `dev-fe.md`, `tester.md`
+   - Update service lists in `ba-be.md`, `ba-fe.md`, `ba-mobile.md`, `dev-be.md`, `dev-fe.md`, `dev-mobile.md`, `tester.md`
 
 4. **Commit doc updates** on the feature branch before PR creation.
 
@@ -289,9 +293,9 @@ It will:
 ## Feature Complete: <feature-name>
 
 ### Pipeline Summary
-- BA-Lead: Requirements gathered, ba-be + ba-fe investigated codebase, specs created
+- BA-Lead: Requirements gathered, ba-be + ba-fe + ba-mobile investigated codebase, specs created
 - UI/UX Designer: UI/UX specs refined with accessibility, states, responsive specs
-- DEV Lead: N epics, M tasks created (X backend, Y frontend)
+- DEV Lead: N epics, M tasks created (X backend, Y frontend, Z mobile)
 - DEV Agents: M tasks implemented (all branched from master)
 - UI/UX Review: UI reviewed and approved (after J rounds)
 - TESTER: All passed (after K rounds)
@@ -310,6 +314,7 @@ It will:
 ### Branches (deleted after merge by tester)
 - agent/dev-be/<id>-... → <task title> (deleted ✓)
 - agent/dev-fe/<id>-... → <task title> (deleted ✓)
+- agent/dev-mobile/<id>-... → <task title> (deleted ✓)
 
 ### Next Steps
 - Review and merge PR to master
@@ -318,7 +323,7 @@ It will:
 
 **Guardrails**
 - BA-Lead phase (new feature) MUST be interactive — confirm with user
-- BA-Lead MUST dispatch ba-be and ba-fe in parallel before writing specs
+- BA-Lead MUST dispatch ba-be, ba-fe and ba-mobile (for the platforms in scope) in parallel before writing specs
 - BA-Lead phase (fix tasks) does NOT need user confirmation — create directly from TESTER report
 - Max 3 fix rounds — after that, escalate to user
 - **MAXIMIZE parallelism** — launch ALL independent tasks simultaneously (max 5 per round)
@@ -326,5 +331,5 @@ It will:
 - Tasks on same repo/files = sequential; different repos = parallel
 - All branches MUST be created from `master`
 - All PRs MUST target `master` (`--base master`)
-- All services MUST be tested via Docker
+- All services MUST be tested via Docker (mobile: npm / Expo checks on the host)
 - Phases are sequential (BA → DEV Lead → DEV → TESTER), but within DEV phase maximize parallelism
