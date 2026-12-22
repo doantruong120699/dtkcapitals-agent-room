@@ -1,6 +1,6 @@
 # DTK Capital — Docs
 
-Project notes for the DTK Capital workspace. Architecture and setup live in the root [`README.md`](../README.md) and [`CLAUDE.md`](../CLAUDE.md); each product repo documents itself in its own `CLAUDE.md` (`tdk-capital-be/`, `tdk-capital-fe/`).
+Project notes for the DTK Capital workspace. Architecture and setup live in the root [`README.md`](../README.md) and [`CLAUDE.md`](../CLAUDE.md); each product repo documents itself in its own `CLAUDE.md` (`tdk-capital-be/`, `tdk-capital-fe/`, `tdk-capital-mobile/`).
 
 | Doc | Scope |
 | --- | --- |

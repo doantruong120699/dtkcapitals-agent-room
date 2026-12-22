@@ -6,9 +6,10 @@
 
 This root repo (`dtkcapitals-agent-room`) is the **workspace** that ties the product together. It does not hold product code itself. It holds:
 
-- the two product repos, cloned side by side (git-ignored, each with its own history):
+- the three product repos, cloned side by side (git-ignored, each with its own history):
   - `tdk-capital-be/` — Django REST API backend
   - `tdk-capital-fe/` — Next.js frontend
+  - `tdk-capital-mobile/` — iOS + Android app (Expo SDK 58, Expo Router, TypeScript, NativeWind)
 - the **design source** for the UI (`new-design/DTK Capital/`, `design_handoff_tich_san/`)
 - the **AI agent team** (`.claude/agents/`, `.claude/commands/opsx/`, `.claude/skills/`)
 - **OpenSpec** change proposals (`openspec/changes/`) and **Beads** task tracking (`.beads/`)
@@ -18,6 +19,7 @@ This root repo (`dtkcapitals-agent-room`) is the **workspace** that ties the pro
 Each product repo has its own detailed `CLAUDE.md` — read it before changing code there:
 - `tdk-capital-be/CLAUDE.md` — Django apps, models, endpoints, conventions
 - `tdk-capital-fe/CLAUDE.md` — routes, components, API layer, design rules
+- `tdk-capital-mobile/CLAUDE.md` — mobile app conventions
 
 ## Architecture
 
@@ -107,6 +109,9 @@ docker compose -f tdk-capital-be/docker-compose.yml exec backend python manage.p
 
 # Frontend (CI: .github/workflows/ci.yml)
 cd tdk-capital-fe && npm run lint && npm test && npm run build
+
+# Mobile
+cd tdk-capital-mobile && npm run typecheck && npm run lint && npm test && npx expo-doctor
 ```
 
 ## Agent Architecture
@@ -117,18 +122,18 @@ User: "I want feature X"
    ┌──────────┐
    │ BA-Lead  │ ── asks questions, then dispatches:
    └────┬─────┘
-        ├──────────────────┐
-        ↓                  ↓
-  ┌──────────┐       ┌──────────┐
-  │  BA-BE   │       │  BA-FE   │   investigate tdk-capital-be / tdk-capital-fe in parallel
-  └────┬─────┘       └────┬─────┘
-        └────────┬─────────┘
+        ├──────────────────┬──────────────────┐
+        ↓                  ↓                  ↓
+  ┌──────────┐       ┌──────────┐       ┌───────────┐
+  │  BA-BE   │       │  BA-FE   │       │ BA-Mobile │   investigate the three repos in parallel
+  └────┬─────┘       └────┬─────┘       └─────┬─────┘
+        └────────┬─────────┴──────────────────┘
                  ↓
    BA-Lead writes OpenSpec change (proposal, design, tasks)
                  ↓
    UI/UX Designer refines UI specs (against new-design/)
                  ↓
-   DEV Lead ── Beads epics + tasks + deps ──▶ DEV-BE / DEV-FE (code)
+   DEV Lead ── Beads epics + tasks + deps ──▶ DEV-BE / DEV-FE / DEV-Mobile (code)
                  ↓
    UI/UX Designer reviews UI → TESTER validates → docs updated → DEVOPS opens PRs
                  ↓
@@ -139,13 +144,15 @@ User: "I want feature X"
 
 | Agent | Role | Model |
 | --- | --- | --- |
-| `ba-lead` | Ask questions, dispatch ba-be + ba-fe, write OpenSpec specs | Opus |
+| `ba-lead` | Ask questions, dispatch ba-be + ba-fe + ba-mobile, write OpenSpec specs | Opus |
 | `ba-be` | Investigate `tdk-capital-be`, report current state | Sonnet |
 | `ba-fe` | Investigate `tdk-capital-fe`, report current state | Sonnet |
+| `ba-mobile` | Investigate `tdk-capital-mobile`, report current state and gap vs web | Sonnet |
 | `ui-ux-designer` | Refine UI/UX specs before DEV, review implemented UI after | Opus |
-| `dev-lead` | Sync specs → Beads, label tasks, dispatch to dev-be / dev-fe | Sonnet |
+| `dev-lead` | Sync specs → Beads, label tasks, dispatch to dev-be / dev-fe / dev-mobile | Sonnet |
 | `dev-be` | Backend tasks (Django / DRF / Celery) | Sonnet |
 | `dev-fe` | Frontend tasks (Next.js / TS) | Sonnet |
+| `dev-mobile` | Mobile tasks (Expo / React Native / TS) | Sonnet |
 | `tester` | Lint, unit tests, Docker builds, Playwright E2E | Sonnet |
 | `devops` | Pull/push Beads state, branches, commits, PRs | Sonnet |
 
@@ -167,13 +174,14 @@ Invoke individually, e.g. `@ba-lead analyze this feature idea`, `@dev-fe work on
 
 ## Git Workflow
 
-Three repos, three histories:
+Four repos, four histories:
 
 | Repo | Base branch | Remote |
 | --- | --- | --- |
 | root (`dtkcapitals-agent-room`) | `main` | `doantruong120699/dtkcapitals-agent-room` |
 | `tdk-capital-be` | `master` | `doantruong120699/tdk-capital-be` |
 | `tdk-capital-fe` | `master` | `doantruong120699/tdk-capital-fe` |
+| `tdk-capital-mobile` | `master` | `doantruong120699/tdk-capital-mobile` |
 
 - Branch from the base: `feat/<short-desc>` or `fix/<short-desc>`; agent tasks may use `agent/<agent-name>/<bead-id>-<short-desc>`.
 - Commit message: `feat: <title> [<bead-id>]` when tied to a Bead.
@@ -185,6 +193,7 @@ Three repos, three histories:
 
 - Backend: follow `tdk-capital-be/CLAUDE.md` — layered apps, soft delete + UUID base models, constants in `common/constant/`, standard `SuccessResponse` / exception format, Ruff.
 - Frontend: follow `tdk-capital-fe/CLAUDE.md` — every API call through `src/apis/`, design tokens in `globals.css`, match `new-design/` 1:1, Vietnamese UI copy.
+- Mobile: follow `tdk-capital-mobile/CLAUDE.md` — API calls through `src/apis/`, tokens in `src/constants/theme.ts`, behaviour and copy follow the web app.
 - Prefer reuse over new code; avoid O(n²)+ loops on market data.
 
 ## Beads Issue Tracker

@@ -19,9 +19,11 @@ const AGENTS: { id: AgentId; name: string; color: string }[] = [
   { id: 'ba-lead', name: AGENT_NAMES['ba-lead'], color: AGENT_COLORS['ba-lead'] },
   { id: 'ba-be', name: AGENT_NAMES['ba-be'], color: AGENT_COLORS['ba-be'] },
   { id: 'ba-fe', name: AGENT_NAMES['ba-fe'], color: AGENT_COLORS['ba-fe'] },
+  { id: 'ba-mobile', name: AGENT_NAMES['ba-mobile'], color: AGENT_COLORS['ba-mobile'] },
   { id: 'dev-lead', name: AGENT_NAMES['dev-lead'], color: AGENT_COLORS['dev-lead'] },
   { id: 'dev-be', name: AGENT_NAMES['dev-be'], color: AGENT_COLORS['dev-be'] },
   { id: 'dev-fe', name: AGENT_NAMES['dev-fe'], color: AGENT_COLORS['dev-fe'] },
+  { id: 'dev-mobile', name: AGENT_NAMES['dev-mobile'], color: AGENT_COLORS['dev-mobile'] },
   { id: 'tester', name: AGENT_NAMES.tester, color: AGENT_COLORS.tester },
   { id: 'devops', name: AGENT_NAMES.devops, color: AGENT_COLORS.devops },
 ]

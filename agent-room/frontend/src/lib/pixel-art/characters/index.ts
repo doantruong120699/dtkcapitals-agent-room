@@ -58,6 +58,23 @@ const baFeCharacter: CharacterData = {
     '#000000', // 9: black
   ],
 }
+const baMobileCharacter: CharacterData = {
+  ...baCharacter,
+  agentId: 'ba-mobile' as AgentId,
+  displayName: 'BA Mobile',
+  palette: [
+    '#F5D0B5', // 0: skin light
+    '#E8A87C', // 1: skin shadow
+    '#F97316', // 2: orange blouse
+    '#EA580C', // 3: dark orange trim
+    '#1A1A2E', // 4: navy hair dark
+    '#FFFFFF', // 5: white
+    '#3D2B1F', // 6: dark brown hair
+    '#F0C040', // 7: gold accessory
+    '#EF4444', // 8: red error
+    '#000000', // 9: black
+  ],
+}
 
 // dev-be reuses dev character with different display name
 const devBeCharacter: CharacterData = { ...devCharacter, agentId: 'dev-be' as AgentId, displayName: 'Dev BE' }
@@ -79,14 +96,33 @@ const devFeCharacter: CharacterData = {
     '#000000', // 9: black
   ],
 }
+const devMobileCharacter: CharacterData = {
+  ...devCharacter,
+  agentId: 'dev-mobile' as AgentId,
+  displayName: 'Dev Mobile',
+  palette: [
+    '#F5D0B5', // 0: skin light
+    '#D4A574', // 1: skin shadow
+    '#84CC16', // 2: lime main
+    '#65A30D', // 3: dark lime
+    '#5B3A1A', // 4: hair brown
+    '#FFFFFF', // 5: white
+    '#374151', // 6: dark gray
+    '#1F2937', // 7: glasses frame
+    '#EF4444', // 8: red error
+    '#000000', // 9: black
+  ],
+}
 
 export const CHARACTER_MAP: Partial<Record<AgentId, CharacterData>> = {
   'ba-lead': baLeadCharacter,
   'ba-be': baBeCharacter,
   'ba-fe': baFeCharacter,
+  'ba-mobile': baMobileCharacter,
   'dev-lead': devLeadCharacter,
   'dev-be': devBeCharacter,
   'dev-fe': devFeCharacter,
+  'dev-mobile': devMobileCharacter,
   'tester': testerCharacter,
   'devops': devopsCharacter,
   'ui-ux-designer': uiUxDesignerCharacter,

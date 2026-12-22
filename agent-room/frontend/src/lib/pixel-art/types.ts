@@ -29,7 +29,7 @@ export type AgentState =
   | 'error';
 
 /** All agent IDs */
-export type AgentId = 'ba-lead' | 'ba-be' | 'ba-fe' | 'dev-lead' | 'dev-be' | 'dev-fe' | 'tester' | 'devops' | 'ui-ux-designer';
+export type AgentId = 'ba-lead' | 'ba-be' | 'ba-fe' | 'ba-mobile' | 'dev-lead' | 'dev-be' | 'dev-fe' | 'dev-mobile' | 'tester' | 'devops' | 'ui-ux-designer';
 
 /** Full character definition for a pixel-art agent */
 export interface CharacterData {

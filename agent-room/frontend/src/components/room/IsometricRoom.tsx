@@ -71,7 +71,7 @@ export default function IsometricRoom() {
     return () => ro.disconnect()
   }, [])
 
-  const agentIds: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'dev-lead', 'dev-be', 'dev-fe', 'tester', 'devops', 'ui-ux-designer']
+  const agentIds: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'ba-mobile', 'dev-lead', 'dev-be', 'dev-fe', 'dev-mobile', 'tester', 'devops', 'ui-ux-designer']
 
   function getAgentPos(agentId: AgentId) {
     const wanderTarget = wanderPositions[agentId]

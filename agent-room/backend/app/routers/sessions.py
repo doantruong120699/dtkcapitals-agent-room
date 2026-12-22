@@ -99,7 +99,7 @@ async def get_session_history(request: Request, session_id: str):
             return {"messages": []}
 
     # Agent detection: track which agent is active as we parse events
-    _VALID_AGENTS = {"ba-lead", "ba-be", "ba-fe", "dev-lead", "dev-be", "dev-fe", "tester", "devops"}
+    _VALID_AGENTS = {"ba-lead", "ba-be", "ba-fe", "ba-mobile", "dev-lead", "dev-be", "dev-fe", "dev-mobile", "tester", "devops"}
 
     def detect_agent(entry: dict, current: str) -> str:
         """Detect agent from entry, same logic as CLIBridge._detect_agent."""

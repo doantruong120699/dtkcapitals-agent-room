@@ -12,7 +12,7 @@ interface AgentStoreState {
   getAgent: (agentId: AgentId) => AgentEntry;
 }
 
-const ALL_AGENT_IDS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'dev-lead', 'dev-be', 'dev-fe', 'tester', 'devops', 'ui-ux-designer'];
+const ALL_AGENT_IDS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'ba-mobile', 'dev-lead', 'dev-be', 'dev-fe', 'dev-mobile', 'tester', 'devops', 'ui-ux-designer'];
 
 const initialAgents: Record<AgentId, AgentEntry> = ALL_AGENT_IDS.reduce(
   (acc, id) => {

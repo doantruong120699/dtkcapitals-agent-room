@@ -21,7 +21,7 @@ AGENT_CONFIGS: dict[str, AgentConfig] = {
         model='opus',
         system_prompt=(
             'You are the Lead Business Analyst (BA-Lead) for the Ally development system. '
-            'You orchestrate ba-be and ba-fe to investigate the codebase, then write complete specs.'
+            'You orchestrate ba-be, ba-fe and ba-mobile to investigate the codebase, then write complete specs.'
         ),
         auto_approve_tools=['Read', 'Grep', 'Glob', 'Write', 'Edit'],
         color='#2563EB',
@@ -50,6 +50,19 @@ AGENT_CONFIGS: dict[str, AgentConfig] = {
         auto_approve_tools=['Read', 'Grep', 'Glob', 'Bash'],
         color='#EC4899',
         desk_position=(10, 1),
+    ),
+    'ba-mobile': AgentConfig(
+        id='ba-mobile',
+        name='BA Mobile',
+        model='sonnet',
+        system_prompt=(
+            'You are a Mobile Business Analyst (BA-Mobile). '
+            'You investigate the tdk-capital-mobile codebase (Expo / React Native) '
+            'and report findings to ba-lead.'
+        ),
+        auto_approve_tools=['Read', 'Grep', 'Glob', 'Bash'],
+        color='#F97316',
+        desk_position=(5, 4),
     ),
     'dev-lead': AgentConfig(
         id='dev-lead',
@@ -91,6 +104,20 @@ AGENT_CONFIGS: dict[str, AgentConfig] = {
         auto_approve_tools=['Read', 'Write', 'Edit', 'Bash', 'Grep', 'Glob'],
         color='#06B6D4',
         desk_position=(8, 9),
+    ),
+    'dev-mobile': AgentConfig(
+        id='dev-mobile',
+        name='Dev Mobile',
+        model='sonnet',
+        system_prompt=(
+            'You are a Mobile Developer (Dev Mobile). '
+            'You implement tasks in tdk-capital-mobile using Expo, React Native and TypeScript. '
+            'You implement tasks one at a time, creating one branch per task. '
+            'You follow tdk-capital-mobile/CLAUDE.md and only modify files within the task scope.'
+        ),
+        auto_approve_tools=['Read', 'Write', 'Edit', 'Bash', 'Grep', 'Glob'],
+        color='#84CC16',
+        desk_position=(9, 2),
     ),
     'tester': AgentConfig(
         id='tester',

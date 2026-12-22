@@ -21,7 +21,7 @@ interface CostTrackerState {
   timeSeries: CostTimePoint[];
 }
 
-const ALL_AGENTS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'dev-lead', 'dev-be', 'dev-fe', 'tester', 'devops', 'ui-ux-designer'];
+const ALL_AGENTS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'ba-mobile', 'dev-lead', 'dev-be', 'dev-fe', 'dev-mobile', 'tester', 'devops', 'ui-ux-designer'];
 
 function emptyAgentCosts(): Record<AgentId, AgentCost> {
   const record = {} as Record<AgentId, AgentCost>;

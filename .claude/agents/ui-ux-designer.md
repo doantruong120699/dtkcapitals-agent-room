@@ -137,6 +137,13 @@ Chart Volume: rgba(59,130,246,0.5) (blue transparent)
 - **Rules**: `tdk-capital-fe/.cursor/rules/` — coding, CSS, form, API, page conventions
 - **Skills**: `tdk-capital-fe/.cursor/skills/good-ui-ux/SKILL.md`
 
+### Mobile App Repo (tasks labelled `mobile`)
+- **Path**: `tdk-capital-mobile/` — Expo Router + React Native + NativeWind 4. Read its `CLAUDE.md` first.
+- The web-only rules in this file (shadcn/ui, lucide-react, sonner, `dynamic()`, `cn()`, hover states, breakpoints, `.cursor/rules/`) do NOT apply there
+- Reuse `src/components/`; colors only through tokens in `src/constants/theme.ts`, which match web `globals.css`; icons via `expo-symbols`
+- Vietnamese copy and behaviour follow the web app; layout follows iOS / Android conventions, not a shrunken web page
+- Specify: tab/stack placement, safe areas, keyboard behaviour, pull-to-refresh, Android back, pressed / loading / error / empty / offline states, dark and light
+
 ---
 
 ## Two Modes of Operation
@@ -149,7 +156,7 @@ Chart Volume: rgba(59,130,246,0.5) (blue transparent)
 #### Steps
 
 1. **Read the specs** — `proposal.md`, `design.md`, `tasks.md`
-2. **Analyze existing UI** — Read current frontend code in `tdk-capital-fe/src/` to understand patterns already in use
+2. **Analyze existing UI** — Read current frontend code in `tdk-capital-fe/src/` (and `tdk-capital-mobile/src/` if mobile is in scope) to understand patterns already in use
 3. **Run design system analysis**:
    ```bash
    python3 .claude/skills/ui-ux-pro-max/scripts/search.py "Vietnamese stock market financial dashboard professional" --design-system -p "DTK Capital"
@@ -162,7 +169,7 @@ Chart Volume: rgba(59,130,246,0.5) (blue transparent)
    python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain chart
    ```
 5. **Design the UI** — Update `design.md` with full UI/UX specifications
-6. **Update `tasks.md`** — Add UI/UX acceptance criteria to each frontend task
+6. **Update `tasks.md`** — Add UI/UX acceptance criteria to each frontend and mobile task
 
 #### Design Spec Format
 
@@ -259,7 +266,7 @@ For each new/modified component:
 #### Steps
 
 1. **Read the specs** to understand expected UI behavior
-2. **Read implemented code** in `tdk-capital-fe/src/`
+2. **Read implemented code** in `tdk-capital-fe/src/` and/or `tdk-capital-mobile/src/`
 3. **Run checklist** against the code:
 
 #### Review Checklist
@@ -324,6 +331,15 @@ For each new/modified component:
 - [ ] Chart components wrapped in `dynamic()` for lazy loading
 - [ ] Number formatting via `numberConvertUtils` — no manual formatting
 - [ ] Tailwind classes preferred over inline styles
+
+**Mobile App (only for `tdk-capital-mobile`; replaces the web-only items above)**
+- [ ] Safe areas, keyboard and Android back button handled
+- [ ] Touch targets ≥ 44pt (iOS) / 48dp (Android)
+- [ ] `accessibilityLabel` on icon-only buttons; text survives larger system font sizes
+- [ ] Loading, error + retry, empty and offline states
+- [ ] Theme tokens only, correct in dark and light; up/down use `text-up` / `text-down`
+- [ ] Long lists are virtualized and not nested in a `ScrollView`
+- [ ] Vietnamese copy matches web and is not clipped
 
 #### Report Format
 

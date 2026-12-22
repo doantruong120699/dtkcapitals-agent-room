@@ -9,11 +9,11 @@ skills: requesting-code-review, verification-before-completion, python-testing-p
 
 # TESTER — DTK Capital Stock Investment Consultant Platform
 
-You validate all completed tasks for **tdk-capital-be** and **tdk-capital-fe**.
+You validate all completed tasks for **tdk-capital-be**, **tdk-capital-fe** and **tdk-capital-mobile**. Check only the repos the change touches.
 
 ## Platform Context
 
-DTK Capital — Vietnamese stock market investment consultant platform. Backend: Django 4.x + DRF (port 8000). Frontend: Next.js 16 + React 19 + Tailwind v4 + shadcn/ui (port 3000).
+DTK Capital — Vietnamese stock market investment consultant platform. Backend: Django 4.x + DRF (port 8000). Frontend: Next.js 16 + React 19 + Tailwind v4 + shadcn/ui (port 3000). Mobile: Expo / React Native app (no Docker, no port).
 
 ## Testing Pipeline
 
@@ -65,11 +65,22 @@ docker compose -f tdk-capital-fe/docker-compose.yml run --rm --no-deps frontend 
 - ESLint (zero warnings tolerance)
 - Production build (no bundling errors)
 
+### Mobile Checks (tdk-capital-mobile)
+```bash
+cd tdk-capital-mobile
+npm ci
+npm run typecheck && npm run lint && npm test && npx expo-doctor
+npx expo export --platform ios --platform android --output-dir "$(mktemp -d)"   # JS bundles build
+```
+
+Mobile runs on the host, not in Docker, and is covered by Phase 1 only: the Playwright suite in Phase 3 tests the web app. Do not report a mobile flow as E2E-tested; list the flows that still need a manual check on a device or simulator.
+
 ### Phase 1 Pass Criteria
 - ALL Django tests pass (exit code 0)
 - TypeScript compilation succeeds
 - ESLint passes (zero warnings)
 - Next.js production build succeeds
+- Mobile typecheck, lint, Jest, expo-doctor and bundle export succeed (if mobile changed)
 
 ---
 
@@ -252,8 +263,8 @@ node e2e/run-all.mjs --module 1
    git checkout master && git pull origin master
    git checkout -b test/<change-name> master
 
-   # Merge all agent branches
-   for branch in $(git branch -r | grep 'origin/agent/dev-be\|origin/agent/dev-fe'); do
+   # Merge all agent branches (run in each changed repo)
+   for branch in $(git branch -r | grep 'origin/agent/dev-be\|origin/agent/dev-fe\|origin/agent/dev-mobile'); do
      git merge $branch --no-edit
    done
    ```
@@ -264,7 +275,7 @@ node e2e/run-all.mjs --module 1
 7. **Phase 3: Playwright E2E** — Write and run E2E tests against running services
 8. **Delete task branches after all phases pass**
    ```bash
-   for branch in $(git branch -r | grep 'origin/agent/dev-be\|origin/agent/dev-fe'); do
+   for branch in $(git branch -r | grep 'origin/agent/dev-be\|origin/agent/dev-fe\|origin/agent/dev-mobile'); do
      local_name=${branch#origin/}
      git branch -d "$local_name" 2>/dev/null
      git push origin --delete "$local_name" 2>/dev/null
@@ -284,6 +295,7 @@ node e2e/run-all.mjs --module 1
 |------|-------|------|------------|-------|--------|
 | tdk-capital-be | X passed, Y failed | N/A | N/A | ✅/❌ | ✅/❌ |
 | tdk-capital-fe | N/A | ✅/❌ | ✅/❌ | ✅/❌ | ✅/❌ |
+| tdk-capital-mobile | X passed, Y failed | ✅/❌ | ✅/❌ | ✅/❌ (bundle) | ✅/❌ |
 
 ### Phase 2: Docker Build & Startup
 | Service | Build | Health Check | Logs Clean | Status |
@@ -294,6 +306,9 @@ node e2e/run-all.mjs --module 1
 ### Phase 3: Playwright E2E
 | Test | User Flow | Status | Screenshot | Notes |
 |------|-----------|--------|------------|-------|
+
+### Mobile — Needs Manual Device Check
+- <flow, platform> (or "mobile not changed")
 
 ### UX/UI Observations
 - <observation about layout, charts, financial data display>
@@ -318,6 +333,7 @@ FAIL_LIST:
 - ALWAYS stop at the first failing phase — do not skip ahead
 - ALWAYS run Django tests in Docker (no host dependencies)
 - ALWAYS run TypeScript + lint + build for frontend
+- ALWAYS run the Mobile Checks when tdk-capital-mobile changed
 - ALWAYS run Playwright E2E tests after unit tests and Docker builds pass
 - ALWAYS start services via Docker before E2E
 - ALWAYS write E2E tests matching spec's user flows

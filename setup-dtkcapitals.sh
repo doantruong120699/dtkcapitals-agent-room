@@ -29,6 +29,7 @@ clone_if_missing() {
 
 clone_if_missing tdk-capital-be git@github-doantruong120699:doantruong120699/tdk-capital-be.git
 clone_if_missing tdk-capital-fe git@github-doantruong120699:doantruong120699/tdk-capital-fe.git
+clone_if_missing tdk-capital-mobile git@github-doantruong120699:doantruong120699/tdk-capital-mobile.git
 
 # ---------------------------------------------------------------------------
 # 2. Checkout dev and pull latest code in each repo
@@ -42,6 +43,7 @@ sync_repo() {
 
 sync_repo tdk-capital-be
 sync_repo tdk-capital-fe
+sync_repo tdk-capital-mobile
 
 # ---------------------------------------------------------------------------
 # 3. Start databases (skip if already running)

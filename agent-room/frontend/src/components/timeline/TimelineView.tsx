@@ -6,7 +6,7 @@ import { useSessionStore } from '../../stores/sessionStore'
 import { createWSConnection } from '../../lib/ws'
 import TimelineEvent from './TimelineEvent'
 
-const ALL_AGENTS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'dev-lead', 'dev-be', 'dev-fe', 'tester', 'devops', 'ui-ux-designer']
+const ALL_AGENTS: AgentId[] = ['ba-lead', 'ba-be', 'ba-fe', 'ba-mobile', 'dev-lead', 'dev-be', 'dev-fe', 'dev-mobile', 'tester', 'devops', 'ui-ux-designer']
 
 export default function TimelineView() {
   const activeSessionId = useSessionStore((s) => s.activeSessionId)
